@@ -1,9 +1,50 @@
-#  MOM6 & SIS2 via the MOM6-examples repository
+# Installing MOM6 and SIS2
 
+## Your environment
+First be sure you have access to ```git```. On the _gaea_ machine you might need to do:
+```
+module load git
+setenv CVS_RSH gsissh
+```
+where the last line makes sure you are using the globus transport protocols instead of ssh.
+
+## Your ```git``` configuration
+Be sure that you have configured ```git``` correctly. __You only have to do this once ever per platform__. You must let git know your full name and email as they should appear in commits and requests:
+```
+git config --global user.name "John Doe"
+git config --global user.email "John.Doe@noaa.gov"
+```
+
+## Where to download/install
+On the _gaea_ platform all files must be visible to the compute nodes in order to run a simulation and so the files are best placed on the lustre file system. Be aware that many parts of the lustre file system are swept. To avoid having files swept work in the unswept area, e.g.:
+```
+cd /lustre/f1/unswept/Stephen.Griffies/
+```
+then execute the clone procedure detailed next.
+
+## Obtaining MOM6 and SIS2
 Although [MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6) and [SIS2](https://github.com/CommerceGov/NOAA-GFDL-SIS2) source code reside on their own independent repositories, you  can obtain the them with a recursive clone of the MOM6-examples repository.
-
-### 
 ```
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
 ```
 
+__That's it!__ You now have MOM6 and SIS2 and all the configuration data for numerous examples.
+
+Next you should see [[Obtaining make templates from FRE]].
+
+By way of explanation, the above one line is equivalent to the follow steps:
+```
+git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
+cd MOM6-examples
+git submodule init
+git submodule update
+```
+where the last line in turn is equivalent to
+```
+git submodule update src/FMS
+git submodule update src/MOM6
+git submodule update src/SIS2
+git submodule update tools/matlab/gtools
+git submodule update tools/python/025gridGeneration/MIDAS
+```
+Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
