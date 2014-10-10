@@ -8,11 +8,15 @@ The versions of source code that correspond to the versions of experiment config
 
 ## Where to find information
 
-To find information, start at the [MOM6-examples wiki](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki).
+To get started, see [[Installation of MOM6 and SIS2]].
+
+To find information, check the list of wiki pages on the right.
 
 Requests for help and other issues associated with the tools or configurations should be registered at
 [MOM6-examples issues](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/issues).
+
 Issues specific to the MOM6 source code should be registered at [MOM6 issues](https://github.com/CommerceGov/NOAA-GFDL-MOM6/issues).
+
 Issues specific to the SIS2 source code should be registered at [SIS2 issues](https://github.com/CommerceGov/NOAA-GFDL-SIS2/issues).
 
 ## Policies
