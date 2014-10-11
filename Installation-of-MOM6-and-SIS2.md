@@ -32,6 +32,8 @@ __That's it!__ You now have MOM6 and SIS2 and all the configuration data for num
 
 Next you should see [[Obtaining make templates from FRE]].
 
+***
+### Comment
 By way of explanation, the above one line is equivalent to the follow steps:
 ```
 git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
