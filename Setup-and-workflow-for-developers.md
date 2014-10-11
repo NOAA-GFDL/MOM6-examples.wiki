@@ -18,6 +18,6 @@ There are many combinations of operations a developer might have to enact which 
   1. [[Your branch is behind and can be fast-forwarded - git pull]]
   1. [[Your branch has diverged - git pull --rebase]]
   1. [[Sub-module has modified content]]
-  1. [[Sub-module has new commitscontent]]
+  1. [[Sub-module has new commits]]
   1. [[Update to the latest on dev/master]]
   1. [[The commit procedure on dev/master]]
