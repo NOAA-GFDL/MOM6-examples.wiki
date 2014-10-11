@@ -4,8 +4,8 @@ This instructions complement those given for [[Compiling MOM6 in ocean only mode
 ## gnu compiler
 The gnu compiler is more sensitive to code styles but has less useful debugging traceback. It is also the fastest to compile although the executables are often not as well optimized as other compilers. To use gnu do:
 ```
-mkdir -p build/gnu/env
-cat << EOFA > build/env/gnu
+mkdir -p build/gnu
+cat << EOFA > build/gnu/env
 module unload PrgEnv-pgi
 module unload PrgEnv-pathscale
 module unload PrgEnv-intel
@@ -24,8 +24,8 @@ to load up the correct environment.
 ## PGI compiler
 The PGI compiler is slow to compile but we use it because it seems more sensitive to unitialized data:
 ```
-mkdir -p build/pgi/env
-cat << EOFA > build/env/pgi
+mkdir -p build/pgi
+cat << EOFA > build/pgi/env
 module unload PrgEnv-pgi
 module unload PrgEnv-pathscale
 module unload PrgEnv-intel
