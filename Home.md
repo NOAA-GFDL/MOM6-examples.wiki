@@ -19,3 +19,4 @@ The NOAA-GFDL-MOM6-examples repository provides all the configuration data for M
   1. [[Sub-module has modified content]]
   1. [[Sub-module has new commits]]
 1. [[Setup and workflow for collaborators]]
+1. [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6/wiki/MOM6-repository-policies)
