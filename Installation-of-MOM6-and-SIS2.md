@@ -11,14 +11,14 @@ where the last line makes sure you are using the globus transport protocols inst
 ## Your ```git``` configuration
 Be sure that you have configured ```git``` correctly. __You only have to do this once ever per platform__. You must let git know your full name and email as they should appear in commits and requests:
 ```
-git config --global user.name "John Doe"
-git config --global user.email "John.Doe@noaa.gov"
+git config --global user.name "Robert Griffies"
+git config --global user.email "Robert.Griffies@noaa.gov"
 ```
 
 ## Where to download/install
 On the _gaea_ platform all files must be visible to the compute nodes in order to run a simulation and so the files are best placed on the lustre file system. Be aware that many parts of the lustre file system are swept. To avoid having files swept work in the unswept area, e.g.:
 ```
-cd /lustre/f1/unswept/Stephen.Griffies/
+cd /lustre/f1/unswept/Stephen.Hallberg/
 ```
 then execute the clone procedure detailed next.
 
