@@ -18,3 +18,4 @@ The NOAA-GFDL-MOM6-examples repository provides all the configuration data for M
   1. [[Your branch has diverged - git pull --rebase]]
   1. [[Sub-module has modified content]]
   1. [[Sub-module has new commits]]
+1. [[Setup and workflow for collaborators]]
