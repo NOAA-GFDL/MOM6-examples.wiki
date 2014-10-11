@@ -16,6 +16,7 @@ There are many combinations of operations a developer might have to enact which 
 6. [[Setup and workflow for developers]]
   1. [[git status and fetch]]
   1. [[Your branch is behind and can be fast-forwarded - git pull]]
+  1. [[The commit procedure for MOM6 and MOM6-examples]]
   1. [[Your branch is ahead - git push]]
   1. [[Your branch has diverged - git pull --rebase]]
   1. [[Sub-module has modified content]]
