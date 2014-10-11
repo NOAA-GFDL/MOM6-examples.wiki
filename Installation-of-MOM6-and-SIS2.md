@@ -33,7 +33,7 @@ __That's it!__ You now have MOM6 and SIS2 and all the configuration data for num
 Next you should see [[Obtaining make templates from FRE]].
 
 ***
-### Comment
+#### Comment
 By way of explanation, the above one line is equivalent to the follow steps:
 ```
 git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
@@ -50,3 +50,9 @@ git submodule update tools/matlab/gtools
 git submodule update tools/python/025gridGeneration/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
+
+#### Tip
+Turn on "colors" in git for with:
+```
+git config --global color.ui true
+```
