@@ -1,0 +1,44 @@
+# Obtaining other components for coupled models
+
+To build and run coupled models you will need the source code for the other components in the coupled system. Some of these are only available from with the GFDL firewall. We place all of these packages into an "extras" directory; from immediately above the MOM6-examples directory do:
+```
+mkdir -p extras
+cd extras
+```
+_All of the commands below take place in this extras directory_.
+
+## SIS
+
+SIS is the original version of the GFDL B-grid sea-ice component. From above the MOM6-examples directory:
+```
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_coupler_ogrp -P -d SIS ice_sis
+```
+
+## LM2
+LM2 is the land model used in CM2.1
+```
+mkdir -p LM2
+(cd LM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P land_lad land_param)
+```
+
+## LM3
+LM3 is the land model used in ESM2M and ESM2G
+```
+mkdir -p LM3
+(cd LM3; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P land_lad2 land_param)
+```
+LM3 needs some preprocessing. The following expands CPP macros which otherwise causes compile-time errors for the gnu compiler:
+```
+find LM3/land_lad2 -type f -name \*.F90 -exec cpp -Duse_libMPI -Duse_netCDF -DSPMD -Duse_LARGEFILE -C -v -I ./shared/include -o '{}'.cpp {} \;
+find LM3/land_lad2 -type f -name \*.F90.cpp -exec rename .F90.cpp .f90 {} \;
+find LM3/land_lad2 -type f -name \*.F90 -exec rename .F90 .F90_preCPP {} \;
+```
+
+## AM2
+AM2 is the lat-lon atmspheric model used in CM2.1, ESM2M and ESM2G
+```
+mkdir -p AM2
+(cd AM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P atmos_coupled atmos_fv_dynamics atmos_param_am3 atmos_shared)
+rm -rf AM2/atmos_fv_dynamics/driver/solo
+```
+
