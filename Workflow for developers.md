@@ -1,4 +1,4 @@
-# Setup and workflow for developers
+# Workflow for developers
 
 First, make sure you followed the [[Setup for developers]] instructions. 
 
