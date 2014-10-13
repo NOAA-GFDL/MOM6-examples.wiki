@@ -1,9 +1,8 @@
 # Obtaining other components for coupled models
 
-To build and run coupled models you will need the source code for the other components in the coupled system. Some of these are only available from with the GFDL firewall. We place all of these packages into an "extras" directory; from immediately above the MOM6-examples directory do:
+To build and run coupled models you will need the source code for the other components in the coupled system. Some of these are only available from with the GFDL firewall. We place all of these packages under the `src/` directory within MOM6-examples; from the `MOM6-examples` directory do:
 ```
-mkdir -p extras
-cd extras
+cd src
 ```
 _All of the commands below take place in this extras directory_.
 
