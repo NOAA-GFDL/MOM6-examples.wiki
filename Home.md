@@ -6,6 +6,7 @@ The NOAA-GFDL-MOM6-examples repository provides all the configuration data for M
 1. [[About MOM6-examples]]
 1. [[Installation of MOM6 and SIS2]]
   1. [[Obtaining make templates from FRE]]
+  1. [[Obtaining INPUT datasets]]
   1. [[Obtaining other components for coupled models]]
 1. [[Compiling MOM6 in ocean-only mode]]
   1. [[Using different compilers on gaea]]
