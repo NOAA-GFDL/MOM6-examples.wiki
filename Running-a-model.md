@@ -13,11 +13,11 @@ msub -I -lsize=32,walltime=01:00:00
 ```
 Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `aprun` should be on `/lustre/f1`, which is why we suggest working on the /lustre file-system when setting up MOM6.
 
-To run the double-gyre test with 8 PEs:
+To run the double-gyre test with 8 PEs, `cd` to the double_gyre directory and launch the executable:
 ```
-cd MOM6-examples/ocean_only/double_gyre/
+cd ocean_only/double_gyre/
 mkdir -p RESTART
-aprun -n 8 ../../../../build/intel/ocean_only/repro/MOM6
+aprun -n 8 ../../build/intel/ocean_only/repro/MOM6
 ```
 The `mkdir -p RESTART` is needed so that the model can write out a restart state at the end of the test.
 
