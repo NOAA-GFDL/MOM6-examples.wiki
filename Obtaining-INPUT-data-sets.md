@@ -47,7 +47,7 @@ Some experiments have input data sets that are placed in an `INPUT/` sub-directo
 
 The files are actually links relative to a non-existent link `.datasets`. This link can be pointed to either a local installation of the data sets or a shared installation (.e.g `/archive/gold/datasets` or `/lustre/f1/pdata/gfdl_O/datasets`).
 
-After creating a `.datasets` link, see [[Obtaining other components for coupled models]]
+Follow the instructions below to create a `.datasets` link. Then see [[Setup for developers]] or [[Compiling MOM6 in ocean-only mode]].
 
 ## On _gaea_
 
@@ -61,4 +61,3 @@ You only have to do this once.
 
 T.B.D.
 
-Next see [[Setup for developers]] or [[Compiling MOM6 in ocean-only mode]].
