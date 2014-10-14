@@ -13,7 +13,7 @@ The NOAA-GFDL-MOM6-examples repository provides all the configuration data for M
   1. [[Using different compilers on gaea]]
 1. [[Running a model]]
   1. [[Running and changing the "benchmark" test]]
-1. [[Workflow for developers]]
+1. [[Workflow for developers]] (GFDL)
   1. [[git status and fetch]]
   1. [[Your branch is behind and can be fast-forwarded - git pull]]
   1. [[The commit procedure for MOM6 and MOM6-examples]]
@@ -21,5 +21,5 @@ The NOAA-GFDL-MOM6-examples repository provides all the configuration data for M
   1. [[Your branch has diverged - git pull --rebase]]
   1. [[Sub-module has modified content]]
   1. [[Sub-module has new commits]]
-1. [[Workflow for collaborators]]
+1. [[Workflow for collaborators]] (Forks on GitHub)
 1. [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6/wiki/MOM6-repository-policies)
