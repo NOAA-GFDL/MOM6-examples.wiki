@@ -56,3 +56,4 @@ Turn on "colors" in git for with:
 ```
 git config --global color.ui true
 ```
+Next see [[Editing Obtaining make templates from FRE]]
