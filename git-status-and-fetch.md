@@ -36,4 +36,4 @@ Wow - someone has been busy!
 
 Your next actions will depend on what `git status` reports. In the example above you should see [[Your branch is behind and can be fast-forwarded - git pull]].
 
-For other workflow procedures see [[Setup and workflow for developers]]
+For other workflow procedures see [[Workflow for developers]]
