@@ -49,4 +49,4 @@ To check out the original branch and stop rebasing run "git rebase --abort".
 You will need to either resolve the conflicts or "abort" and try a merge as shown above.
 
 
-For other workflow procedures see [[Setup and workflow for developers]].
+For other workflow procedures see [[Workflow for developers]].
