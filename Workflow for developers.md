@@ -4,7 +4,7 @@ First, make sure you followed the [[Setup for developers]] instructions.
 
 There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
 
-6. [[Setup and workflow for developers]]
+6. [[Workflow for developers]]
   1. [[git status and fetch]]
   1. [[Your branch is behind and can be fast-forwarded - git pull]]
   1. [[The commit procedure for MOM6 and MOM6-examples]]
