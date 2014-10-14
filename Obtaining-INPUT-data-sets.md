@@ -60,3 +60,5 @@ You only have to do this once.
 # Download and unpack a tarball
 
 T.B.D.
+
+Next see [[Setup for developers]] or [[Compiling MOM6 in ocean-only mode]].
