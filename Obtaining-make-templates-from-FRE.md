@@ -55,4 +55,4 @@ This is what the directory tree now looks like:
 >     `-- python
 > ```
 
-Next see [[Obtaining other components for coupled models]] or [[Compiling MOM6 in ocean-only mode]].
+Next see [[Obtaining other components for coupled models]], [[Obtaining INPUT data sets]] or [[Compiling MOM6 in ocean-only mode]].
