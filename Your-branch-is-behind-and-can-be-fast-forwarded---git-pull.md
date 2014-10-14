@@ -15,4 +15,4 @@ Fast-forward
 ```
 Your next actions will depend on what a new `git status` reports. For example, it might say a [[Sub-module has new commits]].
 
-For other workflow procedures see [[Setup and workflow for developers]].
+For other workflow procedures see [[Workflow for developers]].
