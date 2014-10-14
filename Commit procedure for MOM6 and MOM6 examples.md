@@ -65,3 +65,5 @@ git add src/MOM6
 git commit
 git push
 ```
+
+For other workflow procedures see [[Workflow for developers]].
