@@ -41,3 +41,4 @@ mkdir -p AM2
 rm -rf AM2/atmos_fv_dynamics/driver/solo
 ```
 
+Next see [[Obtaining INPUT data sets]].
