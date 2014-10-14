@@ -16,7 +16,7 @@ The NOAA-GFDL-MOM6-examples repository provides all the configuration data for M
 1. [[Workflow for developers]] (GFDL)
   1. [[git status and fetch]]
   1. [[Your branch is behind and can be fast-forwarded - git pull]]
-  1. [[The commit procedure for MOM6 and MOM6-examples]]
+  1. [[Commit procedure for MOM6 and MOM6-examples]]
   1. [[Your branch is ahead - git push]]
   1. [[Your branch has diverged - git pull --rebase]]
   1. [[Sub-module has modified content]]
