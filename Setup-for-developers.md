@@ -8,3 +8,5 @@ However, as a developer you will probably want to edit code in the sub-modules a
 (cd src/SIS2; git checkout dev/master)
 ```
 Under most circumstances, a `git status` in MOM6-examples will reveal that nothing appears to have changed. That is because the HEAD of dev/master on all repositories are in sync and consistent with those recorded in MOM6-examples. If you ever issue a `git submodule update` then the submodule(s) will be reset to the appropriate detached state.
+
+You probably now need to return to the main [wiki page](../Home)
