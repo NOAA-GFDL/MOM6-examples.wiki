@@ -56,4 +56,10 @@ Turn on "colors" in git for with:
 ```
 git config --global color.ui true
 ```
+Chose `tkdiff` for difftool and avoid prompts:
+```
+git config --global diff.tool tkdiff
+git config --global difftool.prompt false
+```
+
 Next see [[Obtaining make templates from FRE]]
