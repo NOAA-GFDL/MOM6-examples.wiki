@@ -30,13 +30,13 @@ cd /lustre/f1/unswept/Stephen.Hallberg/
 then execute the clone procedure detailed next.
 
 ## Obtaining MOM6 and SIS2
-Although [MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6) and [SIS2](https://github.com/CommerceGov/NOAA-GFDL-SIS2) source code reside on their own independent repositories, you  can obtain the them with a recursive clone of the MOM6-examples repository.
+Although [MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6) and [SIS2](https://github.com/CommerceGov/NOAA-GFDL-SIS2) source code reside on their own independent repositories, you can obtain them with a recursive clone of the MOM6-examples repository.
 ```
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
 ```
 __That's it!__ You should now have MOM6 and SIS2 and all the configuration data for numerous examples.
 
-Check that there is source code under `src/MOM6`, `src/SIS2` and `src/FMS`. If not then you might have an older version of git and need read the comments below.
+Check that there is source code under `src/MOM6/`, `src/SIS2/` and `src/FMS/`. If not then you might have an older version of git and will need to read the comments below.
 
 Next you should see [[Obtaining make templates from FRE]].
 
