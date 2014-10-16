@@ -23,7 +23,7 @@ It is best to compile the shared code separately from the model code (proves qui
 mkdir -p build/intel/shared/repro/
 (cd build/intel/shared/repro/; rm -f path_names; \
 ../../../bin/list_paths ../../../../src/FMS; \
-mv path_names path_names.orig; egrep -v "coupler_util" path_names.orig > path_names; \
+mv path_names path_names.orig; egrep -v "coupler" path_names.orig > path_names; \
 ../../../bin/mkmf -t ../../../site/ncrc/intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 The above creates the file ```build/intel/shared/repro/Makefile``` which you can use to build the fms library:
