@@ -6,6 +6,7 @@ The MOM6-examples repository provides all the configuration data for MOM6 and SI
 1. [[About MOM6-examples]]
   1. [[How to get help and report issues]]
 1. [[Installation of MOM6 and SIS2]]
+  1. [[git configuration and environment]]
   1. [[Obtaining make templates from FRE]]
   1. [[Obtaining other components for coupled models]]
   1. [[Obtaining INPUT data sets]]
