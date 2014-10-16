@@ -6,7 +6,6 @@ Rationale about this repository is provided in [[about MOM6-examples]] but this 
 
 ![MOM6 repository relationships](MOM6_repository_relationships.png)
 
-
 ## Wiki index
 1. [[About MOM6-examples]]
   1. [[How to get help and report issues]]
