@@ -4,7 +4,7 @@ The MOM6-examples repository provides all the configuration data for MOM6 and SI
 
 Rationale about this repository is provided in [[about MOM6-examples]] but this schematic summarizes it:
 
-![MOM6 repository relationships](MOM6_repository_relationships.png)
+![MOM6 repository relationships](https://raw.githubusercontent.com/wiki/CommerceGov/NOAA-GFDL-MOM6-examples/MOM6_repository_relationships.png)
 
 ## Wiki index
 1. [[About MOM6-examples]]
