@@ -23,3 +23,5 @@ Be sure that you have configured ```git``` correctly. __You only have to do this
 git config --global user.name "Robert Griffies"
 git config --global user.email "Robert.Griffies@noaa.gov"
 ```
+
+Now return to [[Installation of MOM6 and SIS2]]
