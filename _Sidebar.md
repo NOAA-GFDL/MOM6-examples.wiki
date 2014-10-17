@@ -3,4 +3,4 @@
 1. [[Obtaining make templates from FRE]]
 1. [[Compiling MOM6 in ocean-only mode]]
 1. [[Running a model]]
-1. [[Setup and workflow for developers]]
+1. [[Workflow for developers]]
