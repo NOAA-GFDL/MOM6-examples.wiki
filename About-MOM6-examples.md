@@ -21,7 +21,7 @@ Advantages:
 
 Disadvantages:
 * If you need a branch that changes both source code and configuration/regressions then you now need to create a branch in each repository.
-* Is *is* more complicated than a single mega-repository for everything.
+* It *is* more complicated than a single mega-repository ... until you get used to it.
 
 To get started, see [[Installation of MOM6 and SIS2]].
 
