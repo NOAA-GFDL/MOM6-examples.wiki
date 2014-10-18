@@ -38,14 +38,14 @@ With the FMS library compiled, you can now setup a compilation folder for the MO
 mkdir -p build/intel/ocean_only/repro/
 (cd build/intel/ocean_only/repro/; rm -f path_names; \
 ../../../bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/; \
-../../../bin/mkmf -t ../../../site/ncrc/intel.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names; \
+../../../bin/mkmf -t ../../../site/ncrc/intel.mk -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names; \
 ln -sf ../../shared/repro/*.{mod} .)
 ```
 This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file, using the commands listed above.
 
 Finally, compile the MOM6 ocean-only model with:
 ```
-(cd build/intel/ocean_only/repro/; source ../../env; make LIBS="-L../../shared/repro -lfms" NETCDF=4 REPRO=1)
+(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1)
 ```
 A successful copmilation will yield the file `build/intel/ocean_only/repro/MOM6`.
 
