@@ -44,7 +44,7 @@ This step creates the "pathnames" file, which lists the source code that will be
 
 Finally, compile the MOM6 ocean-only model with:
 ```
-(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1)
+(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6)
 ```
 A successful compilation will yield the file `build/intel/ocean_only/repro/MOM6`.
 
