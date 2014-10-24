@@ -1,4 +1,5 @@
 1. [[About MOM6-examples]]
+1. [[Installation of MOM6 and SIS2 for collaborators and end-users]]
 1. [[Installation of MOM6 and SIS2]]
 1. [[Obtaining make templates from FRE]]
 1. [[Compiling MOM6 in ocean-only mode]]
