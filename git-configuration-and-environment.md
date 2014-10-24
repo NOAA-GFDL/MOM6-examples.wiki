@@ -24,4 +24,4 @@ git config --global user.name "Robert Griffies"
 git config --global user.email "Robert.Griffies@noaa.gov"
 ```
 
-Now return to [[Installation of MOM6 and SIS2]]
+Now return to [[Installation of MOM6 and SIS2 for collaborators and end-users]] or [[Installation of MOM6 and SIS2]] (for developers).
