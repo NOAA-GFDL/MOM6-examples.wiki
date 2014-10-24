@@ -1,6 +1,6 @@
 # Installation of MOM6 and SIS2 for collaborators and end-users
 
-These instructions apply to users outside of the GFDL environment. Installation involves up to three main steps, depending on intended end-use. The simplest use-case requires a simple clone without the making forks of your own on GitHub. There are several [[Setups for collaborators]] you might consider. The decision tree below should help you navigate the possible setups.
+These instructions apply to users outside of the GFDL environment. Installation involves up to three main steps, depending on intended end-use. The simplest use-case requires a simple clone without making forks of your own on GitHub. There are several [[Setups for collaborators]] you might consider. The decision tree below should help you navigate the process of installation for all likely setups.
 
 These instructions have been tested with `git --version`` 1.7.10.4. Make sure your [[git configuration and environment]] are correct for working on GitHub.
 
