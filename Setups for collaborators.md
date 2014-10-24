@@ -3,7 +3,7 @@
 Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-* repositories. However, GitHub provides the means for anyone to collaborate on code, grab their own copies and manage their own versions using "forks".
 
 #### Typical setups:
-* No forks
+* No GitHub forks
   - Most frequent for end-users who just want a particular (fixed) version of everything.
   - You can keep local modifications (using `git`) but sharing your modifications is inconvenient.
 * Fork of just MOM6-examples
@@ -20,7 +20,7 @@ Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-*
 * Forks of all the above
   - You want to do it all - go for it!
 
-The decision tree in [[Installation of MOM6 and SIS2 for collaborators and end-users]] should cover all these setups.
+Any of these setups is possible (and more). The decision tree in [[Installation of MOM6 and SIS2 for collaborators and end-users]] covers all the above setups.
 
 ### About GitHub forks
 
@@ -31,4 +31,5 @@ The decision tree in [[Installation of MOM6 and SIS2 for collaborators and end-u
 - Forks can be short-loved or permanent.
 - Forks can be kept in sync with the parent repository (e.g. https://help.github.com/articles/fork-a-repo/).
   - Syncing is manual, not automatic.
-
+- You can treat a fork like a branch. It is really much much more than a branch but but you _can_ treat as one.
+- You can think of a fork as a "multi-branch", where you branch of every existing branch. (However, at this point it is best not to think to deeply.).
