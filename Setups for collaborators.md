@@ -1,6 +1,6 @@
 # Setups for collaborators
 
-Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-* repositories. However, GitHub provides the means for anyone to collaborate on code, grab their own copies and manage their own versions using "forks". A GitHub "fork" makes a complete copy of a repository at that instant in time; the entire history up to the moment of forking is copied. The fork is under the control of the fork creator who can use that repository to store their own branches. Those branches can be shared back to the original repository or to anyone else.
+Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-* repositories. However, GitHub provides the means for anyone to collaborate on code, grab their own copies and manage their own versions using "forks".
 
 #### Typical setups:
 * No forks
@@ -21,4 +21,14 @@ Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-*
   - You want to do it all - go for it!
 
 The decision tree in [[Installation of MOM6 and SIS2 for collaborators and end-users]] should cover all these setups.
+
+### About GitHub forks
+
+- A GitHub "fork" makes a complete copy of a repository at that instant in time; the entire history up to the moment of forking is copied.
+- The fork is under the control of the fork creator (you).
+- The fork creator can use that repository to store their own branches.
+  - Those branches can be shared back to the original repository or to anyone else.
+- Forks can be short-loved or permanent.
+- Forks can be kept in sync with the parent repository (e.g. https://help.github.com/articles/fork-a-repo/).
+  - Syncing is manual, not automatic.
 
