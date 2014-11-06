@@ -1,4 +1,4 @@
-# When and where to branches
+# When and where to branch
 
 We use branches for code that either needs to be evaluated via a pull request or should be kept aside. With the three-repository setup there is a question of where a branch (and associated pull request) should be made.
 * If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
