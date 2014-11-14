@@ -21,4 +21,4 @@ Depending on whether you have write access to the CommerceGov repositories on Gi
 
 From here on, all commands will take place within the `MOM6-examples` directory you just created (or the name you chose instead of `MOM6-examples`).
 
-You should now see [[Fork and clone MOM6]].
+You should now see [[Forking MOM6]].
