@@ -27,4 +27,4 @@ To get started, see [[Installing MOM6 and SIS2]].
 
 ## Policies
 
-The repository policies (repository access, branches, procedures, ...) are the same as the [MOM6 source code policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6/wiki/MOM6-repository-policies).
+The [[MOM6 repository policies]] (repository access, branches, procedures, ...) apply to MOM6-examples, MOM6 and SIS2 repositories.
