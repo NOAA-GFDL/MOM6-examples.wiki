@@ -2,6 +2,8 @@
 
 This step clones the NOAA-GFDL-MOM6-examples repository (MOM6-examples for short) which contains various example configurations and has links to specific versions of sub-modules, namely FMS, MOM6 and SIS2.
 
+Be sure that `git` is setup and that you can "talk" to GitHub. See [[git configuration and environment]] for details.
+
 Depending on whether you have write access to the CommerceGov repositories on GitHub or not, and depending on whether you want to be able to push your own commits to GitHub, you should follow one of these two paths:
 
 1. **If you have write access to CommerceGov/NOAA-GFDL-MOM6-examples OR you do not want to upload you own changes to MOM6-examples** then you can simply clone the master MOM6-examples repository. This applies to most GFDL/MOM6 developers.
