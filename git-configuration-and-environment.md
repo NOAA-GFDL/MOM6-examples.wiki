@@ -24,4 +24,15 @@ git config --global user.name "Robert Griffies"
 git config --global user.email "Robert.Griffies@noaa.gov"
 ```
 
+#### Tip
+Turn on "colors" in git for with:
+```
+git config --global color.ui true
+```
+Choose `tkdiff` for difftool and avoid prompts:
+```
+git config --global diff.tool tkdiff
+git config --global difftool.prompt false
+```
+
 Now return to [[Installation of MOM6 and SIS2 for collaborators and end-users]] or [[Installation of MOM6 and SIS2]] (for developers).
