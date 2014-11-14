@@ -30,6 +30,13 @@ Depending on the privileges of your GitHub account, you might need to adjust the
 Next see [[Forking MOM6]].
 
 ***
+### Common error messages
+
+**Repository not found** for `src/SIS2`. This means you are not in the SIS2 readers list. If you are not planning to use SIS2 (sea-ice model) then you can ignore this error. Otherwise contact us to be added to the access list.
+
+
+
+***
 #### Comment
 By way of explanation, the above one line "recursive clone" is equivalent to the follow steps:
 ```
