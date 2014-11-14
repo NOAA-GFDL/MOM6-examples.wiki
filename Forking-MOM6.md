@@ -1,4 +1,4 @@
-# Fork and clone MOM6
+# Forking MOM6
 
 When you cloned `MOM6-examples` in the [previous step](Clone MOM6-examples) you also obtained a copy of the MOM6 source code repository under `src/MOM6`. To see that
 > ```
