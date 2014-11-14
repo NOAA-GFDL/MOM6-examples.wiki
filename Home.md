@@ -5,12 +5,12 @@ The MOM6-examples repository provides all the configuration data for MOM6 and SI
 ## Wiki index
 1. [[About MOM6-examples]]
   1. [[How to get help and report issues]]
-1. [[Installation of MOM6 and SIS2 for collaborators and end-users]] (non-GFDL)
+1. [[Installing MOM6 and SIS2]]
   1. [[git configuration and environment]]
-  1. [[Setups for collaborators]] (explanation of forks on GitHub)
-  1. [[Obtaining make templates from FRE]]
-1. [[Installation of MOM6 and SIS2]] (GFDL developers)
-  1. [[git configuration and environment]]
+  1. [[Clone MOM6-examples]]
+    1. [[Forking MOM6]]
+    1. [[Forking SIS2]]
+    1. Info on [[Setups for collaborators]]
   1. [[Obtaining make templates from FRE]]
   1. [[Obtaining other components for coupled models]]
   1. [[Obtaining INPUT data sets]]
