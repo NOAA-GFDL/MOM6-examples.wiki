@@ -28,4 +28,4 @@ The MOM6-examples repository provides all the configuration data for MOM6 and SI
   1. [[Sub-module has modified content]]
   1. [[Sub-module has new commits]]
   1. [[When and where to branch]]
-1. [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6/wiki/MOM6-repository-policies)
+1. [[MOM6 repository policies]]
