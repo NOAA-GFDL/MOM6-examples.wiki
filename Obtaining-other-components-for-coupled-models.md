@@ -4,7 +4,7 @@ To build and run coupled models you will need the source code for the other comp
 ```
 cd src
 ```
-_All of the commands below take place in this extras directory_.
+_All of the commands below take place in this `src/` directory_.
 
 ## SIS
 
