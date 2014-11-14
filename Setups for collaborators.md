@@ -20,7 +20,7 @@ Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-*
 * Forks of all the above
   - You want to do it all - go for it!
 
-Any of these setups is possible (and more). The decision tree in [[Installation of MOM6 and SIS2 for collaborators and end-users]] covers all the above setups.
+Any of these setups is possible (and more). The instructions in [[Installing MOM6 and SIS2]] covers most of the above setups.
 
 ### About GitHub forks
 
@@ -33,3 +33,5 @@ Any of these setups is possible (and more). The decision tree in [[Installation 
   - Syncing is manual, not automatic.
 - You can treat a fork like a branch. It is really much much more than a branch but but you _can_ treat as one.
 - You can think of a fork as a "multi-branch", where you branch of every existing branch. (However, at this point it is best not to think to deeply.).
+
+Next see [[Obtaining make templates from FRE]] or return to [[Installing MOM6 and SIS2]].
