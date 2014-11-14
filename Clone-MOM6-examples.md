@@ -21,4 +21,36 @@ Depending on whether you have write access to the CommerceGov repositories on Gi
 
 From here on, all commands will take place within the `MOM6-examples` directory you just created (or the name you chose instead of `MOM6-examples`).
 
-You should now see [[Forking MOM6]].
+Next see [[Forking MOM6]].
+
+***
+#### Comment
+By way of explanation, the above one line "recursive clone" is equivalent to the follow steps:
+```
+git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
+cd MOM6-examples
+git submodule init
+git submodule update
+```
+where the last line in turn is equivalent to
+```
+git submodule update src/FMS
+git submodule update src/MOM6
+git submodule update src/SIS2
+git submodule update tools/matlab/gtools
+git submodule update tools/python/025gridGeneration/MIDAS
+```
+Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
+
+#### Tip
+Turn on "colors" in git for with:
+```
+git config --global color.ui true
+```
+Choose `tkdiff` for difftool and avoid prompts:
+```
+git config --global diff.tool tkdiff
+git config --global difftool.prompt false
+```
+
+Next see [[Forking MOM6]].
