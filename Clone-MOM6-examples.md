@@ -19,7 +19,11 @@ Depending on whether you have write access to the CommerceGov repositories on Gi
   git clone --recursive git@github.com:<your_github_account_here>/NOAA-GFDL-MOM6-examples.git MOM6-examples
   ```
 
+_That's it!_ You should now have MOM6 and SIS2 and all the configuration data for numerous examples.
+
 From here on, all commands will take place within the `MOM6-examples` directory you just created (or the name you chose instead of `MOM6-examples`).
+
+Depending on the privileges of your GitHub account, you might need to adjust the setup for the MOM6 and SIS2 sub-modules which is handled in the next step.
 
 Next see [[Forking MOM6]].
 
