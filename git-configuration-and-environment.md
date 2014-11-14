@@ -7,7 +7,7 @@ It is helpful to have a recent version of `git`. Some features such as _sub-modu
 ```
 git --version
 ```
-to find out what version you have.
+to find out what version you have. These instructions on this wiki have been tested with `git --version`` 1.7.10.4.
 
 ## Your environment
 First be sure you have access to ```git```. On the _gaea_ machine you might need to do:
@@ -35,4 +35,4 @@ git config --global diff.tool tkdiff
 git config --global difftool.prompt false
 ```
 
-Now return to [[Installation of MOM6 and SIS2 for collaborators and end-users]] or [[Installation of MOM6 and SIS2]] (for developers).
+Now return to [[Installing MOM6 and SIS2]].
