@@ -28,4 +28,4 @@ MOM6 is separated into two repositories, MOM6-examples and MOM6. MOM6 contains t
   1. [[Setup for developers]] (with write-access on GitHub)
 
 
-Next you should see [[Obtaining make templates from FRE]].
+Next you should see [[Clone MOM6-examples]] or return [[Home]].
