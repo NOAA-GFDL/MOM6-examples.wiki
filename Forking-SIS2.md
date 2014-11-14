@@ -29,4 +29,4 @@ If you do **NOT** have write access to the CommerceGov repositories and you want
   git remote add gfdl git@github.com:CommerceGov/NOAA-GFDL-SIS2.git
   ```
 
-You should now see [[Forking SIS2]].
+You should now see [[Obtaining make templates from FRE]].
