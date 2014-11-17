@@ -1,5 +1,5 @@
 # Running a model
-The means by which you run a compiled executable depend on the particular platform you are on.
+The means by which you run a compiled executable depends on the particular platform you are on.
 
 ## Working on gaea
 On _gaea_ you will be logged into a front-end node on which you compiled. The model executable can only execute in parallel on the compute nodes. The executable is loaded on to the compute nodes with the `aprun` command which is invoked from a batch node. Job scripts (batch scripts) run on the batch nodes and are normally  submitted from the front-end nodes. In brief:
