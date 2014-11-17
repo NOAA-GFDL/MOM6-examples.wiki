@@ -4,13 +4,13 @@
 Be sure that `git` is setup and that you can "talk" to GitHub. See [[git configuration and environment]] for details.
 
 ### Where to download/install
-On the _gaea_ platform all files must be visible to the compute nodes in order to run a simulation and so the files are best placed on the lustre file system. Be aware that many parts of the lustre file system are swept. To avoid having files swept work use the unswept area, e.g.:
+On the _gaea_ platform all files must be visible to the compute nodes in order to run a simulation and so the files are best placed on the lustre file system. Be aware that many parts of the lustre file system are swept (i.e., your files are erased). To avoid having files swept, it is best to use the unswept area, e.g.:
 ```
 cd /lustre/f1/unswept/Stephen.Hallberg/
 ```
-then execute the clone procedure detailed next. Note that the lustre file system is **NOT** backed up. The home file system is backed up but of limited size and since it is not visible from the compute nodes it using home is more involved.
+then execute the clone procedure detailed next. Note that the lustre file system is **NOT** backed up. The home file system is backed up but of limited size, and since it is not visible from the compute nodes, using home is more difficult.
 
-Use `git` to **push to GitHub regularly** when you source and edits are on a non-backed up file system (like lustre).
+Use `git` to **push to GitHub regularly** when your source and edits are on a non-backed up file system (like lustre).
 
 On other HPC systems you will need to find an appropriate location to store your files.
 
