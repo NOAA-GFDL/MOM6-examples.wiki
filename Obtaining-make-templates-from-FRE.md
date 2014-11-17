@@ -7,7 +7,7 @@ cd MOM6-examples
 mkdir build
 cd build
 ```
-If you are on the _gaea_ platform, and can reach the GFDL CVS server, then from the `/build` directory execute the commands:
+If you are on the _gaea_ platform, and can reach the GFDL CVS server, then from the "/build" directory execute the commands:
 ```
 module load fre
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -r fre-commands-bronx-7 -P -d site fre/fre-commands/site
