@@ -1,6 +1,6 @@
 # Obtaining other components for coupled models
 
-To build and run coupled models you will need the source code for the other components in the coupled system. Some of these are only available from with the GFDL firewall. We place all of these packages under the `src/` directory within MOM6-examples; from the `MOM6-examples` directory do:
+To build and run coupled models you will need the source code for the other components in the coupled system. Some of these are only available from within the GFDL firewall. We place all of these packages under the `src/` directory within MOM6-examples; from the `MOM6-examples` directory execute the commands:
 ```
 cd src
 ```
@@ -8,7 +8,7 @@ _All of the commands below take place in this `src/` directory_.
 
 ## SIS
 
-SIS is the original version of the GFDL B-grid sea-ice component. From above the MOM6-examples directory:
+SIS is the original version of the GFDL B-grid sea-ice component. From within the `/src` directory:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_coupler_ogrp -P -d SIS ice_sis
 ```
