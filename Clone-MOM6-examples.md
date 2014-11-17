@@ -6,7 +6,7 @@ Be sure that `git` is setup and that you can "talk" to GitHub. See [[git configu
 
 Depending on whether you have write access to the CommerceGov repositories on GitHub or not, and depending on whether you want to be able to push your own commits to GitHub, you should follow one of these two paths:
 
-1. **If you have write access to CommerceGov/NOAA-GFDL-MOM6-examples OR you do not want to upload you own changes to MOM6-examples** then you can simply clone the master MOM6-examples repository. This applies to most GFDL/MOM6 developers.
+1. **If you have write access to CommerceGov/NOAA-GFDL-MOM6-examples OR you do not want to upload your own changes to MOM6-examples** then you can simply clone the master MOM6-examples repository. This applies to most GFDL/MOM6 developers.
   ```
   git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
   ```
