@@ -28,4 +28,6 @@ The MOM6-examples repository provides all the configuration data for MOM6 and SI
   1. [[Sub-module has modified content]]
   1. [[Sub-module has new commits]]
   1. [[When and where to branch]]
+1. [[Workflow for collaborators on forks]]
+  1. [[Syncing a fork with the master]]
 1. [[MOM6 repository policies]]
