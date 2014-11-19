@@ -6,7 +6,7 @@ MOM6 source code management (SCM) is conducted using git. git is a distributed S
 
 There are initially two official repositories: one on github.com, the other at gitlab.gfdl.noaa.gov. Bear in mind that your working directory is also a repository in it’s own right. There will also be forks of repositories (snapshots of a repository) that become self contained repositories. Ultimately, there will also be a third official repository with public visibility on GitHub.
 
-GitHub provides robust hosting with a modern web interface for collaboration, both with external developers and within a private project. GitLab is a free, open source, self-hosted alternative to GitHub which lives within our firewall.
+GitHub provides robust hosting with a modern web interface for collaboration, both with external developers and within a private project. GitLab is a free, open source, self-hosted alternative to GitHub which lives within the GFDL firewall.
 
 # Context
 
@@ -18,9 +18,9 @@ A **repository** primarily contains files and their history. It may also contain
 
 **Cloning** creates a local copy of a remote repository into a working directory (better thought of as a local working repository). It typically will be a complete copy including all the remote history up to the point when you cloned. Once cloned, your local repository is disconnected and needs to pull down updates from the parent to stay in sync.
 
-<b>Commit</b>ting is the process of adding changes to the repository history. It is not file based but repository based. This distinction is powerful because it allows API changes (arguments lists and calls) to be associated and consistent. Commits are always made to your local working repository.
+<b>Commit</b>ting is the process of adding changes to the repository history. It is not file based but repository based. This distinction is powerful because it allows API changes (argument lists and calls) to be associated and consistent. Commits are always made to your local working repository.
 
-<b>Push</b>ing is the processing of sending your new history up to a parent (or other) remote repository. Until you push, all your commits are not shared with others using the same remote. Until you push, you can rearrange your commits, retroactively edit them and do other mischievous things. Once you have pushed your commits, there is no going back.
+<b>Push</b>ing is the process of sending your new history up to a parent (or other) remote repository. Until you push, all your commits are not shared with others using the same remote. Until you push, you can rearrange your commits, retroactively edit them and do other mischievous things. Once you have pushed your commits, there is no going back.
 
 <b>Fetch</b>ing is the process of updating your copy of the remote repositories. This does not change your local repository.
 
