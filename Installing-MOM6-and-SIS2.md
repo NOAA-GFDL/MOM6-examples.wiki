@@ -21,6 +21,7 @@ MOM6 is separated into two repositories, MOM6-examples and MOM6. MOM6 contains t
   1. [[Clone MOM6-examples]]
     1. [[Forking MOM6]]
     1. [[Forking SIS2]]
+    1. [[Cloning FMS and setting your versions]]
     1. More info on [[Setups for collaborators]]
   1. [[Obtaining make templates from FRE]]
   1. [[Obtaining other components for coupled models]]
