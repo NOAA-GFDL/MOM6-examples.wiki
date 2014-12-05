@@ -10,6 +10,7 @@ The MOM6-examples repository provides all the configuration data for MOM6 and SI
   1. [[Clone MOM6-examples]]
     1. [[Forking MOM6]]
     1. [[Forking SIS2]]
+    1. [[Cloning FMS and setting your versions]]
     1. Info on [[Setups for collaborators]]
   1. [[Obtaining make templates from FRE]]
   1. [[Obtaining other components for coupled models]]
