@@ -55,15 +55,4 @@ git submodule update tools/python/025gridGeneration/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
 
-#### Tip
-Turn on "colors" in git for with:
-```
-git config --global color.ui true
-```
-Choose `tkdiff` for difftool and avoid prompts:
-```
-git config --global diff.tool tkdiff
-git config --global difftool.prompt false
-```
-
 Next see [[Forking MOM6]].
