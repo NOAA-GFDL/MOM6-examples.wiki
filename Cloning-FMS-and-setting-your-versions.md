@@ -7,4 +7,6 @@ git submodule update
 ```
 The first line has probably been effected already but does no harm. The second line will clone any missing sub-modules and checkout the correct versions of each.
 
+Why doesn't "FMS" appear in any of the commands? `git submodule update` updates all sub-modules. `git submodule update src/FMS` can be used to update just the FMS sub-module.
+
 Next you should see [[Obtaining make templates from FRE]] or return to [[Installing MOM6 and SIS2]].
