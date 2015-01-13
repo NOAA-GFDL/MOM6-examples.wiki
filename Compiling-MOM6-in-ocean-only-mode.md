@@ -1,7 +1,7 @@
 # Compiling MOM6 in ocean-only mode
 
 ## Setup a compiler environment
-Use specific versions of compilers and libraries to obtain the same solutions that are checked in for verification. We typically store the necessary commands in a file. For example, from just above the "build/" directory you just created type:
+Use specific versions of compilers and libraries to obtain the same model solutions that are checked in for verification. We typically store the necessary commands in a file. For example, from just above the "build/" directory you just created type:
 ```
 mkdir -p build/intel
 cat << EOFA > build/intel/env
