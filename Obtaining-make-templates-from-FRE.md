@@ -1,5 +1,5 @@
 # Obtaining make templates and tools
-The Flexible Runtime Enbironment (FRE) provides the tools and make templates needed to compile MOM6 and other GFDL model components.
+The Flexible Runtime Environment (FRE) provides the tools and make templates needed to compile MOM6 and other GFDL model components.
 
 This step will create two directories "site/" and "bin/" which you can place wherever you want. In these instructions we will place them under a new build/ directory within MOM6-examples:
 ```
