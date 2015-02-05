@@ -6,6 +6,7 @@ There are many combinations of operations a developer might have to enact which 
 
 1. [[Workflow for developers]] (GFDL)
   1. [[git status and fetch]]
+  1. [[Creating a branch]]
   1. [[Your branch is behind and can be fast-forwarded - git pull]]
   1. [[Commit procedure for MOM6 and MOM6-examples]]
   1. [[Your branch is ahead - git push]]
