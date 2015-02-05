@@ -8,7 +8,7 @@ git checkout dev/master
 git branch user/abc/my_little_idea
 git checkout user/abc/my_little_idea
 ```
-where `abc` are your user initials (we typically use initials for legacy reason but you could use you GitHub account name is you prefer) and `my_little_idea` is a descriptive branch name. Notice that the first step was to checkout `dev/master`. This ensures the branch originates from `dev/master` which is a generally good idea although there are occasions where you might branch from another branch.
+where `abc` are your user initials (we typically use initials for legacy reason but you could use your GitHub account name if you prefer) and `my_little_idea` is a descriptive branch name. Notice that the first step was to checkout `dev/master`. This ensures the branch originates from `dev/master` which is a generally good idea although there are occasions where you might branch from another branch.
 
 Without the second checkout, the current working directory would still show `dev/master`. The `git branch` creates the branch but does not move you on to it.
 
