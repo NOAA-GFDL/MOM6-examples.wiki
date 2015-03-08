@@ -1,6 +1,6 @@
 # Creating a branch
 
-When you are making a set of related code or configuration changes if is best practice to do so on a specific branch. Our [branch naming policy](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#branches-on-mom6-repositories) recommends branch names of the form `user/abc/description` for personal updates or `dev/description' for updates you are working on collectively.
+When you are making a set of related code or configuration changes it is best practice to do so on a specific branch. Our [branch naming policy](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#branches-on-mom6-repositories) recommends branch names of the form `user/abc/description` for personal updates or `dev/description' for updates you are working on collectively.
 
 To create your new branch:
 ```
