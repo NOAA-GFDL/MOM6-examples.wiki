@@ -1,10 +1,10 @@
 Here are a few git commands.
 
-gitk fname
++ gitk fname
 
 To pop various windows with history, comparisons, etc. 
 
-git log  
++ git log  
 
 For logs of the changes made to the branch
 
