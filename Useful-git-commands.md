@@ -8,6 +8,10 @@ To pop various windows with history, comparisons, etc.
 
 For logs of the changes made to the branch
 
++ git diff MOM6  
+
+to see what files differ. 
+
 + git submodule update src/SIS2  
 
 An example of updating to a new submodule that has evolved outside of our main development path.  Updating all submodules is necessary to ensure that local changes are compatible across all the submodules.     
