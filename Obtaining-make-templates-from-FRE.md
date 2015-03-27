@@ -9,6 +9,7 @@ cd build
 ```
 If you are on the _gaea_ platform, and can reach the GFDL CVS server, then from the "/build" directory execute the commands:
 ```
+module use -a /ncrc/home2/fms/local/modulefiles
 module load fre
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -r fre-commands-bronx-7 -P -d site fre/fre-commands/site
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -r fre-commands-bronx-7 -P -d bin bin-pub
