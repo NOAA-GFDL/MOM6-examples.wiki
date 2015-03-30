@@ -41,4 +41,29 @@ mkdir -p AM2
 rm -rf AM2/atmos_fv_dynamics/driver/solo
 ```
 
+## coupler
+
+coupler is needed for any configuration other than ocean-only.
+```
+git clone git@gitlab.gfdl.noaa.gov:coupler_devel/coupler.git
+```
+or, if you do not have an account on gitlab.gfdl.noaa.gov,
+```
+git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
+```
+
+## atmos_null
+
+atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. From within the `/src` directory:
+```
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_coupler_ogrp -P atmos_null
+```
+
+## land_null
+
+land_null is a "dummy" set or modules that provide the land's APIs but do nothing. From within the `/src` directory:
+```
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_coupler_ogrp -P land_null
+```
+
 Next see [[Obtaining INPUT data sets]].
