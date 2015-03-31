@@ -76,4 +76,11 @@ land_null is a "dummy" set or modules that provide the land's APIs but do nothin
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P land_null
 ```
 
+## iceparam
+
+Iceparam is also needed to run a ocean-sea ice coupled model. From within the `/src` directory:
+```
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P ice_param
+```
+
 Next see [[Obtaining INPUT data sets]].
