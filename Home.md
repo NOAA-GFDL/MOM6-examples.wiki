@@ -16,7 +16,10 @@ The MOM6-examples repository provides all the configuration data for MOM6 and SI
   1. [[Obtaining other components for coupled models]]
   1. [[Obtaining INPUT data sets]]
   1. [[Setup for developers]] (with write-access on GitHub)
-1. [[Compiling MOM6 in ocean-only mode]]
+1. [[Compiling MOM6]]
+  1. [[Set up a compiler environment]]
+  1. [[Compiling MOM6 in ocean-only mode]]
+  1. [[Compiling MOM6 in MOM6 SIS2 coupled mode]]
   1. [[Using different compilers on gaea]]
 1. [[Running a model]]
   1. [[Running and changing the "benchmark" test]]
