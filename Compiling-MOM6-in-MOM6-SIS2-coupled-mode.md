@@ -1,6 +1,6 @@
 # Compiling MOM6 in MOM6-SIS2 coupled mode
 
-The first two steps in the coupled compilation are identical to the steps required for compiling in ocean only mode. These two steps are 1. Setup a compiler environment, 2. Compile the FMS shared code. If you have already done these for the ocean only compiling, you can skip them.
+The first two steps in the coupled sea ice-ocean compilation are identical to the steps required for compiling in ocean only mode. These two steps are 1. Setup a compiler environment, 2. Compile the FMS shared code. If you have already done these for the ocean only compiling, you can skip them.
 
 ## Setup a compiler environment
 Use specific versions of compilers and libraries to obtain the same model solutions that are checked in for verification. We typically store the necessary commands in a file. For example, from just above the "build/" directory you just created type:
