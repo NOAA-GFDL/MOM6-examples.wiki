@@ -6,6 +6,16 @@ cd src
 ```
 _All of the commands below take place in this `src/` directory_.
 
+### Which components do I need?
+
+Experiment group     | Components under src/
+---------------------|----------------------
+ocean_only/          | MOM6 FMS
+ice_ocean_SIS/       | MOM6 SIS FMS atmos_null coupler land_null ice_param
+ice_ocean_SIS2/      | MOM6 SIS2 FMS atmos_null coupler land_null ice_param
+coupled_AM2_LM3_SIS  | MOM6 SIS FMS AM2 LM3 coupler ice_param
+coupled_AM2_LM3_SIS2 | MOM6 SIS2 FMS AM2 LM3 coupler ice_param
+
 ## SIS
 
 SIS is the original version of the GFDL B-grid sea-ice component. From within the `/src` directory:
