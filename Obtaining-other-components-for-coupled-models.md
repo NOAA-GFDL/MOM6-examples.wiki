@@ -56,14 +56,14 @@ git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
 
 atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. From within the `/src` directory:
 ```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_coupler_ogrp -P atmos_null
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P atmos_null
 ```
 
 ## land_null
 
 land_null is a "dummy" set or modules that provide the land's APIs but do nothing. From within the `/src` directory:
 ```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_coupler_ogrp -P land_null
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P land_null
 ```
 
 Next see [[Obtaining INPUT data sets]].
