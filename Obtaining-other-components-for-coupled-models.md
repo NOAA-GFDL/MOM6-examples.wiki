@@ -68,6 +68,10 @@ atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P atmos_null
 ```
+This should create a atoms_null directory inside the src directory. One more command is needed. From within the `/src/atmos_null` directory:
+```
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P atmos_param/diag_integral atmos_param/monin_obukhov
+```
 
 ## land_null
 
