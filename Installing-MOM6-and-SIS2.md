@@ -29,4 +29,4 @@ MOM6 is separated into two repositories, MOM6-examples and MOM6. MOM6 contains t
   1. [[Setup for developers]] (with write-access on GitHub)
 
 
-Next you should see [[Clone MOM6-examples]], [[Compiling MOM6 in ocean only mode]],[[Compiling MOM6 in ocean only mode]], or return [[Home]].
+Next you should see [[Clone MOM6-examples]], [[Compiling MOM6 in ocean only mode]], [[Compiling MOM6 in MOM6 SIS2 coupled mode]], or return [[Home]].
