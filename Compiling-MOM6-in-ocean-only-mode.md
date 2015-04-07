@@ -15,7 +15,7 @@ The above creates the file ```build/intel/shared/repro/Makefile``` which you can
 ```
 (cd build/intel/shared/repro/; source ../../env; make NETCDF=4 REPRO=1 libfms.a)
 ```
-which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.
+which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". 
 
 ## Compiling the MOM6 source
 With the FMS library compiled, you can now setup a compilation folder for the MOM6 code:
