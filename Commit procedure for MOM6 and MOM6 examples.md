@@ -1,6 +1,6 @@
 # Commit procedure for MOM6 and MOM6 examples
 
-The section "A core-developer working on GitHub" in the [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6/wiki/MOM6-repository-policies#1-a-core-developer-working-on-github) document outlines the procedure for testing and commit in the context of one repository. This page illustrates how to make coordinate commits between two repositories, namely MOM6-examples and the sub-module MOM6. The same applies to the sub-module SIS2.
+The section "A core-developer working on GitHub" in the [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#1-a-core-developer-working-on-github) document outlines the procedure for testing and commit in the context of one repository. This page illustrates how to make coordinate commits between two repositories, namely MOM6-examples and the sub-module MOM6. The same applies to the sub-module SIS2.
 
 The usual workflow for code development is
 
@@ -8,7 +8,7 @@ The usual workflow for code development is
 
   This typically involves editing source code, compiling with all compilers, running tests with all executables and checking answers.
 
-  Rules for commiting to dev/master are in section [Policies for dev/master](https://github.com/CommerceGov/NOAA-GFDL-MOM6/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
+  Rules for commiting to dev/master are in section [Policies for dev/master](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
   1. each commit compiles without errors using all sanctioned compilers.
   1. regression tests pass with all the sanctioned compilers.
   1. commits are logged following the commit logging guidelines.
