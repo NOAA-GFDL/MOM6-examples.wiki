@@ -1,4 +1,12 @@
-# MOM6-examples wiki
+Welcome to **MOM6** - an open-source ocean model from the developers of GOLD (https://code.google.com/p/gold-omod/) and MOM5 (mom-ocean.org). 
+
+## Quick navigation
+
+| About MOM6 | Getting Started | Developers Guide / Contributing | Technical Documentation | 
+
+
+## Need help? 
+
 
 The MOM6-examples repository provides all the configuration data for MOM6 and SIS2 experiments. The MOM6 and SIS2 source codes reside in their own repositories. This wiki is devoted to the installation and setup of MOM6 & SIS2, as well as the procedures for working with these three repositories. The rationale about the three-repositories is provided in [[about MOM6-examples]].
 
