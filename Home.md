@@ -1,4 +1,4 @@
-Welcome to **MOM6** - an open-source ocean model from the developers of GOLD (https://code.google.com/p/gold-omod/) and MOM5 (mom-ocean.org). 
+Welcome to **MOM6** - an open-source ocean model based on GOLD (https://code.google.com/p/gold-omod/) and MOM5 (http://mom-ocean.org). This wiki describes the installation and setup of MOM6 and SIS2. 
 
 ## Quick navigation
 
