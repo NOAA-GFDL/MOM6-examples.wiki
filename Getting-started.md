@@ -1,17 +1,19 @@
 # Getting Started
 
-There are four broad steps in this section. Each step may differ slightly depending on your platform.
+There are four broad steps in this section: 
 
   1. [Downloading the source code and related tools.](#Downloading)
   2. [Compiling the models.](#Compilation)
   3. [Running a test case.](#Running)
   4. [Checking your results.](#Check-your-results)
 
+After following these you'll have the model(s) compiled and running basic test cases.
+
 ## Downloading
 
 ### Check that `git` is configured
 
-Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [[git configuration and environment]] for details.
+Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [[git configuration and environment]] or [[Set Up Git|https://help.github.com/articles/set-up-git/]] for details.
 
 ### Where to download/install
 
@@ -130,7 +132,7 @@ For further explanation and answers to common problems with compilation see: [[C
 
 ## Running the model
 
-How a test is run depends a lot on your platform. On most systems you'll need to use the scheduling system to get access to compute nodes. For example, see "Working on Gaea" below. If this is not the case, or you already have an interactive session on a compute node, then to run the double-gyre test with 8 PEs, `cd` to the double_gyre directory and launch the executable:
+How a test is run depends a lot on your platform. On most systems you'll need to use the scheduling system to get access to compute nodes. For example, see "Working on Gaea" below. If this is not the case, or you already have an interactive session on a compute node, then simply execute the following:
 
 ```
 cd ocean_only/double_gyre/
