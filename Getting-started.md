@@ -1,8 +1,8 @@
 # Getting Started
 
-There are four broad steps in this section. Each step may differ slightly depending on you platform.
+There are four broad steps in this section. Each step may differ slightly depending on your platform.
 
-  1. Downloading the source code and related tools. 
+  1. [Downloading the source code and related tools.](#Downloading)
   2. Compiling the models.
   3. Running a test case.
   4. Checking your results. 
@@ -21,9 +21,9 @@ cd /lustre/f1/unswept/Stephen.Hallberg/
 ```
 Note that the lustre file system is **NOT** backed up. The home file system is backed up but of limited size, and since it is not visible from the compute nodes, using home is more difficult.
 
-In general if you are making changes to the source code it''s important to use `git` to **push to GitHub regularly**. This is especially true when your source and edits are on a non-backed up file system (like lustre).
+In general if you are making changes to the source code it's important to use `git` to **push to GitHub regularly**. This is especially true when your source and edits are on a non-backed up file system (like lustre).
 
-If you are running the model on a desktop/laptop then it doesn''t matter where you put the source. 
+If you are running the model on a desktop/laptop then it doesn't matter where you put the source. 
 
 ### Cloning the repositories
 
