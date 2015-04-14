@@ -3,7 +3,7 @@
 There are four broad steps in this section. Each step may differ slightly depending on your platform.
 
   1. [Downloading the source code and related tools.](#Downloading)
-  2. Compiling the models.
+  2. [Compiling the models.](#Compilation)
   3. Running a test case.
   4. Checking your results. 
 
@@ -41,3 +41,5 @@ MOM6 is separated into two repositories, MOM6-examples and MOM6. MOM6 contains t
 
 
 Next you should see [[Clone MOM6-examples]], [[Compiling MOM6 in ocean only mode]], [[Compiling MOM6 in MOM6 SIS2 coupled mode]], or return [[Home]].
+
+## Compilation
