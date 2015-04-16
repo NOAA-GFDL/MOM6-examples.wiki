@@ -1,13 +1,13 @@
 # Getting Started
 
-There are four broad steps in this section: 
+There are four broad steps in this section:
 
   1. [Downloading the source code and related tools.](#Downloading)
   2. [Compiling the models.](#Compilation)
   3. [Running a test case.](#Running)
   4. [Checking your results.](#Check-your-results)
 
-After following these you'll have the model(s) compiled and running basic test cases.
+After following these steps you'll have the model(s) compiled and running test cases.
 
 ## Downloading
 

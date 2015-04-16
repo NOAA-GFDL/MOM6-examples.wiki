@@ -2,10 +2,10 @@ Welcome to **MOM6** - a next-generation open-source ocean model that combines th
 
 ## Quick navigation
 
-| [[About MOM6|MOM6-overview]]  | [[Getting Started|Getting-started]] | [[Developers Guide|Developers-guide]] | [[Technical Documentation|Technical-documentation]] |
-|-------------------|-------------|-------------------|----------------|
-| [[/images/help.png]] | [[images/tools.png]] |[[images/users.png]] | [[images/database.png]] |
-| Introducing MOM6 - background and overview. | A step-by-step guide to building and running MOM6. | About the community and how to contribute. | Detailed technical documentation and publications. |
+| [[About MOM6|MOM6-overview]]  | [[Getting Started|Getting-started]] | [[Tutorials|Tutorials]] | [[Developers Guide|Developers-guide]] | [[Technical Documentation|Technical-documentation]] |
+|-------------------|-------------|-------------------|-------------------|----------------|
+| [[/images/help.png]] | [[images/tools.png]] |[[images/users.png]] |[[images/users.png]] | [[images/database.png]] |
+| Introducing MOM6 - background and overview. | A step-by-step guide to building and running MOM6. | Explore the test cases. | About the community and how to contribute. | Detailed technical documentation and publications. |
 
 ## Getting help and reporting issues
 
@@ -18,7 +18,5 @@ For all help requests and error reports please use:
 
 ### For self-help
 
-_Setup information_ is intended to be primarily supported via the [[MOM6-examples wiki|Home]] (that you are already reading). _It is a "wiki" so feel free to correct and contribute_.
-
-An _API_ documentation is in progress. A user guide for working with the MOM6 ocean model will magically appear one day.
+Setting up and running the model is primarily supported via the [[MOM6-examples wiki|Home]] (that you are already reading). _It is a "wiki" so feel free to correct and contribute_.
 
