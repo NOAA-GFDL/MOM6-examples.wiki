@@ -25,14 +25,14 @@ If you do **NOT** have write access to the CommerceGov repositories and you want
   git remote set-url origin git@github.com:<your_github_account_here>/NOAA-GFDL-MOM6.git
   ```
 
-Then update with:
+  Then update with:
 
   ```
   git checkout master
   git pull
   ```
 
-You can use any combination of CommerceGov and personal submodules/repositories within MOM6-examples.
+You can use any combination of CommerceGov and personal repositories as submodules within MOM6-examples.
 
 ### NOAA employees and contractors
 
@@ -49,7 +49,7 @@ However, as a developer you will probably want to edit code in the sub-modules a
 ```
 Under most circumstances, a `git status` in MOM6-examples will reveal that nothing appears to have changed. That is because the HEAD of dev/master on all repositories are in sync and consistent with those recorded in MOM6-examples. If you ever issue a `git submodule update` then the submodule(s) will be reset to the appropriate detached state.
 
-### Comment
+### Further explanation
 By way of explanation, the "recursive clone" in the previous sections is equivalent to the follow steps:
 ```
 git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
