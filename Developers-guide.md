@@ -4,7 +4,7 @@ MOM6 is an open source project. This means that it relies on a global community 
 
 MOM6 uses [[Github|https://github.com]] to manage collaboration. If you are not familiar with GitHub, don't worry, there's lots of excellent documentation out there. For example these [[guides|https://guides.github.com/]], in particular contributing to an open source project is explained [[here|https://guides.github.com/activities/contributing-to-open-source/]]. Please read through this before continuing, it will make it a lot easier to understand the terminology.
 
-## How to update the wiki
+## How to update this wiki
 
 TBC.
 

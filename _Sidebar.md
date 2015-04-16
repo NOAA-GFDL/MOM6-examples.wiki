@@ -2,7 +2,7 @@
 
 **[[Getting Started]]**
 
-* [[Download]]
+* [[Download|[Getting-started](#Downloading)]]
 * [[Compile]]
 * [[Run]]
 * [[Verify]]
