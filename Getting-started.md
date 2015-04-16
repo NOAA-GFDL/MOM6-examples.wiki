@@ -160,7 +160,7 @@ Although this shell can see /home the executable will not be able to. Therefore 
 
 ## Checking your results
 
-Once you've run the modeul you'll get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
+Once you've run the module you'll get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
 
 We define the test in terms of the contents of the file `timestats`.
 ```

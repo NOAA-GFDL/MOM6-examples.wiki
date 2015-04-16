@@ -1,6 +1,6 @@
 # Developers Guide / How to Contribute
 
-MOM6 is an open source project. This means that it relies on a global community of users and developers to maintain and improve the model. It is lisenced under the [[GPLv3|https://www.gnu.org/licenses/quick-guide-gplv3.html]]. If you use MOM6 and find anything that needs fixing, or make changes that you think could be useful to others, please contribute to the source code.
+MOM6 is an open source project. This means that it relies on a global community of users and developers to maintain and improve the model. It is licenced under the [[GPLv3|https://www.gnu.org/licenses/quick-guide-gplv3.html]]. If you use MOM6 and find anything that needs fixing, or make changes that you think could be useful to others, please contribute to the source code.
 
 MOM6 uses [[Github|https://github.com]] to manage collaboration. If you are not familiar with GitHub, don't worry, there's lots of excellent documentation out there. For example these [[guides|https://guides.github.com/]], in particular contributing to an open source project is explained [[here|https://guides.github.com/activities/contributing-to-open-source/]]. Please read through this before continuing, it will make it a lot easier to understand the terminology.
 
@@ -12,7 +12,7 @@ TBC.
 
 ### Collaborators
 
-If you do **NOT** have write access to the CommerceGov repositories and you want to be able to push your own changes to MOM6-examples (or MOM6, SIS2, FMS) source code up to GitHub then you'll need to fork one or more NOAA-GFDL-MOM6-* repositories. For exmaple, if you want to make changes to MOM6-examples, then take the following steps.
+If you do **NOT** have write access to the CommerceGov repositories and you want to be able to push your own changes to MOM6-examples (or MOM6, SIS2, FMS) source code up to GitHub then you'll need to fork one or more NOAA-GFDL-MOM6-* repositories. For example, if you want to make changes to MOM6-examples, then take the following steps.
 
 1. Click on "Fork" (near the top-right) of this [link to NOAA-GFDL-MOM6-examples on GitHub](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples), select your GitHub account.
 2. GitHub will take you to your own fork which will be at a different URL of the form `https://github.com/<your_github_account_here>/NOAA-GFDL-MOM6-examples`. On the right side, you will see either "HTTPS clone URL" or "SSH clone URL". Select "SSH" and then copy the URL.
@@ -79,7 +79,7 @@ As a collaborator it's largely up to you how you manage your own forked reposito
 
 #### Syncing a fork with the CommerceGov repositories
 
-Imagine that some changes are made to the main (upstream) GommerceGov repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
+Imagine that some changes are made to the main (upstream) CommerceGov repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
 
   ```
   git remote add upstream git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git
@@ -91,9 +91,9 @@ Imagine that some changes are made to the main (upstream) GommerceGov repository
 
 Whether you are working on a branch or a fork, when you have code ready to submit to the core developers to merge onto dev/master you should make a "pull request". This is managed via the github website.
 
-1. Navigate to your branch (either via the branch tab or thepull down menu in the commits tab).
+1. Navigate to your branch (either via the branch tab or the pull down menu in the commits tab).
 
-2. Click the green icon, ![image alt text](compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create puul request".
+2. Click the green icon, ![image alt text](compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create pull request".
 
 3. The next page shows you the change relative to where you start your branch on dev/master.
 
