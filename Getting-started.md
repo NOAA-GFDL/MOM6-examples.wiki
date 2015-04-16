@@ -66,6 +66,10 @@ wget ftp.gfdl.noaa.gov:/pub/aja/FRE_bin+site_bronx-7.tgz
 tar vxf FRE_bin+site_bronx-7.tgz
 ```
 
+### Other components for coupled models
+
+See [[Obtaining other coupled model components|Obtaining-other-components-for-coupled-models.md]]
+
 ### Having trouble with the download step?
 
 Please see further explanation and some common problems [[here|Download-problems]]

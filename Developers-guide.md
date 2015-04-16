@@ -4,11 +4,15 @@ MOM6 is an open source project. This means that it relies on a global community 
 
 MOM6 uses [[Github|https://github.com]] to manage collaboration. If you are not familiar with GitHub, don't worry, there's lots of excellent documentation out there. For example these [[guides|https://guides.github.com/]], in particular contributing to an open source project is explained [[here|https://guides.github.com/activities/contributing-to-open-source/]]. Please read through this before continuing, it will make it a lot easier to understand the terminology.
 
-## Setting up your repositories
+## How to update the wiki
+
+TBC.
+
+## Setting up your code repositories
 
 ### Collaborators
 
-If you do **NOT** have write access to the CommerceGov repositories and you want to be able to push your own changes to MOM6-examples (or MOM6, SIS2, FMS) source code up to GitHub then you can fork the NOAA-GFDL-MOM6-examples repository on GitHub with the following steps.
+If you do **NOT** have write access to the CommerceGov repositories and you want to be able to push your own changes to MOM6-examples (or MOM6, SIS2, FMS) source code up to GitHub then you'll need to fork one or more NOAA-GFDL-MOM6-* repositories. For exmaple, if you want to make changes to MOM6-examples, then take the following steps.
 
 1. Click on "Fork" (near the top-right) of this [link to NOAA-GFDL-MOM6-examples on GitHub](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples), select your GitHub account.
 2. GitHub will take you to your own fork which will be at a different URL of the form `https://github.com/<your_github_account_here>/NOAA-GFDL-MOM6-examples`. On the right side, you will see either "HTTPS clone URL" or "SSH clone URL". Select "SSH" and then copy the URL.
@@ -71,9 +75,56 @@ Knowing this, you can avoid downloading various of the submodules. For instance,
 
 ### Collaborators
 
+As a collaborator it's largely up to you how you manage your own forked repositories. However there's a couple of things that you'll need to know how to do when you want to send your changes back to the main, or 'upstream' repository.
+
+#### Syncing a fork with the CommerceGov repositories
+
+Imagine that some changes are made to the main (upstream) GommerceGov repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
+
+  ```
+  git remote add upstream git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git
+  git fetch upstream
+  git merge upstream/master
+  ```
+
+#### Creating a pull request
+
+Whether you are working on a branch or a fork, when you have code ready to submit to the core developers to merge onto dev/master you should make a "pull request". This is managed via the github website.
+
+1. Navigate to your branch (either via the branch tab or thepull down menu in the commits tab).
+
+2. Click the green icon, ![image alt text](compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create puul request".
+
+3. The next page shows you the change relative to where you start your branch on dev/master.
+
+4. Click ![image alt text](create_pull_request.png).
+
+5. Fill out a descriptive but succinct title
+
+6. In the comment box, please summarize all the commits involved and explain or justify the code changes.
+
+7. Then click ![image alt text](send_pull_request.png) and you are done.
+
+
 ### NOAA employees and contractors
+
+There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
+
+1. [[Workflow for developers]] (GFDL)
+  1. [[git status and fetch]]
+  1. [[Creating a branch]]
+  1. [[Your branch is behind and can be fast-forwarded - git pull]]
+  1. [[Commit procedure for MOM6 and MOM6-examples]]
+  1. [[Your branch is ahead - git push]]
+  1. [[Your branch has diverged - git pull --rebase]]
+  1. [[Sub-module has modified content]]
+  1. [[Sub-module has new commits]]
+  1. [[When and where to branch]]
+  1. [[Useful git commands]]
 
 ## Testing
 
 ## Policies
+
+Detailed repository conventions and policies can be found [[here|MOM6-repository-policies]]
 

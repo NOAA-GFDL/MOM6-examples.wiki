@@ -1,7 +1,7 @@
 
 # Technical Documentation
 
-## Using Doxygen
+## Browse the source code using Doxygen
 
 We are (slowly) migrating to doxygen-style comments for API and in-code documentation.
 
