@@ -1,6 +1,21 @@
-1. [[About MOM6-examples]]
-1. [[Installing MOM6 and SIS2]]
-1. [[Compiling MOM6]]
-1. [[Running a model]]
-1. [[Workflow for developers]]
-1. [[MOM6 repository policies]]
+** [[About MOM6]] **
+** [[Getting Started]] **
+
+* [[Download]]
+* [[Compile]]
+* [[Run]]
+* [[Verify]]
+
+** [[Tutorials]] **
+** [[Developers Guide]] **
+
+* [[Updating this wiki]]
+* [[Setting up repositories]]
+* [[Workflow]]
+* [[Testing]]
+* [[Policies]]
+
+** [[Technical Documentation]] **
+
+* [[Model configuration]]
+* [[Doxygen]]
