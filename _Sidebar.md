@@ -1,13 +1,15 @@
-** [[About MOM6]] **
-** [[Getting Started]] **
+**[[About MOM6]]**
+
+**[[Getting Started]]**
 
 * [[Download]]
 * [[Compile]]
 * [[Run]]
 * [[Verify]]
 
-** [[Tutorials]] **
-** [[Developers Guide]] **
+**[[Tutorials]]**
+
+**[[Developers Guide]]**
 
 * [[Updating this wiki]]
 * [[Setting up repositories]]
@@ -15,7 +17,7 @@
 * [[Testing]]
 * [[Policies]]
 
-** [[Technical Documentation]] **
+**[[Technical Documentation]]**
 
 * [[Model configuration]]
 * [[Doxygen]]
