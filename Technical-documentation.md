@@ -3,7 +3,7 @@
 
 ## Model configuration
 
-- [[Model runtime parameter system|MOM6-run-time-parameter-system]]
+- [[The runtime parameter system|MOM6-run-time-parameter-system]]
 
 ## Browse the source code using Doxygen
 
