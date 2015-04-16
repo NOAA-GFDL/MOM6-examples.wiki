@@ -1,6 +1,10 @@
 
 # Technical Documentation
 
+## Model configuration
+
+- [[Model runtime parameter system|MOM6-run-time-parameter-system]]
+
 ## Browse the source code using Doxygen
 
 We are (slowly) migrating to doxygen-style comments for API and in-code documentation.
@@ -19,3 +23,4 @@ This will create HTML files in the directory `html/`. You can then view the doxy
 ```
 file://<full_path_to_MOM6_examples/MOM6-examples/src/MOM6/html/index.html
 ```
+

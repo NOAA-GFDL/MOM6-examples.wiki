@@ -126,5 +126,7 @@ There are many combinations of operations a developer might have to enact which 
 
 ## Policies
 
-Detailed repository conventions and policies can be found [[here|MOM6-repository-policies]]
+- [[Detailed repository conventions and policies|MOM6-repository-policies]],
+- [[Coding style guide|Coding-style-guide]]
+
 
