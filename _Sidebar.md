@@ -17,7 +17,8 @@
 * [[Setting up repositories|Developers-guide#Setting-up-your-code-repositories]]
 * [[Workflow|Developers-guide#Workflow]]
 * [[Testing|Developers-guide#Testing]]
-* [[Policies|Developers-guide(#Policies)]]
+* [Policies](Developers-guide#Policies)
+* [Policies](#Policies)
 
 **[[Technical Documentation]]**
 
