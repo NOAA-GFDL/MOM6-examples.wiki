@@ -12,6 +12,43 @@ TBC.
 
 ### Collaborators
 
+Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-* repositories. However, GitHub provides the means for anyone to collaborate on code, grab their own copies and manage their own versions using "forks".
+
+#### Typical setups:
+* No GitHub forks
+  - Most frequent for end-users who just want a particular (fixed) version of everything.
+  - You can keep local modifications (using `git`) but sharing your modifications is inconvenient.
+* Fork of just MOM6-examples
+  - Useful for storing and sharing your own experiment configurations and analysis tools.
+  - The sub-modules for source code automatically point back to the original repositories.
+* Fork of just MOM6
+  - For storing and sharing your own code modifications to the ocean model.
+* Fork of both MOM6-examples and MOM6
+  - For storing and sharing your own code modifications to the ocean model and your variants on experiments.
+  - Most likely setup if you will be doing any ocean-model development (code or experiment).
+* Fork of both MOM6-examples and SIS2
+  - For storing and sharing your own code modifications to the sea-ice model and your variants on experiments.
+  - Most likely setup if you will be doing sea-ice model development (code or experiment).
+* Forks of all the above
+  - You want to do it all - go for it!
+
+Any of these setups is possible (and more). The instructions in [[Installing MOM6 and SIS2]] covers most of the above setups.
+
+### About GitHub forks
+
+- A GitHub "fork" makes a complete copy of a repository at that instant in time; the entire history up to the moment of forking is copied.
+- The fork is under the control of the fork creator (you).
+- The fork creator can use that repository to store their own branches.
+  - Those branches can be shared back to the original repository or to anyone else.
+- Forks can be short-loved or permanent.
+- Forks can be kept in sync with the parent repository (e.g. https://help.github.com/articles/fork-a-repo/).
+  - Syncing is manual, not automatic.
+- You can treat a fork like a branch. It is really much much more than a branch but but you _can_ treat as one.
+- You can think of a fork as a "multi-branch", where you branch of every existing branch. (However, at this point it is best not to think to deeply.).
+
+
+
+
 If you do **NOT** have write access to the CommerceGov repositories and you want to be able to push your own changes to MOM6-examples (or MOM6, SIS2, FMS) source code up to GitHub then you'll need to fork one or more NOAA-GFDL-MOM6-* repositories. For example, if you want to make changes to MOM6-examples, then take the following steps.
 
 1. Click on "Fork" (near the top-right) of this [link to NOAA-GFDL-MOM6-examples on GitHub](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples), select your GitHub account.
@@ -22,7 +59,17 @@ If you do **NOT** have write access to the CommerceGov repositories and you want
   git clone --recursive git@github.com:<your_github_account_here>/NOAA-GFDL-MOM6-examples.git MOM6-examples
   ```
 
-4. You will now have a local copy of your own fork of the MOM6-examples repository. However the MOM6, SIS2 and FMS sub-modules will still point to the CommerceGov versions. If you wish to make changes to any of these then you'll have to fork those also, as above. And Once this is done setup a link to them within MOM6-examples using
+  This will give you a copy of all the MOM6-examples submodules such as MOM6, SIS2, FMS etc. To see this:
+  > ```
+  > $ cd MOM6-examples/src/MOM6
+  > $ ls
+  > config_src/  LICENSE.md  pkg/  README.md  src/
+  > $ git remote -v
+  > origin    git@github.com:CommerceGov/NOAA-GFDL-MOM6.git (fetch)
+  > origin    git@github.com:CommerceGov/NOAA-GFDL-MOM6.git (push)
+  > ```
+
+4. You will now have a local copy of your own fork of the MOM6-examples repository. However the MOM6, SIS2 and FMS sub-modules still point to the CommerceGov versions (as seen above). If you wish to make changes to any of these then you'll have to fork those also. And Once this is done setup a link to them within MOM6-examples using
 
   ```
   cd src/MOM6
@@ -93,7 +140,7 @@ Imagine that some changes are made to the main (upstream) CommerceGov repository
   ```
   git remote add upstream git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git
   git fetch upstream
-  git merge upstream/master
+  git merge upstream/dev/master
   ```
 
 #### Creating a pull request
@@ -102,18 +149,46 @@ Whether you are working on a branch or a fork, when you have code ready to submi
 
 1. Navigate to your branch (either via the branch tab or the pull down menu in the commits tab).
 
-2. Click the green icon, ![image alt text](compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create pull request".
+2. Click the green icon, ![image alt text](images/compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create pull request".
 
 3. The next page shows you the change relative to where you start your branch on dev/master.
 
-4. Click ![image alt text](create_pull_request.png).
+4. Click ![image alt text](images/create_pull_request.png).
 
 5. Fill out a descriptive but succinct title
 
 6. In the comment box, please summarize all the commits involved and explain or justify the code changes.
 
-7. Then click ![image alt text](send_pull_request.png) and you are done.
+7. Then click ![image alt text](images/send_pull_request.png) and you are done.
 
+#### Syncing a fork with the master
+
+These instructions assume that you are working from a fork of the master repositories **AND** have your own commits on a branch (not on dev/master). We will assume you have forked/cloned the MOM6-examples repository.
+
+Let's say you have commits on your own branch 'user/xyz/mybranch' and you've heard that the master repository has new commits that you really really need to use. We will blend, sync and merge in two steps.
+
+1. Sync your dev/master with the parent dev/master
+  ```csh
+  git checkout dev/master
+  git pull https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples.git dev/master
+  git push
+  ```
+  This syncs dev/master on your fork of MOM6-examples with the CommerceGov repository.
+
+2. Merge the new commits on dev/master into your branch
+  ```csh
+  git checkout user/xyz/mybranch
+  git merge dev/master
+  ```
+  If you have any conflicts then you will need to resolve them my editing the affected files files, `git add` those files and then `git commit` to finalize the merge. Hopefully, if you sync frequently enough, conflicts will be few and far between.
+
+  If you are happy with the merge then you can
+  ```csh
+  git push
+  ```
+  to push your branch up to GitHub for safe keeping.
+
+In the above commands, you can replace `MOM6-examples` with `MOM6` to sync your forked repository of the MOM6 source code.
 
 ### NOAA employees and contractors
 
@@ -137,5 +212,4 @@ There are many combinations of operations a developer might have to enact which 
 
 - [[Detailed repository conventions and policies|MOM6-repository-policies]]
 - [[Coding style guide|Coding-style-guide]]
-
 

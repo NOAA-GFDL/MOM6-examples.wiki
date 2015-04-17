@@ -5,7 +5,7 @@ There are four broad steps in this section:
   1. [Downloading source code tools.](#downloading-source-code-and-tools)
   2. [Downloading input data.](#downloading-input-data)
   3. [Compiling the models.](#compilation)
-  4. [Running a test case.](#running)
+  4. [Running a test case.](#running-the-model)
   5. [Checking your results.](#check-your-results)
 
 After following these steps you'll have the model(s) compiled and running test cases.
@@ -178,11 +178,23 @@ T.B.D.
 
 ## Compilation
 
+### Overview
+
+We build different executables depending on the coupled mode of the model. All modes require MOM6 and FMS source code. When used in ice-ocean mode, whether with SIS or SIS2, we must link in a "null" land- and atmosphere-models. In fully coupled mode you also need the full land and atmosphere source codes. Not all these source codes are available via GitHub at this time.
+
+The phases of compilation are:
+
+1. Create a `path_names` file that contains the relative path to the source files. This uses the `list_paths` tools which ships with FRE.
+1. Create a `Makefile` that will compile your library or executable. This uses the `mkmf` tool which ships with FRE.
+1. Compile your library or executable.
+
+We typically apply above steps either component-by-component (the usual method within FRE scripts) or, in these pages, applied to FMS and then everything else.
+
 ### Setting up the compile environment
 
 The first step is to ensure that you have all the necessary prerequisites installed. As a minimum you'll need: a fortran compiler (such as gfortran), an MPI implementation (such as openmpi or mpich2), and the netcdf libraries/headers. Here are some instructions for specific platforms:
-  - Gaea: [[set up a compiler environment|Set-up-a-compiler-environment]], and [[using different compilers|Using-different-compilers-on-gaea]].
-  - Ubuntu: [[set up the GNU toolchain|Set-up-a-compiler-environment-on-ubuntu]].
+  - Gaea: [[set up a compiler environment|Gaea-compiler-environment]].
+  - Ubuntu: [[set up the GNU toolchain|Ubuntu-compiler-environment]].
 Feel free to add instructions for your platform if they differ considerably from the above.
 
 ### Compiling the FMS shared code

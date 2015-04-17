@@ -1,8 +1,10 @@
 # Tutorials
 
+## Anatomy of an example directory
+
 ## Running and changing the "benchmark" test
 
-As outlined in [[Running a model]] obtain an interactive shell on batch nodes:
+As outlined in [[Getting started|Getting-started#running-the-model]] obtain an interactive shell on batch nodes:
 ```
 msub -I -lsize=32,walltime=01:00:00
 ```
