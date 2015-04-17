@@ -1,212 +1,310 @@
-# Developers Guide / How to Contribute
-
-MOM6 is an open source project. This means that it relies on a global community of users and developers to maintain and improve the model. It is licenced under the [[GPLv3|https://www.gnu.org/licenses/quick-guide-gplv3.html]]. If you use MOM6 and find anything that needs fixing, or make changes that you think could be useful to others, please contribute to the source code.
-
-MOM6 uses [[Github|https://github.com]] to manage collaboration. If you are not familiar with GitHub, don't worry, there's lots of excellent documentation out there. For example these [[guides|https://guides.github.com/]], in particular contributing to an open source project is explained [[here|https://guides.github.com/activities/contributing-to-open-source/]]. Please read through this before continuing, it will make it a lot easier to understand the terminology.
-
-## How to update this wiki
-
-TBC.
-
-## Setting up your code repositories
-
-### Collaborators
-
-Only the core-developers have direct write-access to the CommerceGov/NOAA-GFDL-* repositories. However, GitHub provides the means for anyone to collaborate on code, grab their own copies and manage their own versions using "forks".
-
-#### Typical setups:
-* No GitHub forks
-  - Most frequent for end-users who just want a particular (fixed) version of everything.
-  - You can keep local modifications (using `git`) but sharing your modifications is inconvenient.
-* Fork of just MOM6-examples
-  - Useful for storing and sharing your own experiment configurations and analysis tools.
-  - The sub-modules for source code automatically point back to the original repositories.
-* Fork of just MOM6
-  - For storing and sharing your own code modifications to the ocean model.
-* Fork of both MOM6-examples and MOM6
-  - For storing and sharing your own code modifications to the ocean model and your variants on experiments.
-  - Most likely setup if you will be doing any ocean-model development (code or experiment).
-* Fork of both MOM6-examples and SIS2
-  - For storing and sharing your own code modifications to the sea-ice model and your variants on experiments.
-  - Most likely setup if you will be doing sea-ice model development (code or experiment).
-* Forks of all the above
-  - You want to do it all - go for it!
-
-Any of these setups is possible (and more). The instructions in [[Installing MOM6 and SIS2]] covers most of the above setups.
-
-### About GitHub forks
-
-- A GitHub "fork" makes a complete copy of a repository at that instant in time; the entire history up to the moment of forking is copied.
-- The fork is under the control of the fork creator (you).
-- The fork creator can use that repository to store their own branches.
-  - Those branches can be shared back to the original repository or to anyone else.
-- Forks can be short-loved or permanent.
-- Forks can be kept in sync with the parent repository (e.g. https://help.github.com/articles/fork-a-repo/).
-  - Syncing is manual, not automatic.
-- You can treat a fork like a branch. It is really much much more than a branch but but you _can_ treat as one.
-- You can think of a fork as a "multi-branch", where you branch of every existing branch. (However, at this point it is best not to think to deeply.).
-
-
-
-
-If you do **NOT** have write access to the CommerceGov repositories and you want to be able to push your own changes to MOM6-examples (or MOM6, SIS2, FMS) source code up to GitHub then you'll need to fork one or more NOAA-GFDL-MOM6-* repositories. For example, if you want to make changes to MOM6-examples, then take the following steps.
-
-1. Click on "Fork" (near the top-right) of this [link to NOAA-GFDL-MOM6-examples on GitHub](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples), select your GitHub account.
-2. GitHub will take you to your own fork which will be at a different URL of the form `https://github.com/<your_github_account_here>/NOAA-GFDL-MOM6-examples`. On the right side, you will see either "HTTPS clone URL" or "SSH clone URL". Select "SSH" and then copy the URL.
-3. Use the URL from above to clone your forked repository with
-
-  ```
-  git clone --recursive git@github.com:<your_github_account_here>/NOAA-GFDL-MOM6-examples.git MOM6-examples
-  ```
-
-  This will give you a copy of all the MOM6-examples submodules such as MOM6, SIS2, FMS etc. To see this:
-  > ```
-  > $ cd MOM6-examples/src/MOM6
-  > $ ls
-  > config_src/  LICENSE.md  pkg/  README.md  src/
-  > $ git remote -v
-  > origin    git@github.com:CommerceGov/NOAA-GFDL-MOM6.git (fetch)
-  > origin    git@github.com:CommerceGov/NOAA-GFDL-MOM6.git (push)
-  > ```
-
-4. You will now have a local copy of your own fork of the MOM6-examples repository. However the MOM6, SIS2 and FMS sub-modules still point to the CommerceGov versions (as seen above). If you wish to make changes to any of these then you'll have to fork those also. And Once this is done setup a link to them within MOM6-examples using
-
-  ```
-  cd src/MOM6
-  git remote set-url origin git@github.com:<your_github_account_here>/NOAA-GFDL-MOM6.git
-  ```
-
-  Then update with:
-
-  ```
-  git checkout master
-  git pull
-  ```
-
-5. If you didn't use the --recursive route for cloning MOM-examples (as above), you can get the submodels in a separate step with:
-
-```
-git submodule init
-git submodule update
-```
-
-The first line has probably been effected already but does no harm. The second line will clone any missing sub-modules and checkout the correct versions of each.
-
-`git submodule update` updates all sub-modules. `git submodule update src/FMS` can be used to update just the FMS sub-module, for example.
-
-### NOAA employees and contractors
-
-If you have write access to the CommerceGov/NOAA-GFDL-* repositories then simply:
-```
-git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
-```
-When you do this, the sub-modules under MOM-examples will be in detached states pointing to a specific version for each sub-module. This is __important and powerful__; these particular versions on MOM6 and SIS2 are what were used to obtain the regression tests in MOM6-examples. It means whenever an end-user clones the repository (or updates) they automatically get the correct version of each sub-module.
-
-However, as a developer you will probably want to edit code in the sub-modules and since the sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
-```
-(cd src/MOM6; git checkout dev/master)
-(cd src/SIS2; git checkout dev/master)
-```
-Under most circumstances, a `git status` in MOM6-examples will reveal that nothing appears to have changed. That is because the HEAD of dev/master on all repositories are in sync and consistent with those recorded in MOM6-examples. If you ever issue a `git submodule update` then the submodule(s) will be reset to the appropriate detached state.
-
-### Further explanation
-By way of explanation, the "recursive clone" in the previous sections is equivalent to the follow steps:
-```
-git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
-cd MOM6-examples
-git submodule init
-git submodule update
-```
-where the last line in turn is equivalent to
-```
-git submodule update src/FMS
-git submodule update src/MOM6
-git submodule update src/SIS2
-git submodule update tools/matlab/gtools
-git submodule update tools/python/025gridGeneration/MIDAS
-```
-Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
+# Developers Guide
 
 ## Workflow
 
-### Collaborators
-
-As a collaborator it's largely up to you how you manage your own forked repositories. However there's a couple of things that you'll need to know how to do when you want to send your changes back to the main, or 'upstream' repository.
-
-#### Syncing a fork with the CommerceGov repositories
-
-Imagine that some changes are made to the main (upstream) CommerceGov repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
-
-  ```
-  git remote add upstream git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git
-  git fetch upstream
-  git merge upstream/dev/master
-  ```
-
-#### Creating a pull request
-
-Whether you are working on a branch or a fork, when you have code ready to submit to the core developers to merge onto dev/master you should make a "pull request". This is managed via the github website.
-
-1. Navigate to your branch (either via the branch tab or the pull down menu in the commits tab).
-
-2. Click the green icon, ![image alt text](images/compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create pull request".
-
-3. The next page shows you the change relative to where you start your branch on dev/master.
-
-4. Click ![image alt text](images/create_pull_request.png).
-
-5. Fill out a descriptive but succinct title
-
-6. In the comment box, please summarize all the commits involved and explain or justify the code changes.
-
-7. Then click ![image alt text](images/send_pull_request.png) and you are done.
-
-#### Syncing a fork with the master
-
-These instructions assume that you are working from a fork of the master repositories **AND** have your own commits on a branch (not on dev/master). We will assume you have forked/cloned the MOM6-examples repository.
-
-Let's say you have commits on your own branch 'user/xyz/mybranch' and you've heard that the master repository has new commits that you really really need to use. We will blend, sync and merge in two steps.
-
-1. Sync your dev/master with the parent dev/master
-  ```csh
-  git checkout dev/master
-  git pull https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples.git dev/master
-  git push
-  ```
-  This syncs dev/master on your fork of MOM6-examples with the CommerceGov repository.
-
-2. Merge the new commits on dev/master into your branch
-  ```csh
-  git checkout user/xyz/mybranch
-  git merge dev/master
-  ```
-  If you have any conflicts then you will need to resolve them my editing the affected files files, `git add` those files and then `git commit` to finalize the merge. Hopefully, if you sync frequently enough, conflicts will be few and far between.
-
-  If you are happy with the merge then you can
-  ```csh
-  git push
-  ```
-  to push your branch up to GitHub for safe keeping.
-
-In the above commands, you can replace `MOM6-examples` with `MOM6` to sync your forked repository of the MOM6 source code.
-
-### NOAA employees and contractors
-
 There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
 
-1. [[Workflow for developers]] (GFDL)
-  1. [[git status and fetch]]
-  1. [[Creating a branch]]
-  1. [[Your branch is behind and can be fast-forwarded - git pull]]
-  1. [[Commit procedure for MOM6 and MOM6-examples]]
-  1. [[Your branch is ahead - git push]]
-  1. [[Your branch has diverged - git pull --rebase]]
-  1. [[Sub-module has modified content]]
-  1. [[Sub-module has new commits]]
-  1. [[When and where to branch]]
-  1. [[Useful git commands]]
+### `git` status and fetch
 
-## Testing
+`git status` is your friend. It tells you everything you should know. Because of the use of sub-modules `git status` might show statuses that are not covered in most `git` tutorials and documentation.
+
+After a recent clone of MOM6-examples (see [[Installation of MOM6 and SIS2]]) a `git status` within the MOM6-examples directory will reveal
+```
+~/MOM6-examples$ git status
+# On branch dev/master
+nothing to commit (working directory clean)
+```
+which means everything is OK.
+
+`git fetch` will check with the `origin`, in this case GitHub, and find out what has changed on the server since you last synced. `git fetch` __does not change your currently checked-out files__. It will do no harm.
+
+If you see no messages after `git fetch` then you were already up to date. Often you will something like this:
+```
+~/MOM6-examples$ git fetch
+Enter passphrase for key '/home/aja/.ssh/NOAA_rsa':
+remote: Counting objects: 206, done.
+remote: Compressing objects: 100% (121/121), done.
+remote: Total 206 (delta 101), reused 116 (delta 83)
+Receiving objects: 100% (206/206), 188.26 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (101/101), done.
+From github.com:CommerceGov/NOAA-GFDL-MOM6
+   9e328e9..50fe6e4  dev/master -> origin/dev/master
+```
+which means there are new commits on the server. A subsequent `git status` will show:
+```
+On branch dev/master
+Your branch is behind 'origin/dev/master' by 20 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+nothing to commit, working directory clean
+```
+Wow - someone has been busy!
+
+Your next actions will depend on what `git status` reports. In the example above you should see [[Your branch is behind and can be fast-forwarded - git pull]].
+
+### Creating a branch
+
+When you are making a set of related code or configuration changes it is best practice to do so on a specific branch. Our [branch naming policy](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#branches-on-mom6-repositories) recommends branch names of the form `user/abc/description` for personal updates or `dev/description' for updates you are working on collectively.
+
+To create your new branch:
+```
+git checkout dev/master
+git branch user/abc/my_little_idea
+git checkout user/abc/my_little_idea
+```
+where `abc` are your user initials (we typically use initials for legacy reason but you could use your GitHub account name if you prefer) and `my_little_idea` is a descriptive branch name. Notice that the first step was to checkout `dev/master`. This ensures the branch originates from `dev/master` which is a generally good idea although there are occasions where you might branch from another branch.
+
+Without the second checkout, the current working directory would still show `dev/master`. The `git branch` creates the branch but does not move you on to it.
+
+At a later stage, if you want to share your branch, you will need to push your branch upstream to GutHub with
+```
+git push origin user/abc/my_little_idea
+```
+Thereafter, when you are on your branch, a simple `git push` will push to the correct remote branch.
+
+### Your branch is behind and can be fast forwarded - git pull
+
+After a `git fetch`, when `git status` shows:
+```
+# On branch dev/master
+# Your branch is behind 'origin/dev/master' by 1 commit, and can be fast-forward
+```
+then you can "pull" in changes from GitHub without fear of [code] conflicts with your current working directory. Issue `git pull`, for example:
+```
+~/MOM6-examples$ git pull
+Updating e7b8b46..fa7e377
+Fast-forward
+ README.md |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+Your next actions will depend on what a new `git status` reports. For example, it might say a [[Sub-module has new commits]].
+
+### Commit procedure for MOM6 and MOM6 examples
+
+The section "A core-developer working on GitHub" in the [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#1-a-core-developer-working-on-github) document outlines the procedure for testing and commit in the context of one repository. This page illustrates how to make coordinate commits between two repositories, namely MOM6-examples and the sub-module MOM6. The same applies to the sub-module SIS2.
+
+The usual workflow for code development is
+
+1. Develop and test code
+
+  This typically involves editing source code, compiling with all compilers, running tests with all executables and checking answers.
+
+  Rules for commiting to dev/master are in section [Policies for dev/master](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
+  1. each commit compiles without errors using all sanctioned compilers.
+  1. regression tests pass with all the sanctioned compilers.
+  1. commits are logged following the commit logging guidelines.
+
+1. Commit code changes to MOM6
+
+  Commit to the MOM6 first (or the relevant sub-module) so that the new commit hash of MOM6 can be recorded with any associated changes in MOM6-examples.
+  ```
+cd src/MOM6
+git add file1 [file2] ...
+git commit
+git push
+```
+Should there be any updates on GitHub before the `git push` then the testing procedure in 1. should be revisited. The `git push` is not immediately necessary but is will be required before a `git push` of MOM6-examples so you might as well do "push MOM6" now. Besides, the longer you leave it, the more likely you'll have to update and merge.
+
+1. Add new version of MOM6 and new answers in MOM6-examples
+
+If you `cd` up to MOM6-examples, a `git status` will now show that MOM6 has "(new commits)", e.g.:
+> ```
+> > git status
+> # On branch dev/master
+> # Changes not staged for commit:
+> #   (use "git add/rm <file>..." to update what will be committed)
+> #   (use "git checkout -- <file>..." to discard changes in working directory)
+> #
+> #	modified:   ice_ocean_SIS/OM4_025/timestats.gnu
+> #	modified:   ice_ocean_SIS/OM4_025/timestats.intel
+> #	modified:   ice_ocean_SIS/OM4_025/timestats.pgi
+> #	modified:   src/MOM6 (new commits)
+> ```
+
+In this example, the new code we just pushed to MOM6 corrected a bug and changed the answers in OM4_025. The new answers should and new version of MOM6 should be committed together:
+```
+git add -u ice_ocean_SIS/OM4_025/timestats.*
+git add src/MOM6
+git commit
+git push
+```
+
+In the instance where the answers did not change then a `git status` will show you that only `src/MOM6` (has new commits), i.e.:
+> ```
+> > git status
+> # On branch dev/master
+> # Changes not staged for commit:
+> #   (use "git add/rm <file>..." to update what will be committed)
+> #   (use "git checkout -- <file>..." to discard changes in working directory)
+> #
+> #	modified:   src/MOM6 (new commits)
+> ```
+
+Simply adding and commit `src/MOM6` will mean MOM6-examples is using the latest version of MOM6:
+```
+git add src/MOM6
+git commit
+git push
+```
+
+### Your branch is ahead - git push
+
+After following [[The commit procedure for MOM6 and MOM6-examples]] a `git fetch` followed by a `git status` might show
+> ```
+> ~/MOM6-examples/src/MOM6$ git status
+> # On branch dev/master
+> # Your branch is ahead of 'origin/dev/master' by 1 commit.
+> ```
+If this is the case, then do a `git push`:
+> ```
+> % git push
+> Counting objects: 5, done.
+> Delta compression using up to 64 threads.
+> Compressing objects: 100% (3/3), done.
+> Writing objects: 100% (3/3), 432 bytes | 0 bytes/s, done.
+> Total 3 (delta 1), reused 0 (delta 0)
+> To git@gitlab.gfdl.noaa.gov:alistair.adcroft/mom6-workspace.git
+>    ae8b847..6a38fe6  master -> master
+> ```
+Now everyone else can see the commits you have just pushed, either on GitHub or by using [[git status and fetch]].
+
+### Your branch has diverged - git pull --rebase
+
+After a `git fetch`, when `git status` shows
+```
+~/MOM6-examples$ git status
+# On branch dev/master
+# Your branch and 'origin/dev/master' have diverged,
+# and have 3 and 2 different commit each, respectively.
+```
+then you have 3 commits to push but there are already 2 to "pull" which will stop you from being able to "push".
+
+There are two ways forward. The first method results in merge-loops in the history. The second method often produces a linear-history (albeit with some commits in non-chronological order!).
+
+## `git pull` (always create a merge)
+If you issue `git pull` this will merge your 3 commits with the servers 2 commits and create a new commit. If there are no conflicts you will be prompted with a commit message
+> Merge branch 'dev/master' of github.com:CommerceGov/NOAA-GFDL-MOM6-examples into dev/master
+
+which you should leave unchanged and save. You can optionally add annotations for the merge (be sure to leave the second line blank).
+Your next actions will depend on what a new `git status` reports. For example, it should say a [[Your branch is ahead - git push]].
+
+If there are conflicts during the merge, you should resolve the conflicts and create commits following [[The commit procedure for MOM6 and MOM6-examples]].
+
+## `git pull --rebase` (try to avoid a merge)
+This method rewinds your own commits, advances through the commits from GitHub and then replays your commits after those from GitHub. Issue `git pull --rebase`, for example:
+```
+~/MOM6-examples$ git pull --rebase
+First, rewinding head to replay your work on top of it...
+Applying: Added new eddy parameterization
+Applying: Fix problem with gnu compiler
+```
+If everything went well, your next actions will depend on what a new `git status` reports. For example, it should say a [[Your branch is ahead - git push]].
+
+If a conflict occurs you will see
+```
+~/MOM6-examples$ git pull --rebase
+First, rewinding head to replay your work on top of it...
+Applying: Creating conflict
+Using index info to reconstruct a base tree...
+Falling back to patching base and 3-way merge...
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Failed to merge in the changes.
+Patch failed at 0001 Creating conflict
+
+When you have resolved this problem run "git rebase --continue".
+If you would prefer to skip this patch, instead run "git rebase --skip".
+To check out the original branch and stop rebasing run "git rebase --abort".
+```
+You will need to either resolve the conflicts or "abort" and try a merge as shown above.
+
+### Sub module has modified content
+
+If a `git status` shows that MOM6 (or an other sub-module) has "modified content" or "untracked content" then it means you have local edits in that directory, e.g.
+> ```csh
+> % git status
+> # On branch dev/master
+> # Changes not staged for commit:
+> #   (use "git add/rm <file>..." to update what will be committed)
+> #   (use "git checkout -- <file>..." to discard changes in working directory)
+> #   (commit or discard the untracked or modified content in submodules)
+> #
+> #	modified:   src/MOM6 (modified content, untracked content)
+> #
+> no changes added to commit (use "git add" and/or "git commit -a")
+> ```
+
+In this instance, you should `cd src/MOM6` and follow the [[Commit procedure for MOM6 and MOM6-examples]].
+
+### Sub module has new commits
+
+There are two cases where a `git status` in MOM6-examples will show you that `src/MOM6` has "new commits" like this:
+> ```
+> > git status
+> # On branch dev/master
+> # Changes not staged for commit:
+> #   (use "git add/rm <file>..." to update what will be committed)
+> #   (use "git checkout -- <file>..." to discard changes in working directory)
+> #
+> #	modified:   src/MOM6 (new commits)
+> ```
+
+Either you have added commits to MOM6 or there are new commits that MOM6-examples expects MOM6 to point too. Technically, the message means that the MOM6 commit registered in MOM6-examples is not the same as is currently checkout in the `src/MOM6/` directory.
+
+**1)** If you added commits to MOM6, then simply "add, commit and push" `src/MOM6` as if it were a regular file. This will mean that new clones of MOM6-examples will use the newer version of MOM6:
+```csh
+git add src/MOM6
+git commit
+git push
+```
+It is important to push MOM6 first, otherwise a new clone of MOM6-examples will point to a non-existent commit of MOM6.
+
+**2)** If the message appeared as a result of a `git pull` in `MOM6-examples/` then MOM6 needs to be updated. If you are in a developer mode you could just do
+```csh
+cd src/MOM6/
+git pull
+```
+or as an end-user, in the `MOM6-examples/` directory do:
+```csh
+git submodule update src/MOM6
+```
+which will fetch and checkout the correct version of MOM6.
+
+### When and where to branch
+
+We use branches for code that either needs to be evaluated via a pull request or should be kept aside. With the three-repository setup there is a question of where a branch (and associated pull request) should be made.
+* If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
+  - if the arere implied changes (e.g. changes answers or parameter documentation in MOM6-examples) then a branch in MOM6-examples is also needed unless are not submitted those answer changes - we will see those changes when we evaluate the MOM6 pull request.
+* If your explicit changes are only in `src/SIS2/` then make the branch within `src/SIS2/` and the [pull request for SIS2](https://github.com/CommerceGov/NOAA-GFDL-SIS2/pulls).
+* If your explicit changes are only in `MOM6-examples/` (e.g. in `tools/` or `ocean_only/`) then make the branch within `MOM6-examples/` and the [pull request for MOM6-examples](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
+* If you have explicit change in both `MOM6-examples/` and `src/MOM6` (or other sub-module) then we need the same branch made in both. Only one [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls) is necessary (a corresponding pull request for MOM6-examples would be OK but redundant).
+
+### Useful git commands 
+
+Here are a few git commands.
+
++ gitk fname
+
+To pop various windows with history, comparisons, etc. 
+
++ git log  
+
+For logs of the changes made to the branch
+
++ git diff MOM6  
+
+to see what files differ. 
+
++ git submodule update src/SIS2  
+
+An example of updating to a new submodule that has evolved outside of our main development path.  Updating all submodules is necessary to ensure that local changes are compatible across all the submodules.     
+
++ From MOM6-examples/ 
+
+git add src/MOM6  
+git commit src/MOM6   
+
+in order to update the submodule MOM6 that is held inside MOM6-examples.  
 
 ## Policies
 

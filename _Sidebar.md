@@ -12,12 +12,15 @@
 
 **[[Tutorials]]**
 
+**[[How to Contribute]]**
+
+* [[Updating this wiki|How-to-contribute#how-to-update-this-wiki]]
+* [[Setting up your repositories|How-to-contribute#setting-up-your-code-repositories]]
+* [[Testing|How-to-contribute#testing]]
+
 **[[Developers Guide]]**
 
-* [[Updating this wiki|Developers-guide#how-to-update-this-wiki]]
-* [[Setting up repositories|Developers-guide#setting-up-your-code-repositories]]
 * [[Workflow|Developers-guide#workflow]]
-* [[Testing|Developers-guide#testing]]
 * [Policies](Developers-guide#policies)
 
 **[[Technical Documentation]]**
