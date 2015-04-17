@@ -2,7 +2,7 @@
 
 This page will help you to get the point of running some basic test cases using MOM6 and SIS2. If you have any problems please see the [[FAQ]]. There are a few broad steps:
 
-  1. [Downloading model source code and tools](#downloading-source-code-and-tools)
+  1. [Downloading model source code and tools](#downloading-the-source-code-and-tools)
   1. [Downloading input data](#downloading-input-data)
   1. [Compiling the models](#compiling-the-models)
   1. [Running a test case](#running-a-test-case)
@@ -59,7 +59,7 @@ Knowing this, you can avoid downloading various of the submodules. For instance,
 
 ### Downloading additional model components
 
-Not all of the necessary components can be downloaded as described above. If you would like to run any coupled model configurations (i.e. anything other than stand-alone MOM6), then see [[Obtaining other components|Obtaining-other-components]].
+Not all of the necessary components can be downloaded as described above. If you would like to run any coupled model configurations (i.e. anything other than stand-alone MOM6), then see [[Obtaining other components|Obtaining-other-components-for-coupled-models]].
 
 ### Downloading build tools and templates
 
@@ -313,7 +313,7 @@ To look at netCDF output, you might need to combine the netcdf files, if you ran
 module load fre
 mppnccombine <fname>.nc
 ```
-where "<fname>" is the root for the files to be combined.
+where "\<fname\>" is the root for the files to be combined.
 
 If you do not have access to the mppnccombine command then you search for it on the Internet, download and compile.
 
