@@ -180,7 +180,10 @@ T.B.D.
 
 ### Setting up the compile environment
 
-The first step is to ensure that you have all the necessary prerequisites installed. As a minimum you'll need: a fortran compiler (such as gfortran), an MPI implementation (such as openmpi or mpich2), and the netcdf libraries/headers. Here are some instructions for specific platforms: On Gaea [[Set-up-a-compiler-environment]], [[Using-different-compilers-on-gaea]], on [[Ubuntu|Set-up-a-compiler-environment]]. Feel free to add instructions for your platform if they differ considerably from the above.
+The first step is to ensure that you have all the necessary prerequisites installed. As a minimum you'll need: a fortran compiler (such as gfortran), an MPI implementation (such as openmpi or mpich2), and the netcdf libraries/headers. Here are some instructions for specific platforms:
+  - On Gaea see [[Set up a compiler environment|Set-up-a-compiler-environment]], and [[Using different compilers|Using-different-compilers-on-gaea]],
+  - on Ubuntu see [[Set up the GNU toolchain|Set-up-a-compiler-environment-on-ubuntu]].
+Feel free to add instructions for your platform if they differ considerably from the above.
 
 ### Compiling the FMS shared code
 
