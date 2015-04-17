@@ -1,20 +1,18 @@
 # Getting Started
 
-There are five broad steps in this section:
+This page will help you to get the point of running some basic test cases using MOM6 and SIS2. If you have any problems please see the [[FAQ]]. There are a few broad steps:
 
-  1. [Downloading source code tools.](#downloading-source-code-and-tools)
-  2. [Downloading input data.](#downloading-input-data)
-  3. [Compiling the models.](#compilation)
-  4. [Running a test case.](#running-the-model)
-  5. [Checking your results.](#check-your-results)
+  1. [Downloading model source code and tools](#downloading-source-code-and-tools)
+  1. [Downloading input data](#downloading-input-data)
+  1. [Compiling the models](#compiling-the-models)
+  1. [Running a test case](#running-a-test-case)
+  1. [Checking your results](#checking-your-results)
 
-After following these steps you'll have the model(s) compiled and running test cases.
-
-## Downloading source code and tools
+## Downloading the source code and tools
 
 ### Check that `git` is configured
 
-Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [[git configuration and environment]] or [[Set Up Git|https://help.github.com/articles/set-up-git/]] for details.
+Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [[Set Up Git|https://help.github.com/articles/set-up-git/]] and [[Git configuration and environment]] for details.
 
 ### Where to download/install
 
@@ -26,21 +24,20 @@ Note that the lustre file system is **NOT** backed up. The home file system is b
 
 In general if you are making changes to the source code it's important to use `git` to **push to GitHub regularly**. This is especially true when your source and edits are on a non-backed up file system (like lustre).
 
-If you are running the model on a desktop/laptop then it shouldn't matter where you put the source. 
+If you are running the model on a desktop/laptop then it shouldn't matter where you put the source.
 
 ### Cloning the core repositories
 
-The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules.
+The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules. To get a better understanding of the repository layout see [[Understanding the repository layout|How-to-contribute#understanding-the-repository-layout]].
 
-If you are a developer or contributor then the source code needs to be downloaded in a particular way, see the [[Developer's Guide|Developers-guide]]. Otherwise it's simple, just do:
-
+To download the repositories open a shell and execute:
 ```
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
 ```
 
-This will download (clone) the NOAA-GFDL-MOM6-examples repository and all it's submodules into a directory called MOM6-examples. This repository contains example configurations and references the necessary sub-modules: FMS, MOM6 and SIS2.
+This will download (clone) the NOAA-GFDL-MOM6-examples repository and all it's submodules into a directory called MOM6-examples.
 
-From here on, all commands will take place within the `MOM6-examples` directory you just created (or the name you chose instead of `MOM6-examples`).
+From here on, all commands will take place within the `MOM6-examples` directory you just created.
 
 #### Comment
 By way of explanation, the above one line "recursive clone" is equivalent to the follow steps:
@@ -60,11 +57,9 @@ git submodule update tools/python/025gridGeneration/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
 
-
-
 ### Downloading additional model components
 
-If you wish to download additional model components such as land or atmosphere models, see [[obtaining other components|Obtaining-other-components]].
+Not all of the necessary components can be downloaded as described above. If you would like to run any coupled model configurations (i.e. anything other than stand-alone MOM6), then see [[Obtaining other components|Obtaining-other-components]].
 
 ### Downloading build tools and templates
 
@@ -127,14 +122,6 @@ After downloading all of the above the directory tree should look like:
 >     `-- python
 > ```
 
-### Other components for coupled models
-
-See [[Obtaining other coupled model components|Obtaining-other-components-for-coupled-models]]
-
-### Having trouble with the download step?
-
-Please see further explanation and some common problems [[here|Download-problems]]
-
 ## Downloading input data
 
 Some experiments have input data sets that are placed in an `INPUT/` sub-directory of the example. For example `tree ocean_only/global` yields:
@@ -184,7 +171,7 @@ Some experiments have input data sets that are placed in an `INPUT/` sub-directo
 
 The files are actually links relative to a non-existent link `.datasets`. This link can be pointed to either a local installation of the data sets or a shared installation (.e.g `/archive/gold/datasets` or `/lustre/f1/pdata/gfdl_O/datasets`).
 
-Follow the instructions below to create a `.datasets` link. Then see [[Setup for developers]] or [[Compiling MOM6 in ocean-only mode]].
+Follow the instructions below to create a `.datasets` link.
 
 ### On _gaea_
 
@@ -194,15 +181,15 @@ ln -sf /lustre/f1/pdata/gfdl_O/datasets .datasets
 ```
 You only have to do this once.
 
-### Download and unpack a tarball
+### On another platform
 
-T.B.D.
+You can download and tarball from ...  T.B.D.
 
-## Compilation
+## Compiling the models
 
 ### Overview
 
-We build different executables depending on the coupled mode of the model. All modes require MOM6 and FMS source code. When used in ice-ocean mode, whether with SIS or SIS2, we must link in a "null" land- and atmosphere-models. In fully coupled mode you also need the full land and atmosphere source codes. Not all these source codes are available via GitHub at this time.
+We need build different executables depending on the coupled mode of the model. All modes require MOM6 and FMS source code. When used in ice-ocean mode, whether with SIS or SIS2, we must link in a "null" land- and atmosphere-models. In fully coupled mode you also need the full land and atmosphere source codes.
 
 The phases of compilation are:
 
@@ -214,7 +201,7 @@ We typically apply above steps either component-by-component (the usual method w
 
 ### Setting up the compile environment
 
-The first step is to ensure that you have all the necessary prerequisites installed. As a minimum you'll need: a fortran compiler (such as gfortran), an MPI implementation (such as openmpi or mpich2), and the netcdf libraries/headers. Here are some instructions for specific platforms:
+The first step is to ensure that you have all the necessary prerequisite software installed. As a minimum you'll need: a fortran compiler (such as gfortran), an MPI implementation (such as openmpi or mpich2), and netcdf libraries and headers. Here are some instructions for specific platforms:
   - Gaea: [[set up a compiler environment|Gaea-compiler-environment]].
   - Ubuntu: [[set up the GNU toolchain|Ubuntu-compiler-environment]].
 Feel free to add instructions for your platform if they differ considerably from the above.
@@ -233,38 +220,38 @@ The above creates the file ```build/intel/shared/repro/Makefile``` which you can
 ```
 (cd build/intel/shared/repro/; source ../../env; make NETCDF=4 REPRO=1 libfms.a)
 ```
-which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". 
+which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". To use the GNU compiler instead of Intel then change "intel.mk" to "gnu.mk".
+
+If these step fails then it's very likely that your build template - "intel.mk" in this case - does not match your environment, please see [[Setting up build configuration|FAQ#how-to-set-up-a-build-configuration-file]]
 
 ### Compiling MOM6 without SIS2
 
-With the FMS library compiled, you can now setup a compilation folder for the MOM6 code:
+With the FMS library compiled, you can now build the MOM6 code:
 ```
 mkdir -p build/intel/ocean_only/repro/
 (cd build/intel/ocean_only/repro/; rm -f path_names; \
 ../../../bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/; \
 ../../../bin/mkmf -t ../../../site/ncrc/intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
-This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file, using the commands listed above.
+This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
 Finally, compile the MOM6 ocean-only model with:
 ```
 (cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6)
 ```
-A successful compilation will yield the file `build/intel/ocean_only/repro/MOM6`.
+If successful you should now have an ocean executable: `build/intel/ocean_only/repro/MOM6`.
 
 #### Comments
 
-Under "Compiling the MOM6 source", the command `-p 'MOM6 -L../../shared/repro -lfms'` bit is a work around: the templates do IGNORE environment variables and mkmf does not provide command line link-path options. We will ask for an enhancement to fix this issue in the future. The work around happens to work but creates an _oddly_ constructed target in the Makefile.
+In the command above the `-p 'MOM6 -L../../shared/repro -lfms'` bit is a work around. We are passing an option to mkmf to set extra compile-time configuration. This is necessary because the templates IGNORE environment variables and mkmf does not provide command line link-path options. The work around happens to work but creates an _oddly_ constructed target in the Makefile.
 
 Similarly, passing `-I ../../shared/repro` via the `-o` option to mkmf is making sure that the modules files associated with libfms.a can be found.
 
 Again, to compile in debug mode, change "repro" to "debug" in every place above.
 
-
-
 ### Compiling MOM6 in MOM6-SIS2 coupled mode
 
-This step is an alternative to the above "Compiling MOM6 without SIS2". It will only work if you have access to the SIS2 model and downloaded it successfully.
+This step is an alternative to the above "Compiling MOM6 without SIS2".
 
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
@@ -281,22 +268,24 @@ Finally, compile the MOM6 sea ice-ocean coupled model with:
 ```
 A successful compilation will yield the file `build/intel/ice_ocean_SIS2/repro/MOM6`.
 
-### Having trouble with the compilation steps?
+## Running a test case
 
-For further explanation and answers to common problems with compilation see: [[Compilation problems|Compilation-problems]].
-
-## Running the model
-
-How a test is run depends a lot on your platform. On most systems you'll need to use the scheduling system to get access to compute nodes. For example, see "Working on Gaea" below. If this is not the case, or you already have an interactive session on a compute node, then simply execute the following:
+How a test is run depends a lot on your platform. On most systems you'll need to use the scheduling system to get access to compute nodes. For example, see [Working on Gaea#working-on-gaea] below. If this is not the case, or you already have an interactive session on a compute node, then simply execute the following:
 
 ```
 cd ocean_only/double_gyre/
 mkdir -p RESTART
 aprun -n 8 ../../build/intel/ocean_only/repro/MOM6
 ```
-The `mkdir -p RESTART` is needed so that the model can write out a restart state at the end of the test.
+The `mkdir -p RESTART` is needed so that the model can write out a restart state at the end of the test. Also you may need to replace "aprun" with the name of your MPI run executable. The smaller test cases, like double gyre, can be run on a single core with:
 
-### Working on Gaea
+```
+cd ocean_only/double_gyre/
+mkdir -p RESTART
+../../build/intel/ocean_only/repro/MOM6
+```
+
+### Running on Gaea
 
 On _gaea_ you will be logged into a front-end node on which you compiled. The model executable can only execute in parallel on the compute nodes. The executable is loaded on to the compute nodes with the `aprun` command which is invoked from a batch node. Job scripts (batch scripts) run on the batch nodes and are normally  submitted from the front-end nodes. In brief:
 * Front-end nodes - can see `/home` and `/lustre/f1`. Use for editing, compiling and submitting jobs.
@@ -311,20 +300,21 @@ Although this shell can see /home the executable will not be able to. Therefore 
 
 ## Checking your results
 
-Once you've run the module you'll get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
+Once you've run the test case you'll get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
 
-We define the test in terms of the contents of the file `timestats`.
+You can check your results by comparing the newly generated `timestats` file to an existing one:
 ```
 diff timestats timestats.intel
 ```
-Note: if the `timestats` files differ, try removing the `Depth_list.nc` file and ensure that you ran the initial test with 8 processors (i.e -np 8).
+If the you are running on _gaea_ and the `timestats` files differ, try removing the `Depth_list.nc` file and ensure that you ran the initial test with 8 processors (i.e -np 8). If you are not running on _gaea_ then it's expected that there will be small differences in the timestats files. This is because no two compilers or computers can be relied upon to do all floating point calculations in a consistent way.
 
-To look at netCDF output, you might need to combine the netcdf files, if you ran on more than one processor. To combine the netCDF files, do the following:
+To look at netCDF output, you might need to combine the netcdf files, if you ran on more than one processor. To combine the netCDF files on _gaea_, do the following:
 ```
 module load fre
-mppnccombine fname.nc
+mppnccombine <fname>.nc
 ```
-where "fname" is the root for the files to be combined.
+where "<fname>" is the root for the files to be combined.
 
-See [[Running and changing the "benchmark" test]] for another example of running an ocean-only model and how to change the configuration.
+If you do not have access to the mppnccombine command then you search for it on the Internet, download and compile.
 
+See [[Running and changing the "benchmark" test|Tutorials#running-and-changing-the-benchmark-test]] for another example of running an ocean-only model and how to change the configuration.

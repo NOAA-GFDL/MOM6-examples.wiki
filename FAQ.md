@@ -2,9 +2,13 @@
 
 ## Download
 
-## Compilation
+## Compile
 
-## Running
+### How to set up a build configuration file
+
+...
+
+## Run
 
 ### MPP_DO_GLOBAL_FIELD user stack overflow
 

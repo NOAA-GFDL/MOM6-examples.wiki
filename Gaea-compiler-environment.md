@@ -36,7 +36,7 @@ Then simply type
 ```
 source build/gnu/env
 ```
-to load up the environment.
+to load up environment.
 
 ## PGI compiler
 The PGI compiler is slow to compile but we use it because it seems more sensitive to unitialized data:
@@ -57,4 +57,6 @@ Then type
 ```
 source build/pgi/env
 ```
-to load up the environment.
+to load up environment.
+
+[[Back to Getting Started|Getting-started#setting-up-the-compile-environment]]

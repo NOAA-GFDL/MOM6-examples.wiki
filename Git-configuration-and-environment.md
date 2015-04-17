@@ -1,6 +1,6 @@
 # git configuration and environment
 
-`git` is the SCM (source code management) system of choice and the code is hosted on [GitHub](https://GitHub.com). For the time-being, you need to have an account on GitHub and have uploaded some ssh keys so that `git` can "talk" to GitHub. See [GitHub's tutorial on generating ssh keys](https://help.github.com/articles/generating-ssh-keys/). 
+`git` is the SCM (source code management) system of choice and the code is hosted on [GitHub](https://GitHub.com). You need to have an account on GitHub and have uploaded some ssh keys so that `git` can "talk" to GitHub. See [GitHub's tutorial on generating ssh keys](https://help.github.com/articles/generating-ssh-keys/).
 
 ### `git` version
 It is helpful to have a recent version of `git`. Some features such as _sub-modules_ are relatively new. GitHub recommend to use at least version 1.7.10. Use
@@ -38,4 +38,4 @@ git config --global diff.tool tkdiff
 git config --global difftool.prompt false
 ```
 
-Now return to [[Installing MOM6 and SIS2]].
+Now return to [[Getting Started]].

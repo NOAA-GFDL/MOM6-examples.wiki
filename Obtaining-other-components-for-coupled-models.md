@@ -86,3 +86,5 @@ Iceparam is also needed to run a ocean-sea ice coupled model. From within the `/
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P ice_param
 ```
+
+[[Back to Getting Started|Getting-started#downloading-additional-model-components]]
