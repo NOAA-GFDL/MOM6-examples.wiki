@@ -66,6 +66,44 @@ wget ftp.gfdl.noaa.gov:/pub/aja/FRE_bin+site_bronx-7.tgz
 tar vxf FRE_bin+site_bronx-7.tgz
 ```
 
+After downloading all of the above the directory tree should look like:
+> ```
+> % cd ../
+> % tree -d -L 2
+> .
+> |-- build
+> |   |-- bin
+> |   `-- site
+> |-- coupled_AM2_LM2_SIS
+> |   |-- AM2_MOM6i_1deg
+> |   `-- CM2G63L
+> |-- coupled_AM2_LM3_SIS
+> |   `-- AM2_MOM6i_1deg
+> |-- coupled_AM2_LM3_SIS2
+> |   |-- AM2_SIS2B_MOM6i_1deg
+> |   `-- AM2_SIS2_MOM6i_1deg
+> |-- ice_ocean_SIS
+> |   |-- Amery
+> |   |-- *
+> |   `-- OM4_025
+> |-- ice_ocean_SIS2
+> |   |-- Baltic
+> |   |-- *
+> |   `-- SIS2_icebergs
+> |-- ocean_only
+> |   |-- DOME
+> |   |-- *
+> |   `-- torus_advection_test
+> |-- src
+> |   |-- FMS
+> |   |-- MOM6
+> |   `-- SIS2
+> `-- tools
+>     |-- analysis
+>     |-- matlab
+>     `-- python
+> ```
+
 ### Other components for coupled models
 
 See [[Obtaining other coupled model components|Obtaining-other-components-for-coupled-models]]
