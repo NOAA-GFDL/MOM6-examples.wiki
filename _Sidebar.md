@@ -4,22 +4,22 @@
 
 **[[Getting Started]]**
 
-* [[Download|Getting-started#Downloading]]
-* [[Compile|Getting-started#Compilation]]
-* [[Run|Getting-started#Running-the-model]]
-* [[Verify|Getting-started#Checking-your-results]]
+* [[Download|Getting-started#downloading]]
+* [[Compile|Getting-started#compilation]]
+* [[Run|Getting-started#running-the-model]]
+* [[Verify|Getting-started#checking-your-results]]
 
 **[[Tutorials]]**
 
 **[[Developers Guide]]**
 
-* [[Updating this wiki|Developers-guide#How-to-update-this-wiki]]
+* [[Updating this wiki|Developers-guide#how-to-update-this-wiki]]
 * [[Setting up repositories|Developers-guide#setting-up-your-code-repositories]]
-* [[Workflow|Developers-guide#Workflow]]
-* [[Testing|Developers-guide#Testing]]
+* [[Workflow|Developers-guide#workflow]]
+* [[Testing|Developers-guide#testing]]
 * [Policies](Developers-guide#policies)
 
 **[[Technical Documentation]]**
 
-* [[Model configuration|Technical-documentation#Model-configuration]]
-* [[Doxygen|Technical-documentation#Browse-the-source-code-using-doxygen]]
+* [[Model configuration|Technical-documentation#model-configuration]]
+* [[Doxygen|Technical-documentation#browse-the-source-code-using-doxygen]]
