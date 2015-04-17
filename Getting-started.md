@@ -68,7 +68,7 @@ tar vxf FRE_bin+site_bronx-7.tgz
 
 ### Other components for coupled models
 
-See [[Obtaining other coupled model components|Obtaining-other-components-for-coupled-models.md]]
+See [[Obtaining other coupled model components|Obtaining-other-components-for-coupled-models]]
 
 ### Having trouble with the download step?
 
@@ -118,9 +118,11 @@ A successful compilation will yield the file `build/intel/ocean_only/repro/MOM6`
 This step is an alternative to the above "Compiling MOM6 without SIS2". It will only work if you have access to the SIS2 model and downloaded it successfully.
 
 ```
-mkdir -p MOM6-examples/build/intel/ice_ocean_SIS2/repro/
+mkdir -p build/intel/ice_ocean_SIS2/repro/
 (cd MOM6-examples/build/intel/ice_ocean_SIS2/repro/; rm -f path_names; ../../../../../MOM6-examples/build/bin/list_paths ./ ../../../../../MOM6-examples/src/MOM6/config_src/{dynamic,coupled_driver} ../../../../../MOM6-examples/src/MOM6/src/{*,*/*}/ ../../../../../MOM6-examples/src/{atmos_null,coupler,land_null,ice_param,SIS2,FMS/coupler,FMS/include})
+
 (cd MOM6-examples/build/intel/ice_ocean_SIS2/repro/; ../../../../../MOM6-examples/build/bin/mkmf -t ../../../../../MOM6-examples/build/site/ncrc/intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
+
 (cd MOM6-examples/build/intel/ice_ocean_SIS2/repro/; rm -f MOM6)
 ```
 
