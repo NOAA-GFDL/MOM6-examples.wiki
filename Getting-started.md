@@ -1,36 +1,14 @@
 # Getting Started
 
-There are four broad steps in this section:
+There are five broad steps in this section:
 
-  1. [Understanding the repository layout.](#Repository-layout)
-  2. [Downloading source code tools.](#downloading-source-code-and-tools)
-  3. [Downloading input data.](#downloading-input-data)
-  4. [Compiling the models.](#compilation)
-  5. [Running a test case.](#running-the-model)
-  6. [Checking your results.](#check-your-results)
+  1. [Downloading source code tools.](#downloading-source-code-and-tools)
+  2. [Downloading input data.](#downloading-input-data)
+  3. [Compiling the models.](#compilation)
+  4. [Running a test case.](#running-the-model)
+  5. [Checking your results.](#check-your-results)
 
 After following these steps you'll have the model(s) compiled and running test cases.
-
-## Understanding the repository layout
-
-![MOM6 repository relationships](images/MOM6_repository_relationships.png)
-
-The versions of source code that correspond to the versions of experiment configurations and regression tests is recorded via the git-hash of the MOM6 and SIS2 submodules. When you clone NOAA-GFDL-MOM6-examples, the appropriate version of MOM6 and SIS2 is known by git.
-
-### Why separate repositories
-
-When the repository only had MOM6-related code and configurations everything worked hunky-dory. But since the configurations and regression tests for SIS2 have appeared we had a version consistency problem between SIS2 source and the regressions. Further, we know there will be more break up of components coming down the line so we've opted for a solution that will allow us to add more components in the future.
-
-Advantages:
-* Versioning of configurations, answers and model source.
-* Commits and branches affecting just source code are limited to the source code repositories.
-* Commits affecting just configurations are limited to the MOM6-examples repository.
-* Deployment of a specific set of configurations is ensured to have a specific version of source codes.
-* Leads to smaller individual repositories so you do not have to download everything at once.
-
-Disadvantages:
-* If you need a branch that changes both source code and configuration/regressions then you now need to create a branch in each repository.
-* It *is* more complicated than a single mega-repository ... until you get used to it.
 
 ## Downloading source code and tools
 
@@ -63,6 +41,26 @@ git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM
 This will download (clone) the NOAA-GFDL-MOM6-examples repository and all it's submodules into a directory called MOM6-examples. This repository contains example configurations and references the necessary sub-modules: FMS, MOM6 and SIS2.
 
 From here on, all commands will take place within the `MOM6-examples` directory you just created (or the name you chose instead of `MOM6-examples`).
+
+#### Comment
+By way of explanation, the above one line "recursive clone" is equivalent to the follow steps:
+```
+git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
+cd MOM6-examples
+git submodule init
+git submodule update
+```
+where the last line in turn is equivalent to
+```
+git submodule update src/FMS
+git submodule update src/MOM6
+git submodule update src/SIS2
+git submodule update tools/matlab/gtools
+git submodule update tools/python/025gridGeneration/MIDAS
+```
+Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
+
+
 
 ### Downloading additional model components
 
@@ -253,6 +251,16 @@ Finally, compile the MOM6 ocean-only model with:
 (cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6)
 ```
 A successful compilation will yield the file `build/intel/ocean_only/repro/MOM6`.
+
+#### Comments
+
+Under "Compiling the MOM6 source", the command `-p 'MOM6 -L../../shared/repro -lfms'` bit is a work around: the templates do IGNORE environment variables and mkmf does not provide command line link-path options. We will ask for an enhancement to fix this issue in the future. The work around happens to work but creates an _oddly_ constructed target in the Makefile.
+
+Similarly, passing `-I ../../shared/repro` via the `-o` option to mkmf is making sure that the modules files associated with libfms.a can be found.
+
+Again, to compile in debug mode, change "repro" to "debug" in every place above.
+
+
 
 ### Compiling MOM6 in MOM6-SIS2 coupled mode
 
