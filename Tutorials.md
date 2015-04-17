@@ -1,4 +1,6 @@
-# Running and changing the "benchmark" test
+# Tutorials
+
+## Running and changing the "benchmark" test
 
 As outlined in [[Running a model]] obtain an interactive shell on batch nodes:
 ```
@@ -11,7 +13,7 @@ mkdir -p RESTART
 aprun -n 8 ../../build/intel/ocean_only/repro/MOM6
 ```
 
-## Altering the benchmark test
+### Altering the benchmark test
 The benchmark test case is an example of a regional ocean model with two (hypothetical) ocean basins connected via a channel. The idealized shape of the basins (i.e., ocean mask), topography and grids are generated at run-time so there is no need for input grid files. The initial conditions are also set at runtime.
 
 The grid resolution is set at NIGLOBAL x NJGLOBAL = 360x180 (1/4 degree for the region in this test case). If desired, this can be changed via an input file (MOM_override) in the working directory. For example, to make the model 4 times bigger one could do this in the workdir:
