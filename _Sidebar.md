@@ -14,10 +14,10 @@
 **[[Developers Guide]]**
 
 * [[Updating this wiki|Developers-guide#How-to-update-this-wiki]]
-* [[Setting up repositories|Developers-guide#Setting-up-your-code-repositories]]
+* [[Setting up repositories|Developers-guide#setting-up-your-code-repositories]]
 * [[Workflow|Developers-guide#Workflow]]
 * [[Testing|Developers-guide#Testing]]
-* [Policies](Developers-guide#Policies)
+* [Policies](Developers-guide#policies)
 
 **[[Technical Documentation]]**
 
