@@ -50,9 +50,9 @@ In general if you are making changes to the source code it's important to use `g
 
 If you are running the model on a desktop/laptop then it shouldn't matter where you put the source. 
 
-### Cloning the source repositories
+### Cloning the core repositories
 
-The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules. The rationale for this can be found [[here|About-MOM6-examples]].
+The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules.
 
 If you are a developer or contributor then the source code needs to be downloaded in a particular way, see the [[Developer's Guide|Developers-guide]]. Otherwise it's simple, just do:
 
@@ -64,7 +64,9 @@ This will download (clone) the NOAA-GFDL-MOM6-examples repository and all it's s
 
 From here on, all commands will take place within the `MOM6-examples` directory you just created (or the name you chose instead of `MOM6-examples`).
 
-If you wish to download additional model components such as land or atmosphere models, see [[here|Obtaining-other-components]].
+### Downloading additional model components
+
+If you wish to download additional model components such as land or atmosphere models, see [[obtaining other components|Obtaining-other-components]].
 
 ### Downloading build tools and templates
 
