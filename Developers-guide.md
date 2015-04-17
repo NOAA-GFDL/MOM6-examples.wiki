@@ -36,7 +36,16 @@ If you do **NOT** have write access to the CommerceGov repositories and you want
   git pull
   ```
 
-You can use any combination of CommerceGov and personal repositories as submodules within MOM6-examples.
+5. If you didn't use the --recursive route for cloning MOM-examples (as above), you can get the submodels in a separate step with:
+
+```
+git submodule init
+git submodule update
+```
+
+The first line has probably been effected already but does no harm. The second line will clone any missing sub-modules and checkout the correct versions of each.
+
+`git submodule update` updates all sub-modules. `git submodule update src/FMS` can be used to update just the FMS sub-module, for example.
 
 ### NOAA employees and contractors
 

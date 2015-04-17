@@ -4,7 +4,8 @@
 
 **[[Getting Started]]**
 
-* [[Download|Getting-started#downloading]]
+* [[Download source|Getting-started#downloading-source-code-and-tools]]
+* [[Download data|Getting-started#downloading-input-data]]
 * [[Compile|Getting-started#compilation]]
 * [[Run|Getting-started#running-the-model]]
 * [[Verify|Getting-started#checking-your-results]]

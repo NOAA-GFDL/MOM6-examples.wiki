@@ -9,7 +9,7 @@ Welcome to **MOM6** - a next-generation open-source ocean model that combines th
 
 ## Getting help and reporting issues
 
-For error reports and help requests it would be most helpful to all if a "GitHub issue" is created on the appropriate repository.
+First see the [[FAQ]]. For error reports and help requests it would be most helpful to all if a "GitHub issue" is created on the appropriate repository.
 
 For all help requests and error reports please use:
 * [MOM6-examples issues](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/issues) for installation and setup, the tools or model configurations.
