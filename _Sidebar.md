@@ -18,7 +18,7 @@
 * [[Setting up your repositories|How-to-contribute#setting-up-your-code-repositories]]
 * [[Syncing a fork|How-to-contribute#syncing-a-fork-with-the-commercegov-repositories]]
 * [[Making code changes|How-to-contribute#making-code-changes]]
-* [[Contributing changes|How-to-contribute#contributing-changes-to-the-commercegov-repository]]
+* [[Contributing|How-to-contribute#contributing-changes-to-the-commercegov-repository]]
 
 **[[Developers Guide]]**
 

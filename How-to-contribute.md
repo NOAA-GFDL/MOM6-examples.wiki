@@ -43,7 +43,7 @@ When you do this, the sub-modules under MOM-examples will be in detached states 
 
 With write access to the CommerceGov/NOAA-GFDL-* repositories this is all the setup that is needed. Details of how to use these repositories and merge changes are given in the [[Developers Guide|Developers-guide]].
 
-If you do **NOT** have write access to the CommerceGov repositories and you'll need to fork one or more NOAA-GFDL-MOM6-* repositories, depending on where it is you want to make changes. Here's some useful documentaion to get started[[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
+If you do **NOT** have write access to the CommerceGov repositories and you'll need to fork one or more NOAA-GFDL-MOM6-* repositories, depending on where it is you want to make changes. Here's some useful documentaion to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
 
 ### About GitHub forks
 
