@@ -1,24 +1,29 @@
 # Developers Guide
 
-## Workflow
+This guide mainly applies to developers who have write access to the CommerceGov/NOAA-GFDL-* repositories. These developers for the most part don't use the 'pull request' mechanism and should follow specific conventions or policies regarding branching and merging. Even if you don't have write access to the CommerceGov/NOAA-GFDL-* repositories the material on this page may be useful for understanding and organising your development process.
 
-There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
+Once you have downloaded all repositories with:
+```shell
+$ git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
+```
 
-### NOAA employees and contractors
+you will probably want to edit code in the sub-modules. Since sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
 
-However, as a developer you will probably want to edit code in the sub-modules and since the sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
 ```
 (cd src/MOM6; git checkout dev/master)
 (cd src/SIS2; git checkout dev/master)
 ```
 Under most circumstances, a `git status` in MOM6-examples will reveal that nothing appears to have changed. That is because the HEAD of dev/master on all repositories are in sync and consistent with those recorded in MOM6-examples. If you ever issue a `git submodule update` then the submodule(s) will be reset to the appropriate detached state.
 
-#
+## Workflow
+
+There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
+
 ### `git` status and fetch
 
 `git status` is your friend. It tells you everything you should know. Because of the use of sub-modules `git status` might show statuses that are not covered in most `git` tutorials and documentation.
 
-After a recent clone of MOM6-examples (see [[Installation of MOM6 and SIS2]]) a `git status` within the MOM6-examples directory will reveal
+After a recent clone of MOM6-examples a `git status` within the MOM6-examples directory will reveal
 ```
 ~/MOM6-examples$ git status
 # On branch dev/master
@@ -50,7 +55,23 @@ nothing to commit, working directory clean
 ```
 Wow - someone has been busy!
 
-Your next actions will depend on what `git status` reports. In the example above you should see [[Your branch is behind and can be fast-forwarded - git pull]].
+Your next actions will depend on what `git status` reports. In the example above you should see the section below.
+
+### Your branch is behind and can be fast forwarded - git pull
+
+After a `git fetch`, when `git status` shows:
+```
+# On branch dev/master
+# Your branch is behind 'origin/dev/master' by 1 commit, and can be fast-forward
+```
+then you can "pull" in changes from GitHub without fear of [code] conflicts with your current working directory. Issue `git pull`, for example:
+```
+~/MOM6-examples$ git pull
+Updating e7b8b46..fa7e377
+Fast-forward
+ README.md |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
 
 ### Creating a branch
 
@@ -72,22 +93,14 @@ git push origin user/abc/my_little_idea
 ```
 Thereafter, when you are on your branch, a simple `git push` will push to the correct remote branch.
 
-### Your branch is behind and can be fast forwarded - git pull
+### When and where to branch
 
-After a `git fetch`, when `git status` shows:
-```
-# On branch dev/master
-# Your branch is behind 'origin/dev/master' by 1 commit, and can be fast-forward
-```
-then you can "pull" in changes from GitHub without fear of [code] conflicts with your current working directory. Issue `git pull`, for example:
-```
-~/MOM6-examples$ git pull
-Updating e7b8b46..fa7e377
-Fast-forward
- README.md |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-```
-Your next actions will depend on what a new `git status` reports. For example, it might say a [[Sub-module has new commits]].
+We use branches for code that either needs to be evaluated via a pull request or should be kept aside. With the three-repository setup there is a question of where a branch (and associated pull request) should be made.
+* If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
+  - if the arere implied changes (e.g. changes answers or parameter documentation in MOM6-examples) then a branch in MOM6-examples is also needed unless are not submitted those answer changes - we will see those changes when we evaluate the MOM6 pull request.
+* If your explicit changes are only in `src/SIS2/` then make the branch within `src/SIS2/` and the [pull request for SIS2](https://github.com/CommerceGov/NOAA-GFDL-SIS2/pulls).
+* If your explicit changes are only in `MOM6-examples/` (e.g. in `tools/` or `ocean_only/`) then make the branch within `MOM6-examples/` and the [pull request for MOM6-examples](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
+* If you have explicit change in both `MOM6-examples/` and `src/MOM6` (or other sub-module) then we need the same branch made in both. Only one [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls) is necessary (a corresponding pull request for MOM6-examples would be OK but redundant).
 
 ### Commit procedure for MOM6 and MOM6 examples
 
@@ -191,7 +204,7 @@ then you have 3 commits to push but there are already 2 to "pull" which will sto
 
 There are two ways forward. The first method results in merge-loops in the history. The second method often produces a linear-history (albeit with some commits in non-chronological order!).
 
-## `git pull` (always create a merge)
+### `git pull` (always create a merge)
 If you issue `git pull` this will merge your 3 commits with the servers 2 commits and create a new commit. If there are no conflicts you will be prompted with a commit message
 > Merge branch 'dev/master' of github.com:CommerceGov/NOAA-GFDL-MOM6-examples into dev/master
 
@@ -200,7 +213,7 @@ Your next actions will depend on what a new `git status` reports. For example, i
 
 If there are conflicts during the merge, you should resolve the conflicts and create commits following [[The commit procedure for MOM6 and MOM6-examples]].
 
-## `git pull --rebase` (try to avoid a merge)
+### `git pull --rebase` (try to avoid a merge)
 This method rewinds your own commits, advances through the commits from GitHub and then replays your commits after those from GitHub. Issue `git pull --rebase`, for example:
 ```
 ~/MOM6-examples$ git pull --rebase
@@ -280,16 +293,7 @@ git submodule update src/MOM6
 ```
 which will fetch and checkout the correct version of MOM6.
 
-### When and where to branch
-
-We use branches for code that either needs to be evaluated via a pull request or should be kept aside. With the three-repository setup there is a question of where a branch (and associated pull request) should be made.
-* If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
-  - if the arere implied changes (e.g. changes answers or parameter documentation in MOM6-examples) then a branch in MOM6-examples is also needed unless are not submitted those answer changes - we will see those changes when we evaluate the MOM6 pull request.
-* If your explicit changes are only in `src/SIS2/` then make the branch within `src/SIS2/` and the [pull request for SIS2](https://github.com/CommerceGov/NOAA-GFDL-SIS2/pulls).
-* If your explicit changes are only in `MOM6-examples/` (e.g. in `tools/` or `ocean_only/`) then make the branch within `MOM6-examples/` and the [pull request for MOM6-examples](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
-* If you have explicit change in both `MOM6-examples/` and `src/MOM6` (or other sub-module) then we need the same branch made in both. Only one [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls) is necessary (a corresponding pull request for MOM6-examples would be OK but redundant).
-
-### Useful git commands 
+### Useful git commands
 
 Here are a few git commands.
 
