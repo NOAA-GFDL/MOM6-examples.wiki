@@ -170,7 +170,7 @@ git push
 
 ### Your branch is ahead - git push
 
-After following [[The commit procedure for MOM6 and MOM6-examples]] a `git fetch` followed by a `git status` might show
+After following [[The commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]] a `git fetch` followed by a `git status` might show
 > ```
 > ~/MOM6-examples/src/MOM6$ git status
 > # On branch dev/master
@@ -207,9 +207,8 @@ If you issue `git pull` this will merge your 3 commits with the servers 2 commit
 > Merge branch 'dev/master' of github.com:CommerceGov/NOAA-GFDL-MOM6-examples into dev/master
 
 which you should leave unchanged and save. You can optionally add annotations for the merge (be sure to leave the second line blank).
-Your next actions will depend on what a new `git status` reports. For example, it should say a [[Your branch is ahead - git push]].
 
-If there are conflicts during the merge, you should resolve the conflicts and create commits following [[The commit procedure for MOM6 and MOM6-examples]].
+If there are conflicts during the merge, you should resolve the conflicts and create commits following [[The commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]].
 
 ### `git pull --rebase` (try to avoid a merge)
 This method rewinds your own commits, advances through the commits from GitHub and then replays your commits after those from GitHub. Issue `git pull --rebase`, for example:
@@ -254,7 +253,7 @@ If a `git status` shows that MOM6 (or an other sub-module) has "modified content
 > no changes added to commit (use "git add" and/or "git commit -a")
 > ```
 
-In this instance, you should `cd src/MOM6` and follow the [[#commit-procedure-for-MOM6-and-MOM6-examples]].
+In this instance, you should `cd src/MOM6` and follow the [[The commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]].
 
 ### Sub module has new commits
 
