@@ -315,6 +315,6 @@ mppnccombine <fname>.nc
 ```
 where "\<fname\>" is the root for the files to be combined.
 
-If you do not have access to the mppnccombine command then you search for it on the Internet, download and compile.
+If you do not have access to the mppnccombine command then you can search for it on the Internet, download it and compile.
 
 See [[Running and changing the "benchmark" test|Tutorials#running-and-changing-the-benchmark-test]] for another example of running an ocean-only model and how to change the configuration.
