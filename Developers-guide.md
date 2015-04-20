@@ -1,6 +1,6 @@
 # Developers Guide
 
-This guide mainly applies to developers who have write access to the CommerceGov/NOAA-GFDL-* repositories. These developers for the most part don't use the 'pull request' mechanism and should follow specific conventions or policies regarding branching and merging. Even if you don't have write access to the CommerceGov/NOAA-GFDL-* repositories the material on this page may be useful for understanding and organising your development process.
+This guide mainly applies to developers who have write access to the CommerceGov/NOAA-GFDL-* repositories. These developers should follow specific conventions or policies regarding branching and merging. Even if you don't have write access to the CommerceGov/NOAA-GFDL-* repositories the material on this page may be useful for understanding and organising your development process.
 
 Once you have downloaded all repositories with:
 ```shell
@@ -54,8 +54,6 @@ Your branch is behind 'origin/dev/master' by 20 commits, and can be fast-forward
 nothing to commit, working directory clean
 ```
 Wow - someone has been busy!
-
-Your next actions will depend on what `git status` reports. In the example above you should see the section below.
 
 ### Your branch is behind and can be fast forwarded - git pull
 
@@ -189,7 +187,7 @@ If this is the case, then do a `git push`:
 > To git@gitlab.gfdl.noaa.gov:alistair.adcroft/mom6-workspace.git
 >    ae8b847..6a38fe6  master -> master
 > ```
-Now everyone else can see the commits you have just pushed, either on GitHub or by using [[git status and fetch]].
+Now everyone else can see the commits you have just pushed, either on GitHub or by using [[git status and fetch|Developers-guied#git-status-and-fetch]].
 
 ### Your branch has diverged - git pull --rebase
 
@@ -221,7 +219,6 @@ First, rewinding head to replay your work on top of it...
 Applying: Added new eddy parameterization
 Applying: Fix problem with gnu compiler
 ```
-If everything went well, your next actions will depend on what a new `git status` reports. For example, it should say a [[Your branch is ahead - git push]].
 
 If a conflict occurs you will see
 ```
@@ -257,7 +254,7 @@ If a `git status` shows that MOM6 (or an other sub-module) has "modified content
 > no changes added to commit (use "git add" and/or "git commit -a")
 > ```
 
-In this instance, you should `cd src/MOM6` and follow the [[Commit procedure for MOM6 and MOM6-examples]].
+In this instance, you should `cd src/MOM6` and follow the [[#commit-procedure-for-MOM6-and-MOM6-examples]].
 
 ### Sub module has new commits
 
