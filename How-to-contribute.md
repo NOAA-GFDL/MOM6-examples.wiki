@@ -152,7 +152,7 @@ In the above commands, you can replace `MOM6-examples` with `MOM6` to sync your 
 
 Now that you have a fork of the repositories you can go ahead and make changes. How you organise development is up to you. Read the [[Developers Guide|Developers-guide]] and [Branching and merging](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) to get some ideas.
 
-## Sending changes back to the CommerceGov repository
+## Contributing changes to the CommerceGov repository
 
 Once you have code ready to submit to the core developers to merge onto dev/master there's three things that need to be done:
   1. Make sure your fork/branch has all the latest changes, see [[Syncing a fork with the CommerceGov repositories]].
