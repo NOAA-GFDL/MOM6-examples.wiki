@@ -14,7 +14,7 @@ This project is arranged into several repositories that are linked together usin
 
 ![MOM6 repository relationships](images/MOM6_repository_relationships.png)
 
-When you clone NOAA-GFDL-MOM6-examples, the appropriate version of MOM6 and SIS2 is known by git.
+When you clone NOAA-GFDL-MOM6-examples, the matching versions of MOM6 and SIS2 are known by git and can be downloaded also.
 
 ### Why separate repositories
 
@@ -35,7 +35,7 @@ Disadvantages:
 
 If you have write access to the CommerceGov/NOAA-GFDL-* repositories then download the parent repository as described in [[Getting Started|Getting-started#cloning-the-core-repositories]]:
 
-```
+```shell
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
 ```
 
@@ -85,12 +85,12 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
 3. GitHub will create a fork of this repository and a page for it which will have a URL of the form `https://github.com/<your_github_account_here>/REPO-X`. You should be automatically taken to this page. On the right hand side of the page, you will see either "HTTPS clone URL" or "SSH clone URL". Select "SSH" and then copy the URL.
 4. If REPO-X that you have chosen is NOAA-GFDL-MOM6-examples then use the URL from above to clone your forked repository with:
 
-  ```
-  git clone --recursive git@github.com:<your_github_account_here>/NOAA-GFDL-MOM6-examples.git MOM6-examples
+  ```shell
+  $ git clone --recursive git@github.com:<your_github_account_here>/NOAA-GFDL-MOM6-examples.git MOM6-examples
   ```
 
   This will give you a copy of all the MOM6-examples submodules such as MOM6, SIS2, FMS etc. To see this:
-  ```
+  ```shell
   $ cd MOM6-examples/src/MOM6
   $ ls
   config_src/  LICENSE.md  pkg/  README.md  src/
