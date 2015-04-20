@@ -19,7 +19,7 @@ Under most circumstances, a `git status` in MOM6-examples will reveal that nothi
 
 There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
 
-### `git` status and fetch
+### git status and fetch
 
 `git status` is your friend. It tells you everything you should know. Because of the use of sub-modules `git status` might show statuses that are not covered in most `git` tutorials and documentation.
 
@@ -170,7 +170,7 @@ git push
 
 ### Your branch is ahead - git push
 
-After following [[The commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]] a `git fetch` followed by a `git status` might show
+After following [[the commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]] a `git fetch` followed by a `git status` might show
 > ```
 > ~/MOM6-examples/src/MOM6$ git status
 > # On branch dev/master
@@ -208,7 +208,7 @@ If you issue `git pull` this will merge your 3 commits with the servers 2 commit
 
 which you should leave unchanged and save. You can optionally add annotations for the merge (be sure to leave the second line blank).
 
-If there are conflicts during the merge, you should resolve the conflicts and create commits following [[The commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]].
+If there are conflicts during the merge, you should resolve the conflicts and create commits following [[the commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]].
 
 ### `git pull --rebase` (try to avoid a merge)
 This method rewinds your own commits, advances through the commits from GitHub and then replays your commits after those from GitHub. Issue `git pull --rebase`, for example:
@@ -253,7 +253,7 @@ If a `git status` shows that MOM6 (or an other sub-module) has "modified content
 > no changes added to commit (use "git add" and/or "git commit -a")
 > ```
 
-In this instance, you should `cd src/MOM6` and follow the [[The commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]].
+In this instance, you should `cd src/MOM6` and follow the [[the commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]].
 
 ### Sub module has new commits
 
