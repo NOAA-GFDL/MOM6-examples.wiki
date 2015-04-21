@@ -1,6 +1,34 @@
-1. [[About MOM6-examples]]
-1. [[Installing MOM6 and SIS2]]
-1. [[Compiling MOM6]]
-1. [[Running a model]]
-1. [[Workflow for developers]]
-1. [[MOM6 repository policies]]
+**[[Home]]**
+
+**[[About MOM6]]**
+
+**[[Getting Started]]**
+
+* [[Download source|Getting-started#downloading-the-source-code-and-tools]]
+* [[Download data|Getting-started#downloading-input-data]]
+* [[Compile|Getting-started#compiling-the-models]]
+* [[Run|Getting-started#running-a-test-case]]
+* [[Check|Getting-started#checking-your-results]]
+
+**[[Tutorials]]**
+
+**[[How to Contribute]]**
+
+* [[Updating this wiki|How-to-contribute#how-to-update-this-wiki]]
+* [[Setting up your repositories|How-to-contribute#setting-up-your-code-repositories]]
+* [[Making code changes|How-to-contribute#making-code-changes]]
+* [[Syncing a fork|How-to-contribute#syncing-a-fork-with-the-commercegov-repositories]]
+* [[Contributing|How-to-contribute#contributing-changes-to-the-commercegov-repository]]
+* [[Summary|How-to-contribute#summary]]
+
+**[[Developers Guide]]**
+
+* [[Workflow|Developers-guide#workflow]]
+* [Policies](Developers-guide#policies)
+
+**[[Technical Documentation]]**
+
+* [[Model configuration|Technical-documentation#model-configuration]]
+* [[Doxygen|Technical-documentation#browse-the-source-code-using-doxygen]]
+
+**[[FAQ]]**

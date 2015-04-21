@@ -83,7 +83,7 @@ These branch naming conventions apply to the MOM6 GitHub repository but reflect 
 
 1 new suggestion to better accommodate FMS policies.
 
-A [schematic](branch_schematic.png) shows how branches can be related.
+A [schematic](images/branch_schematic.png) shows how branches can be related.
 
 ### Comment on the style of branch names
 
@@ -277,23 +277,23 @@ Whether you are working on a branch or a fork, when you have code ready to submi
 
 1. Navigate to your branch (either via the branch tab or thepull down menu in the commits tab).
 
-2. Click the green icon, ![image alt text](compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create puul request".
+2. Click the green icon, ![image alt text](images/compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create puul request".
 
 3. The next page shows you the change relative to where you start your branch on dev/master.
 
-4. Click ![image alt text](create_pull_request.png).
+4. Click ![image alt text](images/create_pull_request.png).
 
 5. Fill out a descriptive but succinct title
 
 6. In the comment box, please summarize all the commits involved and explain or justify the code changes.
 
-7. Then click ![image alt text](send_pull_request.png) and you are done.
+7. Then click ![image alt text](images/send_pull_request.png) and you are done.
 
 ## Handling a GitHub pull request (for core developers only)
 
 This section assumes you are prepared to meet the dev/master requirements for testing, described in section .
 
-Pull requests should be handled expediently to avoid stale code developing conflicts. Conflicts mean more work. Pull requests are sent out as notifications (emails and message on the website) but can be found in the right-side column of icons: ![image alt text](pull_requests.png). The workflow to handle a pull request is as follows:
+Pull requests should be handled expediently to avoid stale code developing conflicts. Conflicts mean more work. Pull requests are sent out as notifications (emails and message on the website) but can be found in the right-side column of icons: ![image alt text](images/pull_requests.png). The workflow to handle a pull request is as follows:
 
 1. Assign the request to yourself by clicking "Assignee" and then your <ghuser> id.
 
@@ -317,7 +317,7 @@ git merge --no-ff user/aja/stuff
 5. The last step is to push your changes to github. There is a choice here:
 
     1. You can simply issue `git push origin dev/master`. The pull request should now appear as "closed" on the web-site.
-    2. OR, if there were no conflicts and the web-page has the icon ![image alt text](merge_pull_request.png) you can complete the merge via the web. This latter option has one advantage which is that you can annotate the handling of the request ie. write comments whilst closing the request.
+    2. OR, if there were no conflicts and the web-page has the icon ![image alt text](images/merge_pull_request.png) you can complete the merge via the web. This latter option has one advantage which is that you can annotate the handling of the request ie. write comments whilst closing the request.
 
 ### Tip
 
