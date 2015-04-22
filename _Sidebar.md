@@ -23,6 +23,7 @@
 
 **[[Developers Guide]]**
 
+* [Obtaining other components](Obtaining-other-components-for-coupled-models)
 * [[Workflow|Developers-guide#workflow]]
 * [Policies](Developers-guide#policies)
 
