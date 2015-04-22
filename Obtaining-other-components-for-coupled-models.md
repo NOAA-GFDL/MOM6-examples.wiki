@@ -20,21 +20,21 @@ coupled_AM2_LM3_SIS2 | MOM6 SIS2 FMS AM2 LM3 coupler ice_param
 
 SIS is the original version of the GFDL B-grid sea-ice component. From within the `/src` directory:
 ```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_coupler_ogrp -P -d SIS ice_sis
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
 ```
 
 ## LM2
 LM2 is the land model used in CM2.1
 ```
 mkdir -p LM2
-(cd LM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P land_lad land_param)
+(cd LM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P land_lad land_param)
 ```
 
 ## LM3
 LM3 is the land model used in ESM2M and ESM2G
 ```
 mkdir -p LM3
-(cd LM3; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P land_lad2 land_param)
+(cd LM3; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P land_lad2 land_param)
 ```
 LM3 needs some preprocessing. The following expands CPP macros which otherwise causes compile-time errors for the gnu compiler:
 ```
@@ -47,7 +47,7 @@ find LM3/land_lad2 -type f -name \*.F90 -exec rename .F90 .F90_preCPP {} \;
 AM2 is the lat-lon atmspheric model used in CM2.1, ESM2M and ESM2G
 ```
 mkdir -p AM2
-(cd AM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P atmos_coupled atmos_fv_dynamics atmos_param_am3 atmos_shared)
+(cd AM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_coupled atmos_fv_dynamics atmos_param_am3 atmos_shared)
 rm -rf AM2/atmos_fv_dynamics/driver/solo
 ```
 
@@ -55,36 +55,36 @@ rm -rf AM2/atmos_fv_dynamics/driver/solo
 
 coupler is needed for any configuration other than ocean-only. From within the src directory write:
 ```
-git clone git@gitlab.gfdl.noaa.gov:coupler_devel/coupler.git
+git clone git@gitlab.gfdl.noaa.gov:fms/coupler.git
 ```
 or, if you do not have an account on gitlab.gfdl.noaa.gov,
 ```
-git clone http://gitlab.gfdl.noaa.gov/coupler_devel/coupler.git
+git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
 ```
 
 ## atmos_null
 
 atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. From within the `/src` directory:
 ```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P atmos_null
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_null
 ```
 This should create a atoms_null directory inside the src directory. One more command is still needed. From within the `/src/atmos_null` directory:
 ```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P atmos_param/diag_integral atmos_param/monin_obukhov
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_param/diag_integral atmos_param/monin_obukhov
 ```
 
 ## land_null
 
 land_null is a "dummy" set or modules that provide the land's APIs but do nothing. From within the `/src` directory:
 ```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P land_null
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P land_null
 ```
 
 ## iceparam
 
 Iceparam is also needed to run a ocean-sea ice coupled model. From within the `/src` directory:
 ```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r tikal_201409 -P ice_param
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P ice_param
 ```
 
 [[Back to Getting Started|Getting-started#downloading-additional-model-components]]
