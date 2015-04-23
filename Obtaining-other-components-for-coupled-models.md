@@ -1,5 +1,7 @@
 # Obtaining other components for coupled models
 
+Apology: _These instructions only apply to GFDL users who have access to the internal CVS/gitlab servers. The latest coupled model components are not yet available to external users._
+
 To build and run coupled models you will need the source code for the other components in the coupled system. Some of these are only available from within the GFDL firewall. We place all of these packages under the `src/` directory within MOM6-examples; from the `MOM6-examples` directory execute the commands:
 ```
 cd src
