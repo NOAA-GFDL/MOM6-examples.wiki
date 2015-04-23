@@ -48,7 +48,7 @@ git submodule init
 git submodule update
 ```
 where the last line in turn is equivalent to
-```
+```bash
 git submodule update src/FMS
 git submodule update src/MOM6
 git submodule update src/SIS2
@@ -56,6 +56,13 @@ git submodule update tools/matlab/gtools
 git submodule update tools/python/025gridGeneration/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
+
+Explicitly updating submodules in this fashion is **not** recursive. MOM6 also has a submodule and should be initialize and updated independently.
+```bash
+src/MOM6
+git submodule init
+git submodule update
+```
 
 ### Downloading additional model components
 
