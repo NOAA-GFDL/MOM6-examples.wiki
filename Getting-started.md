@@ -18,7 +18,7 @@ Most of the source code is hosted on GitHub. Check that `git` is setup on your m
 
 All files need to be visible to the compute nodes on your machine. For example on the _gaea_ platform the files are best placed on the lustre file system. Be aware that many parts of the lustre file system are swept (i.e., your files are erased). To avoid having files swept, it is best to use the unswept area, e.g.:
 ```
-cd /lustre/f1/unswept/Stephen.Hallberg/
+cd /lustre/f1/unswept/$USER/
 ```
 Note that the lustre file system is **NOT** backed up. The home file system is backed up but of limited size, and since it is not visible from the compute nodes, using home is more difficult.
 
@@ -218,7 +218,7 @@ mv path_names path_names.orig; egrep -v "coupler" path_names.orig > path_names; 
 ```
 The above creates the file ```build/intel/shared/repro/Makefile``` which you can use to build the fms library:
 ```
-(cd build/intel/shared/repro/; source ../../env; make NETCDF=4 REPRO=1 libfms.a)
+(cd build/intel/shared/repro/; source ../../env; make NETCDF=4 REPRO=1 libfms.a -j)
 ```
 which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". To use the GNU compiler instead of Intel then change "intel.mk" to "gnu.mk".
 
@@ -237,7 +237,7 @@ This step creates the "pathnames" file, which lists the source code that will be
 
 Finally, compile the MOM6 ocean-only model with:
 ```
-(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6)
+(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6 -j)
 ```
 If successful you should now have an ocean executable: `build/intel/ocean_only/repro/MOM6`.
 
@@ -264,7 +264,7 @@ mkdir -p build/intel/ice_ocean_SIS2/repro/
 
 Finally, compile the MOM6 sea ice-ocean coupled model with:
 ```
-(cd MOM6-examples/build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6)
+(cd MOM6-examples/build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6 -j)
 ```
 A successful compilation will yield the file `build/intel/ice_ocean_SIS2/repro/MOM6`.
 
