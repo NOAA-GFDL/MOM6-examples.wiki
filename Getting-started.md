@@ -57,7 +57,7 @@ git submodule update tools/python/025gridGeneration/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
 
-Explicitly updating submodules in this fashion is **not** recursive. MOM6 also has a submodule and should be initialize and updated independently.
+Explicitly updating submodules in this fashion is **not** recursive. MOM6 also has a submodule (CVmix) and should be initialized and updated independently.
 ```bash
 src/MOM6
 git submodule init
