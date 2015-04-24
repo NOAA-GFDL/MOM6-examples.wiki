@@ -66,11 +66,11 @@ git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
 
 ## atmos_null
 
-atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. From within the `/src` directory:
+atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. From within the `src/` directory:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_null
 ```
-This should create a atoms_null directory inside the src directory. One more command is still needed. From within the `/src/atmos_null` directory:
+This should create a atoms_null directory inside the src directory. One more command is still needed. From within the `src/atmos_null/` directory:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_param/diag_integral atmos_param/monin_obukhov
 ```
