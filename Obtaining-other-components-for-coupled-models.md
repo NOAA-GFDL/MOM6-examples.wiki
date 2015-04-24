@@ -74,12 +74,6 @@ or, if you do not have an account on gitlab.gfdl.noaa.gov,
 git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
 ```
 
-After downloading the coupler it's necessary to checkout the supported version:
-```
-cd coupler
-git checkout 038229de0ab7e4bbdc5ff22daf401049c2eea62e
-```
-
 ## atmos_null
 
 atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. From within the `src/` directory:
