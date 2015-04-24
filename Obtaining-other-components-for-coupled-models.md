@@ -8,6 +8,16 @@ cd src
 ```
 _All of the commands below take place in this `src/` directory_.
 
+Note that for the CVS commands below you may need to add `your_username@` before the host name. For example when downloading SIS:
+```
+cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
+```
+becomes:
+```
+cvs -d :ext:your_username@cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
+```
+The CVS server will not warn you if you have an incorrect username, you just won't be able to authenticate.
+
 ### Which components do I need?
 
 Experiment group     | Components under src/
@@ -20,7 +30,7 @@ coupled_AM2_LM3_SIS2 | MOM6 SIS2 FMS AM2 LM3 coupler ice_param
 
 ## SIS
 
-SIS is the original version of the GFDL B-grid sea-ice component. From within the `/src` directory:
+SIS is the original version of the GFDL B-grid sea-ice component. From within the `src/` directory:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
 ```
@@ -55,7 +65,7 @@ rm -rf AM2/atmos_fv_dynamics/driver/solo
 
 ## coupler
 
-coupler is needed for any configuration other than ocean-only. From within the src directory write:
+coupler is needed for any configuration other than ocean-only. From within the `src/` directory write:
 ```
 git clone git@gitlab.gfdl.noaa.gov:fms/coupler.git
 ```
@@ -70,21 +80,22 @@ atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_null
 ```
-This should create a atoms_null directory inside the src directory. One more command is still needed. From within the `src/atmos_null/` directory:
+This should create an atoms_null directory inside the src directory. One more command is still needed. From within the `src/atmos_null/` directory:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_param/diag_integral atmos_param/monin_obukhov
 ```
+This will create an atmos_param directory within `src/atmos_null/`. 
 
 ## land_null
 
-land_null is a "dummy" set or modules that provide the land's APIs but do nothing. From within the `/src` directory:
+land_null is a "dummy" set or modules that provide the land's APIs but do nothing. From within the `src/` directory:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P land_null
 ```
 
 ## iceparam
 
-Iceparam is also needed to run a ocean-sea ice coupled model. From within the `/src` directory:
+Iceparam is also needed to run a ocean-sea ice coupled model. From within the `src/` directory:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P ice_param
 ```
