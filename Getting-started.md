@@ -45,21 +45,21 @@ By way of explanation, the above one line "recursive clone" is equivalent to the
 git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
 cd MOM6-examples
 git submodule init
-git submodule update
+git submodule update --recursive
 ```
 where the last line in turn is equivalent to
 ```bash
 git submodule update src/FMS
-git submodule update src/MOM6
+git submodule update --init --recursive src/MOM6
 git submodule update src/SIS2
 git submodule update tools/matlab/gtools
 git submodule update tools/python/025gridGeneration/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
 
-Explicitly updating submodules in this fashion is **not** recursive. MOM6 also has a submodule (CVmix) and should be initialized and updated independently.
+Note that MOM6 also has a submodule (CVmix). If you haven't used a recursive clone or update and `src/MOM6/pkg/CVmix-src` is empty, it should be initialized and updated independently.
 ```bash
-src/MOM6
+cd src/MOM6
 git submodule init
 git submodule update
 ```
