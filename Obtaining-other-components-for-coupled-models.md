@@ -8,7 +8,7 @@ cd src
 ```
 _All of the commands below take place in this `src/` directory_.
 
-Note that for the CVS commands below you may need to add `your_username@` before the host name. For example when downloading SIS:
+**Note** that for the CVS commands below you may need to add `your_username@` before the host name. For example when downloading SIS:
 ```
 cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
 ```
