@@ -65,13 +65,13 @@ rm -rf AM2/atmos_fv_dynamics/driver/solo
 
 ## coupler
 
-coupler is needed for any configuration other than ocean-only. From within the `src/` directory write:
-```
-git clone git@gitlab.gfdl.noaa.gov:fms/coupler.git
-```
-or, if you do not have an account on gitlab.gfdl.noaa.gov,
+coupler is needed for any configuration other than ocean-only. From within the `src/` directory type:
 ```
 git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
+```
+or, if you will be pushing back to the repository use:
+```
+git clone git@gitlab.gfdl.noaa.gov:fms/coupler.git
 ```
 
 ## atmos_null
