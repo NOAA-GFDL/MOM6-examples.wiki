@@ -262,12 +262,12 @@ This step is an alternative to the above "Compiling MOM6 without SIS2".
 
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
-(cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; ../../../../build/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,SIS2,FMS/coupler,FMS/include})
+(cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; ../../../../build/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,SIS2,FMS/coupler,FMS/include}/)
 (cd build/intel/ice_ocean_SIS2/repro/; ../../../../build/bin/mkmf -t ../../../../build/site/ncrc/intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
 (cd build/intel/ice_ocean_SIS2/repro/; rm -f MOM6)
 ```
 
-Finally, compile the MOM6 sea ice-ocean coupled model with:
+Finally, compile the MOM6 sea-ice ocean coupled model with:
 ```
 (cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6 -j)
 ```
