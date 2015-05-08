@@ -215,7 +215,7 @@ Feel free to add instructions for your platform if they differ considerably from
 
 ### Compiling the FMS shared code
 
-It is best to compile the shared code separately from the model code (proves quicker when building multiple versions of the model):
+It is best to compile the shared code separately from the model code (proves quicker when building multiple versions of the model). From the MOM6-examples/ directory:
 ```
 mkdir -p build/intel/shared/repro/
 (cd build/intel/shared/repro/; rm -f path_names; \
@@ -231,13 +231,13 @@ which creates the file `build/intel/shared/repro/libfms.a`. This is a library th
 
 If these step fails then it's very likely that your build template - "intel.mk" in this case - does not match your environment, please see [[Setting up build configuration|FAQ#how-to-set-up-a-build-configuration-file]]
 
-### Compiling MOM6 without SIS2
+### Compiling MOM6 in ocean-only mode (without SIS2)
 
 With the FMS library compiled, you can now build the MOM6 code:
 ```
-mkdir -p build/intel/ice_ocean_SIS2/repro/
-(cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
-../../../bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ../../../../src/SIS2/; \
+mkdir -p build/intel/ocean_only/repro/
+(cd build/intel/ocean_only/repro/; rm -f path_names; \
+../../../bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
 ../../../bin/mkmf -t ../../../site/ncrc/intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
