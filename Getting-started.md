@@ -32,17 +32,17 @@ The source code is split across several repositories. These are arranged in a hi
 
 To download the repositories open a shell and execute:
 ```
-git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
+git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 ```
 
-This will download (clone) the NOAA-GFDL-MOM6-examples repository and all it's submodules into a directory called MOM6-examples.
+This will download (clone) the MOM6-examples repository and all it's submodules into a directory called MOM6-examples.
 
 From here on, all commands will take place within the `MOM6-examples` directory you just created.
 
 #### Comment
 By way of explanation, the above one line "recursive clone" is equivalent to the follow steps:
 ```
-git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
+git clone git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 cd MOM6-examples
 git submodule init
 git submodule update --recursive

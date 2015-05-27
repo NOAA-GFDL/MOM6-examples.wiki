@@ -34,7 +34,7 @@ A **repository** primarily contains files and their history. It may also contain
 
 ## MOM6 GitHub repository
 
-The GitHub repository requires you to have a GitHub account. If you are a federal employee then you need to have applied for permission to have a GitHub account to use for government work. This repository is where the core developers will push their commits to share with each other. The front end is at: [https://github.com/CommerceGov/NOAA-GFDL-MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6).
+The GitHub repository requires you to have a GitHub account. If you are a federal employee then you need to have applied for permission to have a GitHub account to use for government work. This repository is where the core developers will push their commits to share with each other. The front end is at: https://github.com/NOAA-GFDL/MOM6.
 
 ## MOM6 GitLab repository
 
@@ -163,13 +163,13 @@ To indicate when a commit changes answers (i.e. when a `timestats.*` file was up
 
 # Workflows
 
-There are several flavors of workflow depending on access and role. Note that these use cases are written for a single repository for brevity. Since MOM6, SIS2 and MOM6-examples are spread out over linked repositories the actual commit procedure is a little longer than indicated here. See the work flow use cases on the [MOM6-exmples wiki](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki).
+There are several flavors of workflow depending on access and role. Note that these use cases are written for a single repository for brevity. Since MOM6, SIS2 and MOM6-examples are spread out over linked repositories the actual commit procedure is a little longer than indicated here. See the work flow use cases on the [MOM6-examples wiki](https://github.com/NOAA-GFDL/MOM6-examples/wiki).
 
 ## 1. A core-developer working on GitHub
 
 Core developers typically will be working on the dev/master collaborative branch. Working on dev/master requires they validate all the code with all the examples using all the compilers - it IS a lot of work. They also typically work out of one cloned repository, initialized as follows:
 
-`git clone git@github.com:CommerceGov/NOAA-GFDL-MOM6.git MOM6`
+`git clone git@github.com:NOAA-GFDL/MOM6.git MOM6`
 
 Their workflow involves the following (nested) process:
 
@@ -241,11 +241,11 @@ Now commit and push again, and then ask the core developers to merge in your bra
 
 Not everyone will have write access to the GitHub MOM6 repository but may instead just have read access. In this instance they can use the fork process to submit updates. This can also be used when the developer does not want their branches to show up on the main repository while they are experimenting with updates. First the user forks the repository on the GitHub website and then:
 
-`git clone git@github.com:<ghuser>/NOAA-GFDL-MOM6.git MOM6`
+`git clone git@github.com:<ghuser>/MOM6.git MOM6`
 
 where <ghuser> is their GitHub user id (GitHub will provide the url and clone instruction on the website). The developer can now push and pull at will to their own repository. They can even work on dev/master (not recommended). However, their repository will not be up to date with the parent MOM6 repository. Updating and staying in sync is up to the user. To sync:
 
-1. `git remote add parent git@github.com:CommerceGov/NOAA-GFDL-MOM6.git`
+1. `git remote add parent git@github.com:NOAA-GFDL/MOM6.git`
 
 2. `git fetch parent`
 

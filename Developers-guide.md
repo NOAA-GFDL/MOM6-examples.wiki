@@ -1,10 +1,10 @@
 # Developers Guide
 
-This guide mainly applies to developers who have write access to the CommerceGov/NOAA-GFDL-* repositories. These developers should follow specific conventions or policies regarding branching and merging. Even if you don't have write access to the CommerceGov/NOAA-GFDL-* repositories the material on this page may be useful for understanding and organising your development process.
+This guide mainly applies to developers who have write access to the https://github.com/NOAA-GFDL repositories. These developers should follow specific conventions or policies regarding branching and merging. Even if you don't have write access to the NOAA-GFDL/* repositories the material on this page may be useful for understanding and organising your development process.
 
 Once you have downloaded all repositories with:
 ```shell
-$ git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6-examples.git MOM6-examples
+$ git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 ```
 
 you will probably want to edit code in the sub-modules. Since sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
@@ -42,7 +42,7 @@ remote: Compressing objects: 100% (121/121), done.
 remote: Total 206 (delta 101), reused 116 (delta 83)
 Receiving objects: 100% (206/206), 188.26 KiB | 0 bytes/s, done.
 Resolving deltas: 100% (101/101), done.
-From github.com:CommerceGov/NOAA-GFDL-MOM6
+From github.com:NOAA-GFDL/MOM6
    9e328e9..50fe6e4  dev/master -> origin/dev/master
 ```
 which means there are new commits on the server. A subsequent `git status` will show:
@@ -73,7 +73,7 @@ Fast-forward
 
 ### Creating a branch
 
-When you are making a set of related code or configuration changes it is best practice to do so on a specific branch. Our [branch naming policy](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#branches-on-mom6-repositories) recommends branch names of the form `user/abc/description` for personal updates or `dev/description' for updates you are working on collectively.
+When you are making a set of related code or configuration changes it is best practice to do so on a specific branch. Our [branch naming policy](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#branches-on-mom6-repositories) recommends branch names of the form `user/abc/description` for personal updates or `dev/description' for updates you are working on collectively.
 
 To create your new branch:
 ```
@@ -94,15 +94,15 @@ Thereafter, when you are on your branch, a simple `git push` will push to the co
 ### When and where to branch
 
 We use branches for code that either needs to be evaluated via a pull request or should be kept aside. With the three-repository setup there is a question of where a branch (and associated pull request) should be made.
-* If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
+* If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/NOAA-GFDL/MOM6/pulls).
   - if the arere implied changes (e.g. changes answers or parameter documentation in MOM6-examples) then a branch in MOM6-examples is also needed unless are not submitted those answer changes - we will see those changes when we evaluate the MOM6 pull request.
-* If your explicit changes are only in `src/SIS2/` then make the branch within `src/SIS2/` and the [pull request for SIS2](https://github.com/CommerceGov/NOAA-GFDL-SIS2/pulls).
-* If your explicit changes are only in `MOM6-examples/` (e.g. in `tools/` or `ocean_only/`) then make the branch within `MOM6-examples/` and the [pull request for MOM6-examples](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls).
-* If you have explicit change in both `MOM6-examples/` and `src/MOM6` (or other sub-module) then we need the same branch made in both. Only one [pull request for MOM6](https://github.com/CommerceGov/NOAA-GFDL-MOM6/pulls) is necessary (a corresponding pull request for MOM6-examples would be OK but redundant).
+* If your explicit changes are only in `src/SIS2/` then make the branch within `src/SIS2/` and the [pull request for SIS2](https://github.com/NOAA-GFDL/SIS2/pulls).
+* If your explicit changes are only in `MOM6-examples/` (e.g. in `tools/` or `ocean_only/`) then make the branch within `MOM6-examples/` and the [pull request for MOM6-examples](https://github.com/NOAA-GFDL/MOM6/pulls).
+* If you have explicit change in both `MOM6-examples/` and `src/MOM6` (or other sub-module) then we need the same branch made in both. Only one [pull request for MOM6](https://github.com/NOAA-GFDL/MOM6/pulls) is necessary (a corresponding pull request for MOM6-examples would be OK but redundant).
 
 ### Commit procedure for MOM6 and MOM6 examples
 
-The section "A core-developer working on GitHub" in the [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#1-a-core-developer-working-on-github) document outlines the procedure for testing and commit in the context of one repository. This page illustrates how to make coordinate commits between two repositories, namely MOM6-examples and the sub-module MOM6. The same applies to the sub-module SIS2.
+The section "A core-developer working on GitHub" in the [MOM6 repository policies](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#1-a-core-developer-working-on-github) document outlines the procedure for testing and commit in the context of one repository. This page illustrates how to make coordinate commits between two repositories, namely MOM6-examples and the sub-module MOM6. The same applies to the sub-module SIS2.
 
 The usual workflow for code development is
 
@@ -110,7 +110,7 @@ The usual workflow for code development is
 
   This typically involves editing source code, compiling with all compilers, running tests with all executables and checking answers.
 
-  Rules for commiting to dev/master are in section [Policies for dev/master](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
+  Rules for commiting to dev/master are in section [Policies for dev/master](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
   1. each commit compiles without errors using all sanctioned compilers.
   1. regression tests pass with all the sanctioned compilers.
   1. commits are logged following the commit logging guidelines.
@@ -204,7 +204,7 @@ There are two ways forward. The first method results in merge-loops in the histo
 
 ### `git pull` (always create a merge)
 If you issue `git pull` this will merge your 3 commits with the servers 2 commits and create a new commit. If there are no conflicts you will be prompted with a commit message
-> Merge branch 'dev/master' of github.com:CommerceGov/NOAA-GFDL-MOM6-examples into dev/master
+> Merge branch 'dev/master' of github.com:NOAA-GFDL/MOM6-examples into dev/master
 
 which you should leave unchanged and save. You can optionally add annotations for the merge (be sure to leave the second line blank).
 

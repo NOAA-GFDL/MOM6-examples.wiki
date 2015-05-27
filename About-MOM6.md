@@ -1,4 +1,4 @@
 # About MOM6
 
-# About NOAA-GFDL-MOM6-examples
+# About MOM6-examples
 
