@@ -34,10 +34,7 @@ To download the repositories, assuming you have a GitHub account, open a shell a
 ```
 git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 ```
-If you do not have a GitHub account use:
-```
-git clone --recursive https://github.com/NOAA-GFDL/MOM6-examples.git MOM6-examples
-```
+If you do not have a GitHub account use [[Cloning without a GitHub account]] to mimic the above command.
 
 The above will download (clone) the MOM6-examples repository and all it's submodules into a directory called MOM6-examples.
 
