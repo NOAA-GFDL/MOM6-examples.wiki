@@ -30,12 +30,16 @@ If you are running the model on a desktop/laptop then it shouldn't matter where 
 
 The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules. To get a better understanding of the repository layout see [[Understanding the repository layout|How-to-contribute#understanding-the-repository-layout]].
 
-To download the repositories open a shell and execute:
+To download the repositories, assuming you have a GitHub account, open a shell and execute:
 ```
 git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 ```
+If you do not have a GitHub account use:
+```
+git clone --recursive https://github.com/NOAA-GFDL/MOM6-examples.git MOM6-examples
+```
 
-This will download (clone) the MOM6-examples repository and all it's submodules into a directory called MOM6-examples.
+The above will download (clone) the MOM6-examples repository and all it's submodules into a directory called MOM6-examples.
 
 From here on, all commands will take place within the `MOM6-examples` directory you just created.
 
