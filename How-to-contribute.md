@@ -80,7 +80,7 @@ Here are some typical setups based on forking:
 
 Let's assume that you want to make changes to REPO-X (which could be one of MOM6, SIS2, FMS, etc.).
 
-1. Go to the page for that repo, e.g. [MOM6-examples on GitHub](https://github.com/NOAA-GFDL/MOM6-examples).
+1. Go to the page for that repo, e.g. [MOM6-examples on GitHub](https://github.com/NOAA-GFDL/MOM6-examples), [MOM6](https://github.com/NOAA-GFDL/MOM6), [SIS2](https://github.com/NOAA-GFDL/SIS2), etc.
 2. Click on "Fork" (near the top-right) of this.
 3. GitHub will create a fork of this repository and a page for it. It will have a URL of the form `https://github.com/<your_github_account_here>/REPO-X`. You should be automatically taken to this page. On the right hand side of the page, you will see either "HTTPS clone URL" or "SSH clone URL". Select "SSH" and then copy the URL.
 4. If REPO-X is MOM6-examples then use the URL from above to clone your forked repository with:
