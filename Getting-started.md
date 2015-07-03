@@ -71,25 +71,12 @@ Not all of the necessary components can be downloaded as described above. If you
 
 ### Downloading build tools and templates
 
-MOM6 relies on a the Flexible Runtime Environment (FRE) to help with the build process. FRE provides tools and make templates needed to compile MOM6 and other GFDL model components.
-
-This step will create two directories "site/" and "bin/" which you can place wherever you want. In these instructions we will place them under a new build/ directory within MOM6-examples:
-```
+MOM6 relies on tools that are part of the Flexible Runtime Environment (FRE) to help with the build process. Those tools are provided in the [NOAA-GFDL/mkmf](https://github.com/NOAA-GFDL/mkmf) repository. You can place these tools wherever you like but in these instructions we will place them under a new build/ directory within MOM6-examples:
+```bash
 cd MOM6-examples
 mkdir build
 cd build
-```
-If you are on the _gaea_ platform, and can reach the GFDL CVS server, then from the "/build" directory execute the commands:
-```
-module use -a /ncrc/home2/fms/local/modulefiles
-module load fre
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -r fre-commands-bronx-7 -P -d site fre/fre-commands/site
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -r fre-commands-bronx-7 -P -d bin bin-pub
-```
-Otherwise, you can download and unpack a tarball with:
-```
-wget ftp.gfdl.noaa.gov:/pub/aja/FRE_bin+site_bronx-7.tgz
-tar vxf FRE_bin+site_bronx-7.tgz
+git clone https://github.com/NOAA-GFDL/mkmf.git
 ```
 
 After downloading all of the above the directory tree should look like:
@@ -98,8 +85,7 @@ After downloading all of the above the directory tree should look like:
 > % tree -d -L 2
 > .
 > |-- build
-> |   |-- bin
-> |   `-- site
+> |   `-- mkmf
 > |-- coupled_AM2_LM2_SIS
 > |   |-- AM2_MOM6i_1deg
 > |   `-- CM2G63L
@@ -127,7 +113,8 @@ After downloading all of the above the directory tree should look like:
 > `-- tools
 >     |-- analysis
 >     |-- matlab
->     `-- python
+>     |-- python
+>     `-- tests
 > ```
 
 ## Downloading input data
@@ -220,9 +207,9 @@ It is best to compile the shared code separately from the model code (proves qui
 ```
 mkdir -p build/intel/shared/repro/
 (cd build/intel/shared/repro/; rm -f path_names; \
-../../../bin/list_paths ../../../../src/FMS; \
+../../../mkmf/bin/list_paths ../../../../src/FMS; \
 mv path_names path_names.orig; egrep -v "coupler" path_names.orig > path_names; \
-../../../bin/mkmf -t ../../../site/ncrc/intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../mkmf/bin/mkmf -t ../../../mkmf/templates/ncrc-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 The above creates the file ```build/intel/shared/repro/Makefile``` which you can use to build the fms library:
 ```
@@ -238,8 +225,8 @@ With the FMS library compiled, you can now build the MOM6 code:
 ```
 mkdir -p build/intel/ocean_only/repro/
 (cd build/intel/ocean_only/repro/; rm -f path_names; \
-../../../bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
-../../../bin/mkmf -t ../../../site/ncrc/intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
+../../../mkmf/bin/mkmf -t ../../../mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
@@ -263,9 +250,10 @@ This step is an alternative to the above "Compiling MOM6 without SIS2".
 
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
-(cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; ../../../../build/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,SIS2,FMS/coupler,FMS/include}/)
-(cd build/intel/ice_ocean_SIS2/repro/; ../../../../build/bin/mkmf -t ../../../../build/site/ncrc/intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
-(cd build/intel/ice_ocean_SIS2/repro/; rm -f MOM6)
+(cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
+../../../mkmf/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,SIS2,FMS/coupler,FMS/include}/)
+(cd build/intel/ice_ocean_SIS2/repro/; \
+../../../mkmf/bin/mkmf -t ../../../mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
 ```
 
 Finally, compile the MOM6 sea-ice ocean coupled model with:
