@@ -1,6 +1,6 @@
 # Getting Started
 
-This page will help you to get the point of running some basic test cases using MOM6 and SIS2. If you have any problems please see the [[FAQ]]. There are a few broad steps:
+This page will help you to get to the point of running some basic test cases using MOM6 and SIS2. If you have any problems please see the [[FAQ]]. There are a few broad steps:
 
   1. [Downloading model source code and tools](#downloading-the-source-code-and-tools)
   1. [Downloading input data](#downloading-input-data)
