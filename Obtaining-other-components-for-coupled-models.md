@@ -65,7 +65,7 @@ rm -rf AM2/atmos_fv_dynamics/driver/solo
 
 ## coupler
 
-coupler is needed for any configuration other than ocean-only. From within the `src/` directory type:
+coupler is needed for any configuration other than ocean-only. The version of coupler on GitHub is now included as a sub-module (ie. src/coupler is obtatined when you do a `git clone --recursive` for MOM6-examples). However, if you need to get a non-released/development version of coupler then do the following. From within the `src/` directory type:
 ```
 git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
 ```
