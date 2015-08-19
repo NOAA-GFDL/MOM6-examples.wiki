@@ -1,4 +1,4 @@
-Welcome to **MOM6** - a next-generation open-source ocean model that combines the best of GOLD (http://code.google.com/p/gold-omod/) and MOM5 (http://mom-ocean.org). This wiki describes the installation and setup of MOM6 and the accompanying sea ice model, SIS2. It also outlines how you can contribute to help build a better ocean model.
+Welcome to **MOM6** - a next-generation open-source ocean model that combines the best of GOLD (http://code.google.com/p/gold-omod/) and MOM5 (http://mom-ocean.org). This wiki describes the installation and setup of MOM6 and the accompanying sea ice model, SIS2. It also outlines how you can contribute to help build better ocean and sea ice models.
 
 ## Quick navigation
 
