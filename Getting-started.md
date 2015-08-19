@@ -257,7 +257,7 @@ mkdir -p build/intel/ice_ocean_SIS2/repro/
 
 Finally, compile the MOM6 sea-ice ocean coupled model with:
 ```
-(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6 -j)
+(cd build/intel/ice_ocean_SIS2/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6 -j)
 ```
 A successful compilation will yield the file `build/intel/ice_ocean_SIS2/repro/MOM6`.
 
