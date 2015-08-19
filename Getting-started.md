@@ -293,13 +293,13 @@ Although this shell can see /home the executable will not be able to. Therefore 
 
 ## Checking your results
 
-Once you've run the test case you'll get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
+Once you have run the test case you will get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
 
 You can check your results by comparing the newly generated `timestats` file to an existing one:
 ```
 diff timestats timestats.intel
 ```
-If the you are running on _gaea_ and the `timestats` files differ, try removing the `Depth_list.nc` file and ensure that you ran the initial test with 8 processors (i.e -np 8). If you are not running on _gaea_ then it's expected that there will be small differences in the timestats files. This is because no two compilers or computers can be relied upon to do all floating point calculations in a consistent way.
+If you are running on _gaea_ and the `timestats` files differ, then try removing the `Depth_list.nc` file and ensure that you ran the initial test with 8 processors (i.e -np 8). If you are not running on _gaea_ then it's expected that there will be small differences in the timestats files. This is because no two compilers or computers can be relied upon to do all floating point calculations in a consistent way.
 
 To look at netCDF output, you might need to combine the netcdf files, if you ran on more than one processor. To combine the netCDF files on _gaea_, do the following:
 ```
