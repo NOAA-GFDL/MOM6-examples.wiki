@@ -1,6 +1,6 @@
 # About MOM6
 
-MOM6 is the latest generation of the Modular Ocean Model which is a numerical model code for simulating the ocean general circulation. MOM6 represents a major algorithmic departure from the previous generations of MOM (up to and including MOM5); it uses the Arbitrary-Lagrangian-Eulerian (ALE) algorithm in the vertical direction to allow the use of any vertical coordinate system including, geo-potential coordinates (z or z*), isopycnal coordinates, terrain-following coordinates and hybrid-/user-defined coordinates. 
+MOM6 is the latest generation of the Modular Ocean Model which is a numerical model code for simulating the ocean general circulation. MOM6 represents a major algorithmic departure from the previous generations of MOM (up to and including MOM5).  Most notably, it uses the Arbitrary-Lagrangian-Eulerian (ALE) algorithm in the vertical direction to allow the use of any vertical coordinate system including, geo-potential coordinates (z or z*), isopycnal coordinates, terrain-following coordinates and hybrid-/user-defined coordinates. It is also based on the horizontal C-grid stencil, rather than the B-grid used by earlier MOM versions.
 
 **_MOM6 is still under development_** BUT we are adopting an "open development" approach so that collaborators (you) can see what we are up to, try things out and help out by contributing, giving us feedback, and reporting bugs.
 
