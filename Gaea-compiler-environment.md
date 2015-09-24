@@ -1,4 +1,4 @@
-# Setup compiler environment on _gaea_
+# Setup compiler environment on _Gaea_
 
 ## Intel compiler
 
