@@ -54,8 +54,8 @@ If you do **NOT** have write access to the http://github.com/NOAA-GFDL repositor
 - Forks can be short-lived or permanent.
 - Forks can be kept in sync with the parent repository (e.g. https://help.github.com/articles/fork-a-repo/).
   - Syncing is manual, not automatic.
-- You can treat a fork like a branch. It is really much much more than a branch but but you _can_ treat as one.
-- You can think of a fork as a "multi-branch", where you branch of every existing branch. (However, at this point it is best not to think to deeply.).
+- You can treat a fork like a branch. It is really much much more than a branch but you _can_ treat your fork as a branch.
+- You can think of a fork as a "multi-branch", where you create your own branch off of every existing branch. (However, at this point, it is best not to think to deeply.).
 
 Here are some typical setups based on forking:
 
@@ -75,6 +75,11 @@ Here are some typical setups based on forking:
   - Most likely setup if you will be doing sea-ice model development (code or experiment).
 * Forks of all the above
   - You want to do it all - go for it!
+
+### Gotcha with forks
+
+- The most common problem with forks is users immediately update an existing branch (e.g. master or dev/master) which makes it hard to later sync with the parent repository when the corresponding branch has diverged. Solution:
+  - Create your own new branches when committing your own work into your fork.
 
 ### Creating and cloning a fork
 
