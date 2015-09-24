@@ -1,7 +1,7 @@
 Use these instructions to clone all MOM6 related repositories when you do **NOT** have a GitHub account
 ```bash
 git clone https://github.com/NOAA-GFDL/MOM6-examples.git MOM6-examples
-cd MOM6-examples/
+cd MOM6-examples/src/
 git clone --recursive https://github.com/NOAA-GFDL/MOM6.git
 git clone https://github.com/NOAA-GFDL/FMS.git
 git clone https://github.com/NOAA-GFDL/SIS2.git
@@ -10,6 +10,13 @@ git clone https://github.com/NOAA-GFDL/icebergs.git
 ```
 
 The above will fully populate a directory `MOM-examples/` which was named via the last argument in the first line - you are free to use a different name but be sure to adjust the second line accordingly.
+
+Finally, we need to checkout the correct versions of the sub-modules:
+```bash
+cd MOM6-examples/
+git submodule init
+git submodule update
+```
 
 ## Comment
 
