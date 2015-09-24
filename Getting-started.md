@@ -211,6 +211,8 @@ The first step is to ensure that you have all the necessary prerequisite softwar
 
 Feel free to add instructions for your platform if they differ considerably from the above.
 
+The following instructions are for GFDL's HPC "Gaea" using the Intel compiler within the Cray's Intel programming environment. They will need adapting to work on other platforms.
+
 ### Compiling the FMS shared code
 
 It is best to compile the shared code separately from the model code (proves quicker when building multiple versions of the model). From the MOM6-examples/ directory:
