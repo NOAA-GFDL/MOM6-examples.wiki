@@ -31,3 +31,6 @@ The mpp I/O software layer needs a big stack. Try increasing the parameter `doma
 > /
 > ```
 
+### NETCDF ERROR: No such or directory File=RESTART/MOM.res.nc
+
+This happens when the model tries to write the restart file to a directory that does not exist. Create the directory `RESTART/` before running.
