@@ -11,11 +11,19 @@ git clone https://github.com/NOAA-GFDL/icebergs.git
 
 The above will fully populate a directory `MOM-examples/` which was named via the last argument in the first line - you are free to use a different name but be sure to adjust the second line accordingly.
 
-Finally, we need to checkout the correct versions of the sub-modules:
+We need to checkout the correct versions of the sub-modules:
 ```bash
 cd MOM6-examples/
 git submodule init
 git submodule update
+```
+
+Finally, you need `mkmf`:
+```bash
+cd MOM6-examples/
+mkdir build
+cd build
+git clone https://github.com/NOAA-GFDL/mkmf.git
 ```
 
 ## Comment
