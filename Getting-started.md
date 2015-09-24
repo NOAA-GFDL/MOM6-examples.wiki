@@ -1,6 +1,6 @@
 # Getting Started
 
-This page will help you to get to the point of running some basic test cases using MOM6 and SIS2. If you have any problems please see the [[FAQ]]. There are a few broad steps:
+This page will help you to get to the point of running some basic test cases using MOM6 and SIS2. If you have any problems please check the issues pages and see the [[FAQ]]. There are a few broad steps:
 
   1. [Downloading model source code and tools](#downloading-the-source-code-and-tools)
   1. [Downloading input data](#downloading-input-data)
@@ -30,19 +30,19 @@ If you are running the model on a desktop/laptop then it shouldn't matter where 
 
 The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules. To get a better understanding of the repository layout see [[Understanding the repository layout|How-to-contribute#understanding-the-repository-layout]].
 
-To download the repositories, assuming you have a GitHub account, open a shell and execute:
-```
+If you have a GitHub account then you can clone (download) the repositories by executing this single command at the command-line in a shell:
+```bash
 git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 ```
-If you do not have a GitHub account use [[Cloning without a GitHub account]] to mimic the above command.
+We recommend having a GitHub account but if you do **not** have a GitHub account then see [[Cloning without a GitHub account]] to mimic the above command.
 
-The above will download (clone) the MOM6-examples repository and all it's submodules into a directory called MOM6-examples.
+The above will clone (download) the MOM6-examples repository and all it's sub-modules into a directory called `MOM6-examples/`.
 
-From here on, all commands will take place within the `MOM6-examples` directory you just created.
+From here on, all commands will take place within the `MOM6-examples/` directory you just created.
 
 #### Comment
 By way of explanation, the above one line "recursive clone" is equivalent to the follow steps:
-```
+```bash
 git clone git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 cd MOM6-examples
 git submodule init
@@ -54,11 +54,11 @@ git submodule update src/FMS
 git submodule update --init --recursive src/MOM6
 git submodule update src/SIS2
 git submodule update tools/matlab/gtools
-git submodule update tools/python/025gridGeneration/MIDAS
+git submodule update tools/python/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
 
-Note that MOM6 also has a submodule (CVmix). If you haven't used a recursive clone or update and `src/MOM6/pkg/CVmix-src` is empty, it should be initialized and updated independently.
+Note that MOM6 also has a sub-module (CVmix). If you haven't used a recursive clone or update and `src/MOM6/pkg/CVmix-src` is empty, it should be initialized and updated independently.
 ```bash
 cd src/MOM6
 git submodule init
@@ -168,17 +168,26 @@ The files are actually links relative to a non-existent link `.datasets`. This l
 
 Follow the instructions below to create a `.datasets` link.
 
-### On _gaea_
+### Linking data sets on _Gaea_
 
-In the `MOM6-examples/` directory, type:
-```
+```bash
+cd MOM6-examples/
+
 ln -sf /lustre/f1/pdata/gfdl_O/datasets .datasets
 ```
 You only have to do this once.
 
-### On another platform
+### Linking data sets on _GFDL workstatons_ or GFDL _PAN_
 
-You can download and tarball from ...  T.B.D.
+```bash
+cd MOM6-examples/
+ln -sf /archive/gold/datasets .datasets
+```
+You only have to do this once.
+
+### Installing data sets on another platform
+
+You can download a tarball from ...  T.B.D.
 
 ## Compiling the models
 
