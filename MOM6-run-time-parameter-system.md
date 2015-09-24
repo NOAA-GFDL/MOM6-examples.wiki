@@ -81,5 +81,5 @@ There are several techniques that are used for error checking on MOM6 parameters
 
 - Some parameters have internal error messages if they are set to nonsensical values.
 - No parameter can be set twice inconsistently without an explicit ‘#override’ specification.
-- If the run-time parameter REPORT_UNUSED_PARAMS is true, a warning will be issued for any entries in the input files that are not read in, for instance if they are misspelled.
-- Setting the run-time parameter REPORT_UNUSED_PARAMS to true causes a fatal error to bring down the model if there are any used entries in the input files.
+- If the run-time parameter REPORT_UNUSED_PARAMS is true, a warning will be issued for any entries in the input parameter files that are not read in, for instance if they are misspelled.
+- Setting the run-time parameter FATAL_UNUSED_PARAMS to true causes a fatal error that will bring down the model if there are any unused entries in the input parameter files.
