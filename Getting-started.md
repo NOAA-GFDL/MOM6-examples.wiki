@@ -208,6 +208,7 @@ We typically apply above steps either component-by-component (the usual method w
 The first step is to ensure that you have all the necessary prerequisite software installed. As a minimum you'll need: a fortran compiler (such as gfortran), an MPI implementation (such as openmpi or mpich2), and netcdf libraries and headers. Here are some instructions for specific platforms:
   - Gaea: [[set up a compiler environment|Gaea-compiler-environment]].
   - Ubuntu: [[set up the GNU toolchain|Ubuntu-compiler-environment]].
+
 Feel free to add instructions for your platform if they differ considerably from the above.
 
 ### Compiling the FMS shared code
