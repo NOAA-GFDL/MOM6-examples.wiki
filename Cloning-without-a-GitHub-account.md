@@ -7,6 +7,8 @@ git clone https://github.com/NOAA-GFDL/FMS.git
 git clone https://github.com/NOAA-GFDL/SIS2.git
 git clone https://github.com/NOAA-GFDL/coupler.git
 git clone https://github.com/NOAA-GFDL/icebergs.git
+git clone https://github.com/NOAA-GFDL/land_null.git
+git clone https://github.com/NOAA-GFDL/atmos_null.git
 ```
 
 The above will fully populate a directory `MOM-examples/` which was named via the last argument in the first line - you are free to use a different name but be sure to adjust the second line accordingly.
