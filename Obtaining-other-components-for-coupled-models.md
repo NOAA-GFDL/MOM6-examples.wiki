@@ -31,26 +31,23 @@ coupled_AM2_LM3_SIS2 | MOM6 SIS2 FMS AM2 LM3 coupler ice_param
 ## SIS
 
 SIS is the original version of the GFDL B-grid sea-ice component. From within the `src/` directory:
-```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
-```
-
-## LM2
-LM2 is the land model used in CM2.1
-```
-mkdir -p LM2
-(cd LM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P land_lad land_param)
+```bash
+git clone http://gitlab.gfdl.noaa.gov/fms/ice_sis.git SIS
+cd SIS; git checkout ulm
 ```
 
 ## LM3
 LM3 is the land model used in ESM2M and ESM2G
-```
+```bash
 mkdir -p LM3
-(cd LM3; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P land_lad2 land_param)
+(cd LM3 git clone http://gitlab.gfdl.noaa.gov/fms/land_param.git)
+(cd LM3/land_param; git checkout ulm)
+(cd LM3; git clone http://gitlab.gfdl.noaa.gov/fms/land_lad2.git)
+(cd LM3/land_lad2; git checkout ulm)
 ```
 LM3 needs some preprocessing. The following expands CPP macros which otherwise causes compile-time errors for the gnu compiler:
-```
-find LM3/land_lad2 -type f -name \*.F90 -exec cpp -Duse_libMPI -Duse_netCDF -DSPMD -Duse_LARGEFILE -C -v -I ./shared/include -o '{}'.cpp {} \;
+```bash
+find LM3/land_lad2 -type f -name \*.F90 -exec cpp -Duse_libMPI -Duse_netCDF -DSPMD -Duse_LARGEFILE -C -v -I ./FMS/include -o '{}'.cpp {} \;
 find LM3/land_lad2 -type f -name \*.F90.cpp -exec rename .F90.cpp .f90 {} \;
 find LM3/land_lad2 -type f -name \*.F90 -exec rename .F90 .F90_preCPP {} \;
 ```
@@ -76,26 +73,14 @@ git clone git@gitlab.gfdl.noaa.gov:fms/coupler.git
 
 ## atmos_null
 
-atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. From within the `src/` directory:
-```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_null
-cd atmos_null
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_param/diag_integral atmos_param/monin_obukhov
-```
-The first command should create an atoms_null directory inside the src directory. The second command creates an atmos_param within `src/atmos_null/`. 
+atmos_null is a "dummy" set or modules that provide the atmosphere's APIs but do nothing. It is now a sub-module of `MOM6-examples/src/atmos_null`
 
 ## land_null
 
-land_null is a "dummy" set or modules that provide the land's APIs but do nothing. From within the `src/` directory:
-```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P land_null
-```
+land_null is a "dummy" set or modules that provide the land's APIs but do nothing. It is now a sub-module, `MOM6-examples/src/land_null`.
 
-## iceparam
+## ice_param
 
-Iceparam is also needed to run a ocean-sea ice coupled model. From within the `src/` directory:
-```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P ice_param
-```
+Ice_param is also needed to run a ocean-sea ice coupled model. The necessary files are under of `MOM6-examples/ice_ocean_extras/ice_param/`.
 
 [[Back to Getting Started|Getting-started#downloading-additional-model-components]]
