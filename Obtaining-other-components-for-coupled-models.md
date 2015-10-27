@@ -23,10 +23,12 @@ The CVS server will not warn you if you have an incorrect username, you just won
 Experiment group     | Components under src/
 ---------------------|----------------------
 ocean_only/          | MOM6 FMS
-ice_ocean_SIS/       | MOM6 SIS FMS atmos_null coupler land_null ice_param
-ice_ocean_SIS2/      | MOM6 SIS2 FMS atmos_null coupler land_null ice_param
-coupled_AM2_LM3_SIS  | MOM6 SIS FMS AM2 LM3 coupler ice_param
-coupled_AM2_LM3_SIS2 | MOM6 SIS2 FMS AM2 LM3 coupler ice_param
+ice_ocean_SIS/       | MOM6 SIS FMS atmos_null coupler land_null icebergs ice_ocean_extras
+ice_ocean_SIS2/      | MOM6 SIS2 FMS atmos_null coupler land_null icebergs ice_ocean_extras
+coupled_AM2_LM3_SIS  | MOM6 SIS FMS AM2 LM3 coupler ice_param icebergs
+coupled_AM2_LM3_SIS2 | MOM6 SIS2 FMS AM2 LM3 coupler ice_param icebergs
+
+ice_ocean_extras is a stripped down version of ice_param, monin_obukhov and diag_integral components which are included with MOM6-examples.
 
 ## SIS
 
@@ -53,7 +55,7 @@ find LM3/land_lad2 -type f -name \*.F90 -exec rename .F90 .F90_preCPP {} \;
 ```
 
 ## AM2
-AM2 is the lat-lon atmspheric model used in CM2.1, ESM2M and ESM2G
+AM2 is the lat-lon atmospheric model used in CM2.1, ESM2M and ESM2G
 ```
 mkdir -p AM2
 (cd AM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_coupled atmos_fv_dynamics atmos_param_am3 atmos_shared)
@@ -62,7 +64,7 @@ rm -rf AM2/atmos_fv_dynamics/driver/solo
 
 ## coupler
 
-coupler is needed for any configuration other than ocean-only. The version of coupler on GitHub is now included as a sub-module (ie. src/coupler is obtatined when you do a `git clone --recursive` for MOM6-examples). However, if you need to get a non-released/development version of coupler then do the following. From within the `src/` directory type:
+coupler is needed for any configuration other than ocean-only. The version of coupler on GitHub is now included as a sub-module (ie. src/coupler is obtained when you do a `git clone --recursive` for MOM6-examples). However, if you need to get a non-released/development version of coupler then do the following. From within the `src/` directory type:
 ```
 git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
 ```
@@ -81,6 +83,12 @@ land_null is a "dummy" set or modules that provide the land's APIs but do nothin
 
 ## ice_param
 
-Ice_param is also needed to run a ocean-sea ice coupled model. The necessary files are under of `MOM6-examples/ice_ocean_extras/ice_param/`.
+Ice_param is also needed to run any coupled model but only a stripped down version is needed for ice-ocean models. The necessary files for ice-ocean are under of `MOM6-examples/ice_ocean_extras/ice_param/`.
+
+For fully coupled models:
+```
+git clone git@gitlab.gfdl.noaa.gov:fms/ice_param.git
+cd ice_param; git clone ulm
+```
 
 [[Back to Getting Started|Getting-started#downloading-additional-model-components]]
