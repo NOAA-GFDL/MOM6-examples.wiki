@@ -8,16 +8,6 @@ cd src
 ```
 _All of the commands below take place in this `src/` directory_.
 
-**Note** that for the CVS commands below you may need to add `your_username@` before the host name. For example when downloading SIS:
-```
-cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
-```
-becomes:
-```
-cvs -d :ext:your_username@cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P -d SIS ice_sis
-```
-The CVS server will not warn you if you have an incorrect username, you just won't be able to authenticate.
-
 ### Which components do I need?
 
 Experiment group     | Components under src/
@@ -35,7 +25,7 @@ ice_ocean_extras is a stripped down version of ice_param, monin_obukhov and diag
 SIS is the original version of the GFDL B-grid sea-ice component. From within the `src/` directory:
 ```bash
 git clone http://gitlab.gfdl.noaa.gov/fms/ice_sis.git SIS
-cd SIS; git checkout ulm
+cd SIS; git checkout ulm_201510
 ```
 
 ## LM3
@@ -58,8 +48,12 @@ find LM3/land_lad2 -type f -name \*.F90 -exec rename .F90 .F90_preCPP {} \;
 AM2 is the lat-lon atmospheric model used in CM2.1, ESM2M and ESM2G
 ```
 mkdir -p AM2
-(cd AM2; cvs -d :ext:cvs.princeton.rdhpcs.noaa.gov:/home/fms/cvs co -kk -r ulm -P atmos_coupled atmos_fv_dynamics atmos_param_am3 atmos_shared)
-rm -rf AM2/atmos_fv_dynamics/driver/solo
+(cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_fv_dynamics.git)
+(cd AM2/atmos_fv_dynamics; git checkout ulm_201510)
+(cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_drivers.git)
+(cd AM2/atmos_drivers; git checkout ulm_201510)
+(cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_shared.git)
+(cd AM2/atmos_shared; git checkout ulm_201510)
 ```
 
 ## coupler
@@ -88,7 +82,7 @@ Ice_param is also needed to run any coupled model but only a stripped down versi
 For fully coupled models:
 ```
 git clone git@gitlab.gfdl.noaa.gov:fms/ice_param.git
-cd ice_param; git clone ulm
+cd ice_param; git clone ulm_201510
 ```
 
 [[Back to Getting Started|Getting-started#downloading-additional-model-components]]
