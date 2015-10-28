@@ -262,7 +262,7 @@ This step is an alternative to the above "Compiling MOM6 without SIS2".
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
 (cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
-../../../mkmf/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_ocean_extras,SIS2,FMS/coupler,FMS/include}/)
+../../../mkmf/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_ocean_extras,icebergs,SIS2,FMS/coupler,FMS/include}/)
 (cd build/intel/ice_ocean_SIS2/repro/; \
 ../../../mkmf/bin/mkmf -t ../../../mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
 ```
