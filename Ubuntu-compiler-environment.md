@@ -8,6 +8,7 @@ Execute the following commands to install the compilation prerequisites on an Ub
 
 ```bash
 sudo apt-get install csh
+sudo apt-get install make
 sudo apt-get install gfortran
 sudo apt-get install openmpi-bin
 sudo apt-get install libopenmpi-dev
