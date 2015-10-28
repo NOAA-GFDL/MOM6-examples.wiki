@@ -57,5 +57,6 @@ This time note the addition of `LD=mpif90`.
 For any example in `ocean_only/` that does NOT have an `INPUT/` directory, e.g. double_gyre:
 ```bash
 cd ocean_only/double_gyre/
+mkdir RESTART
 mpirun -np 4 ../../build/gnu/ocean_only/repro/MOM6
 ```
