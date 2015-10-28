@@ -12,6 +12,7 @@ sudo apt-get install gfortran
 sudo apt-get install openmpi-bin
 sudo apt-get install libopenmpi-dev
 sudo apt-get install libnetcdf-dev
+sudo apt-get install netcdf-bin
 ```
 
 ## Create a blank `env` file
