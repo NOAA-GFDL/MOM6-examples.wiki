@@ -2,7 +2,7 @@
 
 ## Intel compiler
 
-Use specific versions of compilers and libraries to obtain the same model solutions that are checked in for verification. We typically store the necessary commands in a file. For example, for the intel compiler, in the "build/" directory type:
+Use specific versions of compilers and libraries to obtain the same model solutions that are checked in for verification. We typically store the necessary commands in a file. For example, for the intel compiler on the __c1__ partition, in the "build/" directory type:
 ```
 mkdir -p build/intel
 cat << EOFA > build/intel/env
@@ -17,6 +17,18 @@ module load netcdf/4.2.0
 EOFA
 ```
 This way you could simply type `source build/intel/env` if you wanted to load up the correct environment.
+
+For the __c3__ partition, a tentative environment is:
+```
+module unload PrgEnv-pgi
+module unload PrgEnv-pathscale
+module unload PrgEnv-intel
+module unload PrgEnv-gnu
+module unload PrgEnv-cray
+module load PrgEnv-intel
+module unload netcdf
+module load cray-netcdf
+```
 
 ## GNU compiler
 The GNU compiler is more sensitive to code styles but has less useful debugging traceback. It is also the fastest to compile although the executables are often not as well optimized as other compilers. To use gnu do:
