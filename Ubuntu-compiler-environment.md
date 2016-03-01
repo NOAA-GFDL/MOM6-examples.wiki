@@ -18,7 +18,7 @@ sudo apt-get install netcdf-bin
 
 ## Create a blank `env` file
 
-The following commands make use of a file `build/gnu/env` that can contain any local envirnoment changes need for compilation:
+The following commands make use of a file `build/gnu/env` that can contain any local environment changes need for compilation:
 ```bash
 mkdir -p build/gnu
 echo > build/gnu/env
