@@ -276,7 +276,7 @@ A successful compilation will yield the file `build/intel/ice_ocean_SIS2/repro/M
 
 ## Running a test case
 
-How a test is run depends a lot on your platform. On most systems you'll need to use the scheduling system to get access to compute nodes. For example, see [Working on Gaea#working-on-gaea] below. If this is not the case, or you already have an interactive session on a compute node, then simply execute the following:
+How a test is run depends a lot on your platform. On most systems you'll need to use the scheduling system to get access to compute nodes. For example, see [[Running on Gaea|Getting-started#running-on-gaea]] below. If this is not the case, or you already have an interactive session on a compute node, then simply execute the following:
 
 ```
 cd ocean_only/double_gyre/
@@ -293,7 +293,7 @@ mkdir -p RESTART
 
 ### Running on Gaea
 
-On _gaea_ you will be logged into a front-end node on which you compiled. The model executable can only execute in parallel on the compute nodes. The executable is loaded on to the compute nodes with the `aprun` command which is invoked from a batch node. Job scripts (batch scripts) run on the batch nodes and are normally  submitted from the front-end nodes. In brief:
+On _gaea_ you will be logged into a front-end node on which you compiled. The model executable can only execute in parallel on the compute nodes. The executable is loaded onto the compute nodes with the `aprun` command which is invoked from a batch node. Job scripts (batch scripts) run on the batch nodes and are normally  submitted from the front-end nodes. In brief:
 * Front-end nodes - can see `/home` and `/lustre/f1`. Use for editing, compiling and submitting jobs.
 * Batch nodes - can see `/home` and `/lustre/f1`. Use for launching the executable with `aprun`.
 * Compute nodes - can only see `/lustre/f1`.
