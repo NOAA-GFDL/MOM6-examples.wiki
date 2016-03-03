@@ -142,7 +142,8 @@ mkdir RESTART
 (. ./../../build/gnu/env ; mpirun -np 4 ../../build/gnu/ocean_only/repro/MOM6)
 ```
 
-# A successful run should look similar. 
+# A successful run should look similar.
+## This was run on an Amazon AWS instance type **m4.xlarge**.
 ```bash
 [fedora@ip-10-0-0-150 double_gyre]$ (. ./../../build/gnu/env ; mpirun -np 4 ../../build/gnu/ocean_only/repro/MOM6)
 NOTE from PE     0: MPP_DOMAINS_SET_STACK_SIZE: stack size set to    32768.
