@@ -225,3 +225,5 @@ Termination                           0.003049      0.003173      0.003083      
 For Fedora Core 23 (FC23), several pre-constructed base images are available from the Community AMIs.  The **ami** name will be different for different compute regions and zones.  By searching on "Fedora-Cloud-Base-23" you can see all the different zones and types available.  Linux Amazon Machine Images use one of two types of virtualization: paravirtual (PV) or hardware virtual machine (HVM). The main difference between PV and HVM AMIs is the way in which they boot and whether they can take advantage of special hardware extensions (CPU, network, and storage) for better performance.  For example, the image ami-20203441 is a HVM image which can take advantage of the special hardware extensions.
 
 Reference: Nic Hannah, http://nh.id.au/run-an-ocean-model-in-30-mins.html
+
+**Author note**: Once you have an account established with Amazon AWS and are familiar with how to request and login to the instance, it does literally take 30 minutes or less to run the above example.
