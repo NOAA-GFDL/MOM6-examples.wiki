@@ -3,7 +3,7 @@ Noted differences between Fedora Core (FC) 21 and Fedora Core 23.  Useful comman
 the software we need to compile MOM6.
 * Package management: FC21: **yum**, FC23: **dnf**
 * List files in a package: FC21: **rpm -ql [pkg]**, FC23: **dnf repoquery -l [pkg]**
-* FC21: pkg-config configuration files are not available for some packages, libraries and links need to be manually provided to the template.
+* FC21: pkg-config configuration files are not available for openmpi, see below.
 
 These instructions closely follow the instructions outlined for GFDL's HPC platforms.
 
@@ -52,12 +52,33 @@ export PKG_CONFIG_PATH=${PKG_CONFIG_PATH}:/usr/lib64/openmpi/lib/pkgconfig
 ```
 
 ## Create a copy of the linux-gnu template and modify
+
+For FC21:
+```bash
+cd build/mkmf/templates
+cp linux-gnu.mk linux-gnu-fedora21.mk
+# The only real difference is supplying include file and library paths instead
+# of using pkg-config.  Replace (-) lines with (+) lines.   Use different paths
+# if you installed netcdf or openmpi in other locations.
+-FFLAGS += $(shell pkg-config --cflags-only-I opmi-c)
++FFLAGS += -I/usr/include/openmpi-x86_64 -I/usr/include/openmpi-x86_64/
+
+-CFLAGS += $(shell pkg-config --cflags-only-I opmi-c)
++CFLAGS += -I/usr/include/openmpi-x86_64 -I/usr/include/openmpi-x86_64/
+ 
+-LIBS := $(shell nc-config --flibs) $(shell pkg-config --libs opmi-f90)
++LIBS := $(shell nc-config --flibs) -L/usr/lib64/openmpi/lib
+```
+
+For FC23:
 ```bash
 cd build/mkmf/templates
 cp linux-gnu.mk linux-gnu-fedora23.mk
-# Since we are using openmpi, change references of mpich2-* to ompi-*
+# Since we chose to using openmpi in this example, change references of mpich2-* to ompi-*
 # in linux-gnu-fedora23.mk
 ```
+
+**NOTE**: Change the template to linux-gnu-fedora21.mk for FC21 as needed in the following examples.
 
 ## Building libfms.a
 To build the Makefile use:
@@ -121,7 +142,7 @@ mkdir RESTART
 (. ./../../build/gnu/env ; mpirun -np 4 ../../build/gnu/ocean_only/repro/MOM6)
 ```
 
-# A successful run should look similar
+# A successful run should look similar. 
 ```bash
 [fedora@ip-10-0-0-150 double_gyre]$ (. ./../../build/gnu/env ; mpirun -np 4 ../../build/gnu/ocean_only/repro/MOM6)
 NOTE from PE     0: MPP_DOMAINS_SET_STACK_SIZE: stack size set to    32768.
