@@ -33,7 +33,7 @@ Disadvantages:
 
 ## Setting up your code repositories
 
-If you have write access to the https://github.com/NOAA-GFDL repositories then download the parent repository as described in [[Getting Started|Getting-started#cloning-the-core-repositories]]:
+**If you have write access** to the https://github.com/NOAA-GFDL repositories then download the parent repository as described in [[Getting Started|Getting-started#cloning-the-core-repositories]]:
 
 ```shell
 $ git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
@@ -41,9 +41,9 @@ $ git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
 
 When you do this, the sub-modules under MOM-examples will be in detached states pointing to a specific version for each sub-module. This is __important and powerful__; these particular versions on MOM6 and SIS2 are what were used to obtain the regression tests in MOM6-examples. It means whenever an end-user clones the repository (or updates) they automatically get the correct version of each sub-module.
 
-With write access to the https://github.com/NOAA-GFDL repositories this is all the setup that is needed. Details of how to use these repositories and merge changes are given in the [[Developers Guide|Developers-guide]].
+For those with write access to the https://github.com/NOAA-GFDL repositories this is all the setup that is needed. Details of how to use these repositories and merge changes are given in the [[Developers Guide|Developers-guide]].
 
-If you do **NOT** have write access to the http://github.com/NOAA-GFDL repositories and you'll need to create a fork one or more MOM6-* repositories, depending on where it is you want to make changes. Here's some useful documentaion to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
+**If you do NOT have write access** to the http://github.com/NOAA-GFDL repositories then you will need to create a fork one or more MOM6-* repositories, depending on where it is that you want to make changes. Here's some useful documentaion to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
 
 ### About GitHub forks
 
@@ -100,8 +100,8 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
   $ ls
   config_src/  LICENSE.md  pkg/  README.md  src/
   $ git remote -v
-  origin    git@github.com:NOAA-GFDL/MOM6.git (fetch)
-  origin    git@github.com:NOAA-GFDL/MOM6.git (push)
+  origin    git@github.com:<your_github_account_here>/MOM6.git (fetch)
+  origin    git@github.com:<your_github_account_here>/MOM6.git (push)
   ```
 
 5. If REPO-X is something other than MOM6-examples then you'll need to clone the official MOM6-examples first and then set up the submodule references to point to REPO-X:
@@ -115,7 +115,7 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
   git submodule update
   ```
 
-The steps about can be repeated for one or more of the submoule repositories.
+The steps above can be repeated for one or more of the submodule repositories.
 
 ## Making code changes
 
@@ -195,4 +195,3 @@ A pull request is a request to the upstream (NOAA-GFDL) github user/organisation
 ## Summary
 
 The process described above of forking a repository, doing development, running tests, creating a pull request, and contibuting code is very powerful. It allows large numbers of people (possibly from all of the world) to work together to build software.
-
