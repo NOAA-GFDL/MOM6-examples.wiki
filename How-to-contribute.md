@@ -83,7 +83,7 @@ Here are some typical setups based on forking:
 
 ### Creating and cloning a fork
 
-Let's assume that you want to make changes to REPO-X (which could be one of MOM6, SIS2, FMS, etc.).
+Let's assume that you want to make changes to REPO-X (which could be one of MOM6, SIS2, FMS, MOM6-examples, etc.).
 
 1. Go to the page for that repo, e.g. [MOM6-examples on GitHub](https://github.com/NOAA-GFDL/MOM6-examples), [MOM6](https://github.com/NOAA-GFDL/MOM6), [SIS2](https://github.com/NOAA-GFDL/SIS2), etc.
 2. Click on "Fork" (near the top-right) of this.
@@ -94,14 +94,17 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
   $ git clone --recursive git@github.com:<your_github_account_here>/MOM6-examples.git MOM6-examples
   ```
 
-  This will give you a copy of all the MOM6-examples submodules such as MOM6, SIS2, FMS etc. To see this:
+  The above command will give you your own copy of MOM6-examples but with all submodules (such as MOM6, SIS2, FMS etc) pointing to the NOAA-GFDL repositories. To see this:
   ```shell
-  $ cd MOM6-examples/src/MOM6
+  $ cd MOM6-examples
+  origin    git@github.com:<your_github_account_here>/MOM6-examples.git (fetch)
+  origin    git@github.com:<your_github_account_here>/MOM6-examples.git (push)
+  $ cd src/MOM6
   $ ls
   config_src/  LICENSE.md  pkg/  README.md  src/
   $ git remote -v
-  origin    git@github.com:<your_github_account_here>/MOM6.git (fetch)
-  origin    git@github.com:<your_github_account_here>/MOM6.git (push)
+  origin    git@github.com:NOAA-GFDL/MOM6.git (fetch)
+  origin    git@github.com:NOAA-GFDL/MOM6.git (push)
   ```
 
 5. If REPO-X is something other than MOM6-examples then you'll need to clone the official MOM6-examples first and then set up the submodule references to point to REPO-X:
