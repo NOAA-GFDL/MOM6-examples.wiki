@@ -197,7 +197,7 @@ We need to build different executables depending on the coupled mode of the mode
 
 The phases of compilation are:
 
-1. Create a `path_names` file that contains the relative path to the source files. This uses the `list_paths` tools which ships with FRE.
+1. Create a `path_names` file that contains the relative path to the source files. This uses the `list_paths` tools which ships with FRE but is also provided in the [mkmf](https://github.com/NOAA-GFDL/mkmf) package that you installed in the above [Downloading build tools and templates](#Downloading-build-tools-and-templates) section.
 1. Create a `Makefile` that will compile your library or executable. This uses the `mkmf` tool which ships with FRE.
 1. Compile your library or executable.
 
