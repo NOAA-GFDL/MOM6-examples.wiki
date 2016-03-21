@@ -32,5 +32,6 @@
 * [[Model configuration|Technical-documentation#model-configuration]]
 * [[MOM6 parameter system|MOM6-run-time-parameter-system]]
 * [[Doxygen|Technical-documentation#browse-the-source-code-using-doxygen]]
+* [[Other Publications|Technical-documentation#other-relevant-publications]]
 
 **[[FAQ]]**
