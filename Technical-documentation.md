@@ -24,3 +24,16 @@ This will create HTML files in the directory `html/`. You can then view the doxy
 file://<full_path_to_MOM6_examples/MOM6-examples/src/MOM6/html/index.html
 ```
 
+# Scientific Documentation
+
+# Other Relevant Publications
+
+[Software Quality and Testing for Geophysical Models](https://slides.com/nicjhan/software-quality-for-geophysical-models). A presentation discussing motivation for engineering/software quality in geophysical models and outlines several interesting techniques for testing numerical codes.
+
+[Reproducibility and Transparency in Ocean Climate Modeling](https://drive.google.com/file/d/0B0C8JIWSjyrnLXF3VVJqS2NYclE/view?usp=sharing). A poster presented at AGU 2015 summarizing our efforts to improve the reproducibility, openness and engineering quality of MOM6 and SIS2. 
+
+
+
+
+
+
