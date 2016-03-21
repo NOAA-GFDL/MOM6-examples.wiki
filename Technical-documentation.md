@@ -24,7 +24,7 @@ This will create HTML files in the directory `html/`. You can then view the doxy
 file://<full_path_to_MOM6_examples/MOM6-examples/src/MOM6/html/index.html
 ```
 
-# Other Relevant Publications
+# Other Publications
 
 [Software Quality and Testing for Geophysical Models](https://slides.com/nicjhan/software-quality-for-geophysical-models) by Nicholas Hannah. A presentation discussing motivation for engineering/software quality in geophysical models and outlining several interesting techniques for testing numerical codes.
 
