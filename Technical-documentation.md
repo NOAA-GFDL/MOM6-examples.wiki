@@ -28,9 +28,9 @@ file://<full_path_to_MOM6_examples/MOM6-examples/src/MOM6/html/index.html
 
 # Other Relevant Publications
 
-[Software Quality and Testing for Geophysical Models](https://slides.com/nicjhan/software-quality-for-geophysical-models) by Nicholas Hannah. A presentation discussing motivation for engineering/software quality in geophysical models and outlines several interesting techniques for testing numerical codes.
+[Software Quality and Testing for Geophysical Models](https://slides.com/nicjhan/software-quality-for-geophysical-models) by Nicholas Hannah. A presentation discussing motivation for engineering/software quality in geophysical models and outlining several interesting techniques for testing numerical codes.
 
-[Reproducibility and Transparency in Ocean Climate Modeling](https://drive.google.com/file/d/0B0C8JIWSjyrnLXF3VVJqS2NYclE/view?usp=sharing). A poster presented at AGU 2015 summarizing our efforts to improve the reproducibility, openness and engineering quality of MOM6 and SIS2. 
+[Reproducibility and Transparency in Ocean Climate Modeling](https://drive.google.com/file/d/0B0C8JIWSjyrnLXF3VVJqS2NYclE/view?usp=sharing) by Nicholas Hannah, Alistair Adcroft, Robert Hallberg and Stephen Griffies. A poster presented at AGU 2015 summarizing our efforts to improve the reproducibility, openness and engineering quality of MOM6 and SIS2. 
 
 
 
