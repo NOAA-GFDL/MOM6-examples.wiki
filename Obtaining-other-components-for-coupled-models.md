@@ -32,7 +32,7 @@ cd SIS; git checkout ulm_201510
 LM3 is the land model used in ESM2M and ESM2G
 ```bash
 mkdir -p LM3
-(cd LM3 git clone http://gitlab.gfdl.noaa.gov/fms/land_param.git)
+(cd LM3; git clone http://gitlab.gfdl.noaa.gov/fms/land_param.git)
 (cd LM3/land_param; git checkout ulm_201510)
 (cd LM3; git clone http://gitlab.gfdl.noaa.gov/fms/land_lad2.git)
 (cd LM3/land_lad2; git checkout 9359c877e6f27a6292911d55754b3bda5c1091b9)
