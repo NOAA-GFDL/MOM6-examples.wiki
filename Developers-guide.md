@@ -95,7 +95,7 @@ Thereafter, when you are on your branch, a simple `git push` will push to the co
 
 We use branches for code that either needs to be evaluated via a pull request or should be kept aside. With the three-repository setup there is a question of where a branch (and associated pull request) should be made.
 * If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/NOAA-GFDL/MOM6/pulls).
-  - if the arere implied changes (e.g. changes answers or parameter documentation in MOM6-examples) then a branch in MOM6-examples is also needed unless are not submitted those answer changes - we will see those changes when we evaluate the MOM6 pull request.
+  - if there are implied changes (e.g. changes answers or parameter documentation in MOM6-examples) then a branch in MOM6-examples is also needed unless are not submitted those answer changes - we will see those changes when we evaluate the MOM6 pull request.
 * If your explicit changes are only in `src/SIS2/` then make the branch within `src/SIS2/` and the [pull request for SIS2](https://github.com/NOAA-GFDL/SIS2/pulls).
 * If your explicit changes are only in `MOM6-examples/` (e.g. in `tools/` or `ocean_only/`) then make the branch within `MOM6-examples/` and the [pull request for MOM6-examples](https://github.com/NOAA-GFDL/MOM6/pulls).
 * If you have explicit change in both `MOM6-examples/` and `src/MOM6` (or other sub-module) then we need the same branch made in both. Only one [pull request for MOM6](https://github.com/NOAA-GFDL/MOM6/pulls) is necessary (a corresponding pull request for MOM6-examples would be OK but redundant).
@@ -124,7 +124,7 @@ git add file1 [file2] ...
 git commit
 git push
 ```
-Should there be any updates on GitHub before the `git push` then the testing procedure in 1. should be revisited. The `git push` is not immediately necessary but is will be required before a `git push` of MOM6-examples so you might as well do "push MOM6" now. Besides, the longer you leave it, the more likely you'll have to update and merge.
+Should there be any updates on GitHub before the `git push` then the testing procedure in 1. should be revisited. The `git push` is not immediately necessary but it will be required before a `git push` of MOM6-examples so you might as well do "push MOM6" now. Besides, the longer you leave it, the more likely you'll have to update and merge.
 
 1. Add new version of MOM6 and new answers in MOM6-examples
 
@@ -142,7 +142,7 @@ If you `cd` up to MOM6-examples, a `git status` will now show that MOM6 has "(ne
 > #	modified:   src/MOM6 (new commits)
 > ```
 
-In this example, the new code we just pushed to MOM6 corrected a bug and changed the answers in OM4_025. The new answers should and new version of MOM6 should be committed together:
+In this example, the new code we just pushed to MOM6 corrected a bug and changed the answers in OM4_025. The new answers and new version of MOM6 should be committed together:
 ```
 git add -u ice_ocean_SIS/OM4_025/timestats.*
 git add src/MOM6
@@ -161,7 +161,7 @@ In the instance where the answers did not change then a `git status` will show y
 > #	modified:   src/MOM6 (new commits)
 > ```
 
-Simply adding and commit `src/MOM6` will mean MOM6-examples is using the latest version of MOM6:
+Simply adding and committing `src/MOM6` will mean MOM6-examples is using the latest version of MOM6:
 ```
 git add src/MOM6
 git commit
@@ -239,7 +239,7 @@ You will need to either resolve the conflicts or "abort" and try a merge as show
 
 ### Sub module has modified content
 
-If a `git status` shows that MOM6 (or an other sub-module) has "modified content" or "untracked content" then it means you have local edits in that directory, e.g.
+If a `git status` shows that MOM6 (or another sub-module) has "modified content" or "untracked content" then it means you have local edits in that directory, e.g.
 > ```csh
 > % git status
 > # On branch dev/master
