@@ -25,11 +25,12 @@ sudo dnf install netcdf-fortran-openmpi
 sudo dnf install netcdf-fortran-openmpi-devel
 ```
 
-Other recommended tools to use git and X windows via SSH:
+Other recommended tools to use git, X windows via SSH and syntax colored vim:
 ```bash
 sudo dnf install git
 sudo dnf install xauth
 sudo dnf install xterm
+sudo dnf install vim-enhanced
 ```
 
 ## Install the MOM6 source tree
