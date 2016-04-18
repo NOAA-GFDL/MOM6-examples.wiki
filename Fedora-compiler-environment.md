@@ -25,7 +25,7 @@ sudo dnf install netcdf-fortran-openmpi
 sudo dnf install netcdf-fortran-openmpi-devel
 ```
 
-Other recommended tools to use git, X windows via SSH and syntax colored vim:
+Other recommended tools to use git, X windows via SSH and syntax colored vim (restart shell session: logout and login again):
 ```bash
 sudo dnf install git
 sudo dnf install xauth
