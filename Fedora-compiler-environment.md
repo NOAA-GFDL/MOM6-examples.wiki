@@ -12,25 +12,12 @@ These instructions closely follow the instructions outlined for GFDL's HPC platf
 Execute the following commands to install the compilation prerequisites on an Fedora machine:
 
 ```bash
-sudo dnf install csh
-sudo dnf install make
-sudo dnf install gcc-gfortran
-sudo dnf install openmpi
-sudo dnf install openmpi-devel
-sudo dnf install netcdf
-sudo dnf install netcdf-devel
-sudo dnf install netcdf-fortran
-sudo dnf install netcdf-fortran-devel
-sudo dnf install netcdf-fortran-openmpi
-sudo dnf install netcdf-fortran-openmpi-devel
+sudo dnf install csh make gcc-gfortran openmpi openmpi-devel netcdf netcdf-devel netcdf-fortran netcdf-fortran-devel netcdf-fortran-openmpi netcdf-fortran-openmpi-devel
 ```
 
-Other recommended tools to use git, X windows via SSH and syntax colored vim (restart shell session: logout and login again):
+Other recommended tools to use git (and unzip), X windows via SSH and syntax colored vim (restart shell session: logout and login again):
 ```bash
-sudo dnf install git
-sudo dnf install xauth
-sudo dnf install xterm
-sudo dnf install vim-enhanced
+sudo dnf install git unzip xauth xterm vim-enhanced
 ```
 
 ## Install the MOM6 source tree
