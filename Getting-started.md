@@ -71,12 +71,12 @@ Not all of the necessary components can be downloaded as described above. If you
 
 ### Downloading build tools and templates
 
-MOM6 relies on tools that are part of the Flexible Runtime Environment (FRE) to help with the build process. Those tools are provided in the [NOAA-GFDL/mkmf](https://github.com/NOAA-GFDL/mkmf) repository. You can place these tools wherever you like but in these instructions we will place them under a new build/ directory within MOM6-examples:
+MOM6 relies on tools that are part of the Flexible Runtime Environment (FRE) to help with the build process. Those tools are provided in the [NOAA-GFDL/mkmf](https://github.com/NOAA-GFDL/mkmf) repository which you should find in `MOM6-examples/src/mkmf/`. 
+
+The workflow we describe in these wiki pages generally compiles the model in a user created directory `MOM6-examples/build/`:
 ```bash
 cd MOM6-examples
 mkdir build
-cd build
-git clone https://github.com/NOAA-GFDL/mkmf.git
 ```
 
 After downloading all of the above the directory tree should look like:
@@ -85,7 +85,6 @@ After downloading all of the above the directory tree should look like:
 > % tree -d -L 2
 > .
 > |-- build
-> |   `-- mkmf
 > |-- coupled_AM2_LM2_SIS
 > |   |-- AM2_MOM6i_1deg
 > |   `-- CM2G63L
@@ -109,7 +108,13 @@ After downloading all of the above the directory tree should look like:
 > |-- src
 > |   |-- FMS
 > |   |-- MOM6
-> |   `-- SIS2
+> |   |-- SIS2
+> |   |-- atmos_null
+> |   |-- coupler
+> |   |-- ice_ocean_extras
+> |   |-- icebergs
+> |   |-- land_null
+> |   `-- mkmf
 > `-- tools
 >     |-- analysis
 >     |-- matlab
@@ -220,8 +225,8 @@ It is best to compile the shared code separately from the model code (proves qui
 ```
 mkdir -p build/intel/shared/repro/
 (cd build/intel/shared/repro/; rm -f path_names; \
-../../../mkmf/bin/list_paths ../../../../src/FMS; \
-../../../mkmf/bin/mkmf -t ../../../mkmf/templates/ncrc-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/list_paths ../../../../src/FMS; \
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 The above creates the file ```build/intel/shared/repro/Makefile``` which you can use to build the fms library:
 ```
@@ -237,8 +242,8 @@ With the FMS library compiled, you can now build the MOM6 code:
 ```
 mkdir -p build/intel/ocean_only/repro/
 (cd build/intel/ocean_only/repro/; rm -f path_names; \
-../../../mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
-../../../mkmf/bin/mkmf -t ../../../mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 One can also use dynamic_symmetric instead of dynamic.This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
@@ -263,9 +268,9 @@ This step is an alternative to the above "Compiling MOM6 without SIS2".
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
 (cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
-../../../mkmf/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_ocean_extras,icebergs,SIS2,FMS/coupler,FMS/include}/)
+../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_ocean_extras,icebergs,SIS2,FMS/coupler,FMS/include}/)
 (cd build/intel/ice_ocean_SIS2/repro/; \
-../../../mkmf/bin/mkmf -t ../../../mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
 ```
 
 Finally, compile the MOM6 sea-ice ocean coupled model with:

@@ -43,7 +43,7 @@ export PKG_CONFIG_PATH=${PKG_CONFIG_PATH}:/usr/lib64/openmpi/lib/pkgconfig
 
 For FC21:
 ```bash
-cd build/mkmf/templates
+cd src/mkmf/templates
 cp linux-gnu.mk linux-gnu-fedora21.mk
 # The only real difference is supplying include file and library paths instead
 # of using pkg-config.  Replace (-) lines with (+) lines.   Use different paths
@@ -60,7 +60,7 @@ cp linux-gnu.mk linux-gnu-fedora21.mk
 
 For FC23:
 ```bash
-cd build/mkmf/templates
+cd src/mkmf/templates
 cp linux-gnu.mk linux-gnu-fedora23.mk
 # Since we chose to using openmpi in this example, change references of mpich2-* to ompi-*
 # in linux-gnu-fedora23.mk
@@ -73,8 +73,8 @@ To build the Makefile use:
 ```bash
 mkdir -p build/gnu/shared/repro/
 (cd build/gnu/shared/repro/; rm -f path_names; \
-../../../mkmf/bin/list_paths ../../../../src/FMS; \
-../../../mkmf/bin/mkmf -t ../../../mkmf/templates/linux-gnu-fedora23.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/list_paths ../../../../src/FMS; \
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/linux-gnu-fedora23.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 
 To build the FMS library (libfms.a):
@@ -96,8 +96,8 @@ To create the Makefile for compiling MOM6:
 ```bash
 mkdir -p build/gnu/ocean_only/repro/
 (cd build/gnu/ocean_only/repro/; rm -f path_names; \
-../../../mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
-../../../mkmf/bin/mkmf -t ../../../mkmf/templates/linux-gnu-fedora23.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/linux-gnu-fedora23.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 To build the MOM6 executable:
 
