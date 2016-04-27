@@ -81,7 +81,7 @@ mkdir build
 
 After downloading all of the above the directory tree should look like:
 > ```
-> % cd ../
+> % cd MOM6-examples
 > % tree -d -L 2
 > .
 > |-- build
