@@ -307,6 +307,11 @@ To run the model interactively you can obtain an interactive session on a batch 
 ```
 msub -I -lsize=32,walltime=01:00:00
 ```
+or with the new C3-configuration 
+```
+msub -m n -I -X -q urgent -l walltime=1:00:00,size=15
+```
+
 Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `aprun` should be on `/lustre/f1`, which is why we suggest working on the /lustre file-system when setting up MOM6.
 
 ## Checking your results
