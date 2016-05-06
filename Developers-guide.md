@@ -317,9 +317,9 @@ git commit src/MOM6
 in order to update the submodule MOM6 that is held inside MOM6-examples.  
 
 
-## MOM6 debugging processor non-reproducibility 
+## MOM6 debugging processor non-reproducibility issues
 
-Answers should not change, to the bit, when changing processor counts.  Within the MOM6 code, there is a useful tool available to help resolve problems when answers do change (processor non-reproducibility). Namely, set the run-time flag DEBUG=True, in which case MOM6 will write out a series of checksums to std_err, along with informative messages about which fields are being checked. This output is independent of processor count, provided the solutions themselves are the same. So to debug a parallelization issue (processor non-reproducibility), do two short runs with different PE counts (say, 32 and 31), and look for the first point in the code where the output differs. Grep through the code to see where the first differing call can be found.  This method thus helps to isolate where in the code the parallelization issue occurs.
+Answers should not change, to the bit, when changing processor counts or layouts.  Within the MOM6 code, there is a tool available to help resolve problems when answers do change (processor non-reproducibility). Namely, set the run-time flag DEBUG=True, in which case MOM6 will write out a series of checksums to std_err, along with informative messages about which fields are being checked. This output is independent of processor count, provided the solutions themselves are the same. So to debug a processor non-reproducibility issue, do two short runs with different PE counts (say, 32 and 31), and look for the first point in the code where the output differs. Grep through the code to see where the first differing call can be found.  This method thus helps to isolate where in the code the processor non-reproducibility issue occurs.
 
 This method tends to generate a lot of output to std_err, so very short runs are advised. Also, unless you think the problem is in the barotropic solver, it is a good idea to set DEBUG_BT=False to reduce the number of messages.
 
