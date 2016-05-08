@@ -323,6 +323,21 @@ Answers should not change, to the bit, when changing processor counts or layouts
 
 This method tends to generate a lot of output to std_err, so very short runs are advised. Also, unless you think the problem is in the barotropic solver, it is a good idea to set DEBUG_BT=False to reduce the number of messages.
 
+There is more than one kind of chunk that will show up in the diffs. We are looking for things like:
+```551,553c551,553
+< u-point: c=   2363061 sw=   2357351 se=   2341484 nw=   2357077 ne=   2341213 
+Before steps fluxes%taux
+< v-point: c=   2359974 sw=   2251831 se=   2237217 nw=   2353558 ne=   2338274 
+Before steps fluxes%tauy
+< h-point: c=   2811287 Before steps fluxes%ustar
+---
+> u-point: c=   2363061 sw=   2327151 se=   2341484 nw=   2326875 ne=   2341213 
+Before steps fluxes%taux
+> v-point: c=   2359974 sw=   2325100 se=   2310009 nw=   2353558 ne=   2338274 
+Before steps fluxes%tauy
+> h-point: c=   2811355 Before steps fluxes%ustar
+```
+Here, taux and tauy have halo updates while ustar does not.
 
 ## Policies
 
