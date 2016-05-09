@@ -243,7 +243,7 @@ With the FMS library compiled, you can now build the MOM6 code:
 mkdir -p build/intel/ocean_only/repro/
 (cd build/intel/ocean_only/repro/; rm -f path_names; \
 ../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD' path_names)
 ```
 One can also use dynamic_symmetric instead of dynamic.This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
@@ -255,9 +255,7 @@ If successful you should now have an ocean executable: `build/intel/ocean_only/r
 
 #### Comments
 
-In the command above the `-p 'MOM6 -L../../shared/repro -lfms'` bit is a work around. We are passing an option to mkmf to set extra compile-time configuration. This is necessary because the templates IGNORE environment variables and mkmf does not provide command line link-path options. The work around happens to work but creates an _oddly_ constructed target in the Makefile.
-
-Similarly, passing `-I ../../shared/repro` via the `-o` option to mkmf is making sure that the modules files associated with libfms.a can be found.
+Passing `-I ../../shared/repro` via the `-o` option to mkmf is making sure that the modules files associated with libfms.a can be found. Similarly passing `'-L../../shared/repro -lfms'` via the `-l` option to mkmf is specifying where to look for libfms.a.
 
 Again, to compile in debug mode, change "repro" to "debug" in every place above.
 
@@ -270,7 +268,7 @@ mkdir -p build/intel/ice_ocean_SIS2/repro/
 (cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
 ../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_ocean_extras,icebergs,SIS2,FMS/coupler,FMS/include}/)
 (cd build/intel/ice_ocean_SIS2/repro/; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -DUSE_LOG_DIAG_FIELD_INFO' path_names )
 ```
 
 Finally, compile the MOM6 sea-ice ocean coupled model with:
