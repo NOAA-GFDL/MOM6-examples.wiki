@@ -60,3 +60,8 @@ cd ocean_only/double_gyre/
 mkdir RESTART
 mpirun -np 4 ../../build/gnu/ocean_only/repro/MOM6
 ```
+
+## Ubuntu platform notes
+**14.10**: nc-config within the template will work fine.
+
+**15.10**: We noticed that you also need to install the package **libnetcdff-dev** and change **nc-config** to **nf-config** within the template file.
