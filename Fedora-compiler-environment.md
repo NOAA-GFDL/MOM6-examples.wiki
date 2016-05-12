@@ -47,14 +47,15 @@ cd src/mkmf/templates
 cp linux-gnu.mk linux-gnu-fedora21.mk
 # The only real difference is supplying include file and library paths instead
 # of using pkg-config.  Replace (-) lines with (+) lines.   Use different paths
-# if you installed netcdf or openmpi in other locations.
--FFLAGS += $(shell pkg-config --cflags-only-I opmi-c)
+# if you installed netcdf or openmpi in other locations.  This demonstrates use
+# of openmpi over mpich2.
+-FFLAGS += $(shell pkg-config --cflags-only-I mpich2-c)
 +FFLAGS += -I/usr/include/openmpi-x86_64 -I/usr/include/openmpi-x86_64/
 
--CFLAGS += $(shell pkg-config --cflags-only-I opmi-c)
+-CFLAGS += $(shell pkg-config --cflags-only-I mpich2-c)
 +CFLAGS += -I/usr/include/openmpi-x86_64 -I/usr/include/openmpi-x86_64/
  
--LIBS := $(shell nc-config --flibs) $(shell pkg-config --libs opmi-f90)
+-LIBS := $(shell nc-config --flibs) $(shell pkg-config --libs mpich2-f90)
 +LIBS := $(shell nc-config --flibs) -L/usr/lib64/openmpi/lib
 ```
 
