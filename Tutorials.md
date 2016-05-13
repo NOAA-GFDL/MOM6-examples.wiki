@@ -36,7 +36,7 @@ When you run the models you will so other files appear:
 - *.nc - Most diagnostics will be in netcdf files named in `diag_table`. There are a few others that are written to files such as "ocean_geometry.nc", "timestats.nc", "MOM_IC.nc", which are controlled by MOM6 rather than through the diagnostics manager.
 - ocean.stats, CPU_stats, - a few key statistics/metrics.
 - logfile.* -
-- RESTART/* - restart files. The model will fail with an error is the RESTART directory does not exist.
+- RESTART/* - restart files. The model will fail with an error if the RESTART directory does not exist.
 - fort.*, exitcode, _read_error.nml - are written by FMS code and can usually be ignored.
 
 ## Running and changing the "benchmark" test
