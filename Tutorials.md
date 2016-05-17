@@ -53,6 +53,8 @@ aprun -n 8 ../../build/intel/ocean_only/repro/MOM6
 ```
 
 ### Altering the benchmark test
+#### Domain size
+
 The benchmark test case is an example of a regional ocean model with two (hypothetical) ocean basins connected via a channel. The idealized shape of the basins (i.e., ocean mask), topography and grids are generated at run-time so there is no need for input grid files. The initial conditions are also set at runtime.
 
 The grid resolution is set at NIGLOBAL x NJGLOBAL = 360x180 (1/4 degree for the region in this test case). If desired, this can be changed via an input file (MOM_override) in the working directory. For example, to make the model 4 times bigger one could do this in the workdir:
@@ -63,6 +65,8 @@ cat << EOF > MOM_override
 #override NJGLOBAL = 360
 EOF
 ```
+#### Run time
+
 The default total run time of this test is 2 days. This can be changed by adding the following lines to input.nml in the working directory:
 ```
 cd ocean_only/benchmark/
@@ -71,4 +75,14 @@ cat << EOF >> input.nml
         months = 0
         days = 20 /
 EOF
+```
+#### Restarts
+
+The model will write the model state to the RESTART directory at the end of the run. To restart the model, copy the files from the RESTART directory to the INPUT directory. You also need to edit the input.nml file so that:
+```
+        input_filename = 'n'
+```
+becomes
+```
+        input_filename = 'r'
 ```
