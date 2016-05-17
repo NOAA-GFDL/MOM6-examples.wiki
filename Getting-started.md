@@ -259,6 +259,8 @@ Passing `-I ../../shared/repro` via the `-o` option to mkmf is making sure that 
 
 Again, to compile in debug mode, change "repro" to "debug" in every place above.
 
+To run the circle_obcs case, you need to replace config_src/dynamic with config_src/dynamic_symmetric above.
+
 ### Compiling MOM6 in MOM6-SIS2 coupled mode
 
 This step is an alternative to the above "Compiling MOM6 without SIS2".
