@@ -131,7 +131,7 @@ Imagine that some changes are made to the main (upstream) NOAA-GFDL repository t
 
   ```
   git remote add upstream git@github.com:NOAA-GFDL/MOM6-examples.git
-  git pull upstream/dev/master
+  git pull upstream dev/master
   ```
 
 Note that `upstream` is a label of your choice. You could equally call it `GFDL` or `fred`, e.g. `git remote add GFDL git@github.com:NOAA-GFDL/MOM6-examples.git`.
