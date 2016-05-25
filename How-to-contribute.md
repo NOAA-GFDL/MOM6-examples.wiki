@@ -43,7 +43,7 @@ When you do this, the sub-modules under MOM-examples will be in detached states 
 
 For those with write access to the https://github.com/NOAA-GFDL repositories this is all the setup that is needed. Details of how to use these repositories and merge changes are given in the [[Developers Guide|Developers-guide]].
 
-**If you do NOT have write access** to the http://github.com/NOAA-GFDL repositories then you will need to create a fork one or more MOM6-* repositories, depending on where it is that you want to make changes. Here's some useful documentaion to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
+**If you do NOT have write access** to the http://github.com/NOAA-GFDL repositories then you will need to read the following sections about creating a fork of one or more NOAA-GFDL/* repositories, depending on where it is that you want to make changes. Here's some useful GitHub documentation to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
 
 ### About GitHub forks
 
@@ -86,7 +86,7 @@ Here are some typical setups based on forking:
 Let's assume that you want to make changes to REPO-X (which could be one of MOM6, SIS2, FMS, MOM6-examples, etc.).
 
 1. Go to the page for that repo, e.g. [MOM6-examples on GitHub](https://github.com/NOAA-GFDL/MOM6-examples), [MOM6](https://github.com/NOAA-GFDL/MOM6), [SIS2](https://github.com/NOAA-GFDL/SIS2), etc.
-2. Click on "Fork" (near the top-right) of this.
+2. Click on "Fork" (near the top-right) of that page.
 3. GitHub will create a fork of this repository and a page for it. It will have a URL of the form `https://github.com/<your_github_account_here>/REPO-X`. You should be automatically taken to this page. On the right hand side of the page, you will see either "HTTPS clone URL" or "SSH clone URL". Select "SSH" and then copy the URL.
 4. If REPO-X is MOM6-examples then use the URL from above to clone your forked repository with:
 
@@ -115,14 +115,21 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
   Now edit the .gitmodules file and replace the url for REPO-X from NOAA-GFDL to \<your_github_account\>. For example if REPO-X is MOM6 then replace the line `url = git@github.com:NOAA-GFDL/MOM6.git` with `url = git@github.com:<your_github_account/MOM6.git`. Then:
   ```
   git submodule init
-  git submodule update
+  git submodule update --init --recursive
   ```
 
 The steps above can be repeated for one or more of the submodule repositories.
 
+
 ## Making code changes
 
-Now that you have a fork of the repositories you can go ahead and make changes. How you organise development is up to you. Read the [[Developers Guide|Developers-guide]] and [Branching and merging](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) to get some ideas.
+Now that you have a fork of the repositories you can go ahead and make changes. How you organize development is up to you.
+
+__Always work on a branch__ - never commit changes to the `dev/master` branch or an existing unrelated branch.
+
+It is good practice to use a new branch for each individual project.
+
+Read the [[Developers Guide|Developers-guide]] and [Branching and merging](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) to get some ideas.
 
 
 ## Syncing a fork with the NOAA-GFDL repositories
