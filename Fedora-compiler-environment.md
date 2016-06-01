@@ -131,7 +131,7 @@ mkdir RESTART
 (. ./../../build/gnu/env ; mpirun -np 4 ../../build/gnu/ocean_only/repro/MOM6)
 ```
 
-# A successful run should look similar and matches output from a similar run on an Ubuntu 15.10 system.
+# A successful run should look similar and should match output from a run on an Ubuntu 15.10 system.
 ## This was run on an Amazon AWS instance type **m4.xlarge**.
 ```bash
 MOM Day       0.000      0: En 1.424361E-13, MaxCFL  0.00000, Mass 5.288178268008E+18
