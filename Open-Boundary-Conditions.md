@@ -25,7 +25,9 @@ We don't promise to support convex interior corners such as would be required by
 ## Importing of ROMS grids
 
 A ROMS grid has all the interior computational points, plus a round of boundary points of all four types (u,v,T,q):
-![small grid with masking](https://cloud.githubusercontent.com/assets/444446/15867668/c4f05ce4-2c90-11e6-8611-401b2888d13f.png)Here, the red lines are through points considered to be part of the boundary condition. Note that it is symmetric - the other way from MOM6.
+![small grid with masking](https://cloud.githubusercontent.com/assets/444446/15867668/c4f05ce4-2c90-11e6-8611-401b2888d13f.png)
+
+Here, the red lines are through points considered to be part of the boundary condition. Note that it is symmetric - the other way from MOM6.
 
 Continent A is like North America in the CCS1 domain. One could extract just the interior points and set the outside land mask to match that of the interior. Anything that isn't land is open - as long as the eastern side is not opened.
 
