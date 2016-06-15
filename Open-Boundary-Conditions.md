@@ -32,5 +32,3 @@ Here, the red lines are through points considered to be part of the boundary con
 Continent A is like North America in the CCS1 domain. One could extract just the interior points and set the outside land mask to match that of the interior. Anything that isn't land is open - as long as the eastern side is not opened.
 
 Continent B is like Asia in an Arctic domain, where part of the western side is open and part is closed, including places where the land mask is only in the exterior. One could bring the whole grid into the MOM6 interior points, put the "edge" one grid in, setting the openness of each edge point by the land mask. If so, there needs to be a way to shut down the regular computations where the black arrows are drawn - the land mask should take care of only half those shown.
-
-Does it make sense to support both modes? Try mode A first, then mode B? Figuring out mode B is a prerequisite to figuring out the above more general case.
