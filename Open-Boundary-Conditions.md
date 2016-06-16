@@ -22,6 +22,21 @@ We'd like some means of specifying pieces of open boundary, each being aligned w
 
 We don't promise to support convex interior corners such as would be required by converting the peninsula between segment 1 and segment 2 in the figure to an open boundary.
 
+Proposal for parameter protocol:
+
+*     OBC_CONFIG = "none" turns off open boundaries
+*     If (OBC_CONFIG /= "none") then
+*     OBC_CONFIG = “SEGMENTS” turns on new protocol
+     -   OBC_NUMBER_OF_SEGMENTS = 2
+     -   OBC_SEGMENT_01 = "I=0,J=23:1,SIMPLE" (PRESCRIBED)
+     -   OBC_SEGMENT_02 = "I=45,J=5:15,FLATHER" (RADIATION, RADIATION+TIDES, …)
+     -   OBC_SEGMENT_01_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
+     -   OBC_SEGMENT_02_DATA = “SALT=IC”
+     -   or OBC_SEGMENT_02_DATA = “TEMP=DOME”
+*     Note that we need to know which way each segment is facing, i.e., which line of T-points is on the outside relative to the line of q-points. The index order for the I,J values will tell this, going around the domain in a counter-clockwise direction.
+*    The value of OBC_CONFIG determines method of setting inflow/boundary data (e.g. "DOME" as above, "SEGMENTS" to interpret more parameters
+*    If "SEGMENTS" then read OBC_SEGMENT_01_DATA = "..." 
+
 ## Importing of ROMS grids
 
 A ROMS grid has all the interior computational points, plus a round of boundary points of all four types (u,v,T,q):
@@ -32,3 +47,5 @@ Here, the red lines are through points considered to be part of the boundary con
 Continent A is like North America in the CCS1 domain. One could extract just the interior points and set the outside land mask to match that of the interior. Anything that isn't land is open - as long as the eastern side is not opened.
 
 Continent B is like Asia in an Arctic domain, where part of the western side is open and part is closed, including places where the land mask is only in the exterior. One could bring the whole grid into the MOM6 interior points, put the "edge" one grid in, setting the openness of each edge point by the land mask. If so, there needs to be a way to shut down the regular computations where the black arrows are drawn - the land mask should take care of only half those shown.
+
+Both methods should work with the segments as above.
