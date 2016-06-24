@@ -35,7 +35,12 @@ Proposal for parameter protocol:
      -   or OBC_SEGMENT_02_DATA = “TEMP=DOME”
 *     Note that we need to know which way each segment is facing, i.e., which line of T-points is on the outside relative to the line of q-points. The index order for the I,J values will tell this, going around the domain in a counter-clockwise direction.
 *    The value of OBC_CONFIG determines method of setting inflow/boundary data (e.g. "DOME" as above, "SEGMENTS" to interpret more parameters
-*    If "SEGMENTS" then read OBC_SEGMENT_01_DATA = "..." 
+*    If "SEGMENTS" then read OBC_SEGMENT_01_DATA = "..."
+*    For the I,J ranges, can use a shorthand of "N" for the northernmost or easternmost value instead of spelling out the numeric value:
+    - "I=N,J=5,N-2" (part of eastern boundary)
+    - "I=0,J=N,0" (entire western boundary)
+    - "I=N-2,J=N-10:N-2" (eastern boundary condition 2 rows in)
+    - Maybe even shorthand for the entire boundary being open? "IJ=N"
 
 ## Importing of ROMS grids
 
