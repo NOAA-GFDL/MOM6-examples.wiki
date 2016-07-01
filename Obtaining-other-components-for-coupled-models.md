@@ -1,6 +1,6 @@
 # Obtaining other components for coupled models
 
-Apology: _These instructions only apply to GFDL users who have access to the internal CVS/gitlab servers. The latest coupled model components are not yet available to external users._
+Apology: _These instructions only apply to GFDL users who have access to the internal gitlab server. The latest coupled model components are not yet available to external users._
 
 To build and run coupled models you will need the source code for the other components in the coupled system. Some of these are only available from within the GFDL firewall. We place all of these packages under the `src/` directory within MOM6-examples; from the `MOM6-examples` directory execute the commands:
 ```
@@ -10,13 +10,14 @@ _All of the commands below take place in this `src/` directory_.
 
 ### Which components do I need?
 
-Experiment group     | Components under src/
----------------------|----------------------
-ocean_only/          | MOM6 FMS
-ice_ocean_SIS/       | MOM6 SIS FMS atmos_null coupler land_null icebergs ice_ocean_extras
-ice_ocean_SIS2/      | MOM6 SIS2 FMS atmos_null coupler land_null icebergs ice_ocean_extras
-coupled_AM2_LM3_SIS  | MOM6 SIS FMS AM2 LM3 coupler ice_param icebergs
-coupled_AM2_LM3_SIS2 | MOM6 SIS2 FMS AM2 LM3 coupler ice_param icebergs
+Experiment group        | Components under src/
+------------------------|----------------------
+ocean_only/             | MOM6 FMS
+ice_ocean_SIS/          | MOM6 SIS FMS atmos_null coupler land_null icebergs ice_ocean_extras
+ice_ocean_SIS2/         | MOM6 SIS2 FMS atmos_null coupler land_null icebergs ice_ocean_extras
+land_ice_ocean_LM3_SIS2 | MOM6 SIS2 FMS atmos_null coupler LM3 icebergs ice_ocean_extras
+coupled_AM2_LM3_SIS     | MOM6 SIS FMS AM2 LM3 coupler ice_param icebergs
+coupled_AM2_LM3_SIS2    | MOM6 SIS2 FMS AM2 LM3 coupler ice_param icebergs
 
 ice_ocean_extras is a stripped down version of ice_param, monin_obukhov and diag_integral components which are included with MOM6-examples.
 
