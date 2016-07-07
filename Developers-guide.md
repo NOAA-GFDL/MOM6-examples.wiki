@@ -187,7 +187,7 @@ If this is the case, then do a `git push`:
 > To git@gitlab.gfdl.noaa.gov:alistair.adcroft/mom6-workspace.git
 >    ae8b847..6a38fe6  master -> master
 > ```
-Now everyone else can see the commits you have just pushed, either on GitHub or by using [[git status and fetch|Developers-guied#git-status-and-fetch]].
+Now everyone else can see the commits you have just pushed, either on GitHub or by using [[git status and fetch|Developers-guide#git-status-and-fetch]].
 
 ### Your branch has diverged - git pull --rebase
 
