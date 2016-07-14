@@ -97,6 +97,7 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
   The above command will give you your own copy of MOM6-examples but with all submodules (such as MOM6, SIS2, FMS etc) pointing to the NOAA-GFDL repositories. To see this:
   ```shell
   $ cd MOM6-examples
+  $ git remote -v
   origin    git@github.com:<your_github_account_here>/MOM6-examples.git (fetch)
   origin    git@github.com:<your_github_account_here>/MOM6-examples.git (push)
   $ cd src/MOM6
