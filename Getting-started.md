@@ -232,7 +232,7 @@ mkdir -p build/intel/shared/repro/
 ```
 The above creates the file ```build/intel/shared/repro/Makefile``` which you can use to build the fms library:
 ```
-(cd build/intel/shared/repro/; source ../../env; make NETCDF=4 REPRO=1 libfms.a -j)
+(cd build/intel/shared/repro/; source ../../env; make NETCDF=3 REPRO=1 libfms.a -j)
 ```
 which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". To use the GNU compiler instead of Intel then change "intel.mk" to "gnu.mk".
 
@@ -251,7 +251,7 @@ One can also use dynamic_symmetric instead of dynamic.This step creates the "pat
 
 Finally, compile the MOM6 ocean-only model with:
 ```
-(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6 -j)
+(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=3 REPRO=1 MOM6 -j)
 ```
 If successful you should now have an ocean executable: `build/intel/ocean_only/repro/MOM6`.
 
@@ -277,7 +277,7 @@ mkdir -p build/intel/ice_ocean_SIS2/repro/
 
 Finally, compile the MOM6 sea-ice ocean coupled model with:
 ```
-(cd build/intel/ice_ocean_SIS2/repro/; source ../../env; make NETCDF=4 REPRO=1 MOM6 -j)
+(cd build/intel/ice_ocean_SIS2/repro/; source ../../env; make NETCDF=3 REPRO=1 MOM6 -j)
 ```
 A successful compilation will yield the file `build/intel/ice_ocean_SIS2/repro/MOM6`.
 
