@@ -25,6 +25,7 @@
 
 * [Obtaining other components](Obtaining-other-components-for-coupled-models)
 * [[Workflow|Developers-guide#workflow]]
+* [[Creating your own experiments|Create-your-own-repository-of-experiments]]
 * [Policies](Developers-guide#policies)
 
 **[[Technical Documentation]]**
