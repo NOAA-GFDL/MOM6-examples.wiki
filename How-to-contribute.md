@@ -135,18 +135,23 @@ Read the [[Developers Guide|Developers-guide]] and [Branching and merging](http:
 
 ## Syncing a fork with the NOAA-GFDL repositories
 
-Imagine that some changes are made to the main (upstream) NOAA-GFDL repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
+The following instructions assume that you are working from a fork of the master repositories **AND** all your own commits are on other branches (not on dev/master). For this we'll assume you have forked/cloned the MOM6-examples repository. Imagine that some changes are made to the main (upstream) NOAA-GFDL repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
 
-  ```
+1. Sync your dev/master with the parent dev/master
+  ```bash
   git remote add upstream git@github.com:NOAA-GFDL/MOM6-examples.git
+  git checkout dev/master
   git pull upstream dev/master
   ```
 
-Note that `upstream` is a label of your choice. You could equally call it `GFDL` or `fred`, e.g. `git remote add GFDL git@github.com:NOAA-GFDL/MOM6-examples.git`.
+2. If you want dev/master on your fork (on GitHub) to be uptodate
+  ```bash
+  git push
+  ```
 
-The following instructions assume that you are working from a fork of the master repositories **AND** have your own commits on a branch (not on dev/master). For this we'll assume you have forked/cloned the MOM6-examples repository.
+Note that `upstream` is a label of your choice. You could equally call it `GFDL` or `fred`, e.g. `git remote add GFDL git@github.com:NOAA-GFDL/MOM6-examples.git`. You only need to add a remote once per working directory.
 
-Let's say you have commits on your own branch 'mybranch' and you've heard that the master repository has new commits that you really really need to use. We will blend, sync and merge in two steps.
+As an alternative, you can forego adding a remote. Let's say you have commits on your own branch 'mybranch' and you've heard that the master repository has new commits that you really really need to use. We will blend, sync and merge in two steps.
 
 1. Sync your dev/master with the parent dev/master
   ```
