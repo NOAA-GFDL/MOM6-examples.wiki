@@ -361,4 +361,4 @@ However, in an ocean model, we are dealing with nonlinear (often chaotic) system
 ## Policies
 
 - [[Detailed repository conventions and policies|MOM6-repository-policies]]
-- [[Coding style guide|Coding-style-guide]]
+- [[Coding style guide|http://NOAA-GFDL/MOM6/wiki/Coding-style-guide]]
