@@ -30,20 +30,20 @@ If you are running the model on a desktop/laptop then it shouldn't matter where 
 
 The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules. To get a better understanding of the repository layout see [[Understanding the repository layout|How-to-contribute#understanding-the-repository-layout]].
 
-If you have a GitHub account then you can clone (download) the repositories by executing this single command at the command-line in a shell:
+Even without a GitHub account you can clone (download) the repositories by executing this single command at the command-line in a shell:
 ```bash
-git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
+git clone --recursive https://github.com/NOAA-GFDL/MOM6-examples.git MOM6-examples
 ```
-We recommend having a GitHub account but if you do **not** have a GitHub account then see [[Cloning without a GitHub account]] to mimic the above command.
+That said, we *strongly* recommend having a GitHub account so you can version control your own modifications and contribute to MOM6.
 
-The above will clone (download) the MOM6-examples repository and all it's sub-modules into a directory called `MOM6-examples/`.
+The above will clone (download) the MOM6-examples repository and all its sub-modules into a directory called `MOM6-examples/`.
 
 From here on, all commands will take place within the `MOM6-examples/` directory you just created.
 
 #### Comment
 By way of explanation, the above one line "recursive clone" is equivalent to the follow steps:
 ```bash
-git clone git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
+git clone https://github.com/NOAA-GFDL/MOM6-examples.git MOM6-examples
 cd MOM6-examples
 git submodule init
 git submodule update --recursive
@@ -65,11 +65,11 @@ git submodule init
 git submodule update
 ```
 
-### Downloading additional model components
+### Downloading additional component models for coupled models
 
-Not all of the necessary components can be downloaded as described above. If you would like to run any coupled model configurations (i.e. anything other than stand-alone MOM6), then see [[Obtaining other components|Obtaining-other-components-for-coupled-models]].
+Not all of the necessary component models for a fully coupled model can be downloaded as described above. If you would like to run any coupled model configurations (i.e. anything other than stand-alone MOM6), then see [[Obtaining other components|Obtaining-other-components-for-coupled-models]].
 
-### Downloading build tools and templates
+### Build tools and compilation templates
 
 MOM6 relies on tools that are part of the Flexible Runtime Environment (FRE) to help with the build process. Those tools are provided in the [NOAA-GFDL/mkmf](https://github.com/NOAA-GFDL/mkmf) repository which you should find in `MOM6-examples/src/mkmf/`. 
 
@@ -124,7 +124,7 @@ After downloading all of the above the directory tree should look like:
 
 ## Downloading input data
 
-Some experiments have input data sets that are placed in an `INPUT/` sub-directory of the example. For example `tree ocean_only/global` yields:
+Some experiments have input data sets that are placed in an `INPUT/` subdirectory of the example. For example `tree ocean_only/global` yields:
 > ```
 > % tree ocean_only/global
 > ocean_only/global
@@ -164,9 +164,9 @@ Some experiments have input data sets that are placed in an `INPUT/` sub-directo
 > |-- available_diags.000000
 > |-- diag_table
 > |-- input.nml
-> |-- timestats.gnu
-> |-- timestats.intel
-> `-- timestats.pgi
+> |-- ocean.stats.gnu
+> |-- ocean.stats.intel
+> `-- ocean.stats.pgi
 > ```
 
 The files are actually links relative to a non-existent link `.datasets`. This link can be pointed to either a local installation of the data sets or a shared installation (.e.g `/archive/gold/datasets` or `/lustre/f1/pdata/gfdl_O/datasets`).
@@ -320,11 +320,11 @@ Although this shell can see /home the executable will not be able to. Therefore 
 
 Once you have run the test case you will get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
 
-You can check your results by comparing the newly generated `timestats` file to an existing one:
+You can check your results by comparing the newly generated `ocean.stats` file to an existing one:
 ```
-diff timestats timestats.intel
+diff ocean.stats ocean.stats.intel
 ```
-If you are running on _gaea_ and the `timestats` files differ, then try removing the `Depth_list.nc` file and ensure that you ran the initial test with 8 processors (i.e -np 8). If you are not running on _gaea_ then it's expected that there will be small differences in the timestats files. This is because no two compilers or computers can be relied upon to do all floating point calculations in a consistent way.
+If you are running on _gaea_ and the `ocean.stats` files differ, then try removing the `Depth_list.nc` file and ensure that you ran the initial test with 8 processors (i.e -np 8). If you are not running on _gaea_ then it's expected that there will be small differences in the ocean.stats files. This is because no two compilers or computers can be relied upon to do all floating point calculations in a consistent way.
 
 To look at netCDF output, you might need to combine the netcdf files, if you ran on more than one processor. To combine the netCDF files on _gaea_, do the following:
 ```
