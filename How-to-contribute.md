@@ -31,19 +31,65 @@ Disadvantages:
 * If you need a branch that changes both source code and configuration/regressions then you now need to create a branch in each repository.
 * It *is* more complicated than a single mega-repository ... until you get used to it.
 
-## Setting up your code repositories
+## The state of submodules
 
-**If you have write access** to the https://github.com/NOAA-GFDL repositories then download the parent repository as described in [[Getting Started|Getting-started#cloning-the-core-repositories]]:
-
+Assuming that you cloned MOM6-examples with
 ```shell
-$ git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
+$ git clone --recursive https://github.com/NOAA-GFDL/MOM6-examples.git MOM6-examples
+```
+then the sub-modules under MOM-examples will be in detached states pointing to a specific version for each sub-module. This is __important and powerful__; these particular versions of MOM6 and SIS2 are what were used to obtain the regression tests in MOM6-examples. It means whenever an end-user clones the repository (or updates) they automatically get the correct version of each sub-module.
+
+If you ever issue `git status` in `MOM6-examples/` and see
+
+```
+$ git status
+On branch dev/master
+Your branch is up-to-date with 'origin/dev/master'.
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+  (commit or discard the untracked or modified content in submodules)
+
+	modified:   src/MOM6 (new commits)
 ```
 
-When you do this, the sub-modules under MOM-examples will be in detached states pointing to a specific version for each sub-module. This is __important and powerful__; these particular versions on MOM6 and SIS2 are what were used to obtain the regression tests in MOM6-examples. It means whenever an end-user clones the repository (or updates) they automatically get the correct version of each sub-module.
+it might mean the submodule `src/MOM6` need to be updated with `git submodule update src/MOM6`.
 
-For those with write access to the https://github.com/NOAA-GFDL repositories this is all the setup that is needed. Details of how to use these repositories and merge changes are given in the [[Developers Guide|Developers-guide]].
+## Setting up your own code repositories
 
-**If you do NOT have write access** to the http://github.com/NOAA-GFDL repositories then you will need to read the following sections about creating a fork of one or more NOAA-GFDL/* repositories, depending on where it is that you want to make changes. Here's some useful GitHub documentation to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
+__NEW__: Even those with write access to the https://github.com/NOAA-GFDL repositories now need to update the submodule URLs after cloning.
+
+**If you do NOT have push access** to the http://github.com/NOAA-GFDL repositories then you will need to read the [[following sections|How-to-contribute#about-github-forks]] about creating a fork of one or more of the NOAA-GFDL/* repositories, depending on where it is that you want to make changes. Here's some useful GitHub documentation to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
+
+After you have made a fork, or if you already have push-access to a repository, then you will need to set the URL appropriately for each repository where you will be making changes and pushing to a remote (e.g. GitHub).
+
+For example, if you have push-access to https://github.com/NOAA-GFDL/MOM6-examples then
+```bash
+cd MOM6-examples/
+git remote set-url origin git@github.com:NOAA-GFDL/MOM6-examples.git
+```
+Here, "origin" is the default name for a remote. You can have multiple remotes and/or use different names but this is typically not needed.
+
+If instead you have a fork of MOM6-examples then
+```bash
+cd MOM6-examples/
+git remote set-url origin git@github.com:your_GitHub_account/MOM6-examples.git
+```
+where you must replace "your_GitHub_account" with your GitHub account name.
+
+Similarly, if you have push-access to https://github.com/NOAA-GFDL/MOM6 or a fork then
+```bash
+cd src/MOM6/
+git remote set-url origin git@github.com:NOAA-GFDL/MOM6.git
+```
+or
+```bash
+cd src/MOM6/
+git remote set-url origin git@github.com:your_GitHub_account/MOM6.git
+```
+accordingly.
+
+Do the above for each repository/fork that you have push-access to.
 
 ### About GitHub forks
 
@@ -91,7 +137,7 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
 4. If REPO-X is MOM6-examples then use the URL from above to clone your forked repository with:
 
   ```shell
-  $ git clone --recursive git@github.com:<your_github_account_here>/MOM6-examples.git MOM6-examples
+  $ git clone --recursive git@github.com:your_GitHub_account/MOM6-examples.git MOM6-examples
   ```
 
   The above command will give you your own copy of MOM6-examples but with all submodules (such as MOM6, SIS2, FMS etc) pointing to the NOAA-GFDL repositories. To see this:
@@ -104,23 +150,18 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
   $ ls
   config_src/  LICENSE.md  pkg/  README.md  src/
   $ git remote -v
-  origin    git@github.com:NOAA-GFDL/MOM6.git (fetch)
-  origin    git@github.com:NOAA-GFDL/MOM6.git (push)
+  origin    https://github.com/NOAA-GFDL/MOM6.git (fetch)
+  origin    https://github.com/NOAA-GFDL/MOM6.git (push)
   ```
 
-5. If REPO-X is something other than MOM6-examples then you'll need to clone the official MOM6-examples first and then set up the submodule references to point to REPO-X:
+5. If REPO-X is something other than MOM6-examples then you'll need to clone MOM6-examples first (either your fork or the original) and then set up the submodule remote url to point to REPO-X:
   ```
-  git clone git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
-  cd MOM6-examples
+  cd src/MOM6
+  git remote set-url origin git@github.com:your_GitHub_account/MOM6.git
   ```
-  Now edit the .gitmodules file and replace the url for REPO-X from NOAA-GFDL to \<your_github_account\>. For example if REPO-X is MOM6 then replace the line `url = git@github.com:NOAA-GFDL/MOM6.git` with `url = git@github.com:<your_github_account/MOM6.git`. Then:
-  ```
-  git submodule init
-  git submodule update --init --recursive
-  ```
+  _Do not edit .gitmodules because that will appear as a change in the repository and subsequent commits could not be accepted to the original MOM6-examples._
 
-The steps above can be repeated for one or more of the submodule repositories.
-
+  This step can be repeated for one or more of the submodule repositories.
 
 ## Making code changes
 
@@ -166,7 +207,7 @@ As an alternative, you can forego adding a remote. Let's say you have commits on
   git checkout mybranch
   git merge dev/master
   ```
-  If you have any conflicts then you will need to resolve them my editing the affected files files, `git add` those files and then `git commit` to finalize the merge. Hopefully, if you sync frequently enough, conflicts will be few and far between.
+  If you have any conflicts then you will need to resolve them by editing the affected files files, `git add` those files and then `git commit` to finalize the merge. Hopefully, if you sync frequently enough, conflicts will be few and far between.
 
   If you are happy with the merge then you can
   ```
@@ -180,13 +221,14 @@ In the above commands, you can replace `MOM6-examples` with `MOM6` to sync your 
 
 Once you have code ready to submit to the core developers to merge onto dev/master there's three things that need to be done:
   1. Make sure your fork/branch has all the latest changes, see [[Syncing a fork with the NOAA-GFDL repositories|How-to-contribute#syncing-a-fork-with-the-NOAA-GFDL-repositories]].
-  1. Run all the tests and make sure they pass, described below.
+  1. Run tests and make sure they pass, described below. _We will not consider code that does not compile or unnecessarily changes to existing configurations/solutions._
   1. Create a pull request, described below.
 
 ### Testing
 
 To run all the tests:
 
+  __This section is not correct/uptodate - `nosetests` does not exist__
   ```
   cd MOM-examples
   nosetests
@@ -212,4 +254,4 @@ A pull request is a request to the upstream (NOAA-GFDL) github user/organisation
 
 ## Summary
 
-The process described above of forking a repository, doing development, running tests, creating a pull request, and contibuting code is very powerful. It allows large numbers of people (possibly from all of the world) to work together to build software.
+The process described above of forking a repository, doing development, running tests, creating a pull request, and contributing code is very powerful. It allows large numbers of people (possibly from all of the world) to work together to build software.
