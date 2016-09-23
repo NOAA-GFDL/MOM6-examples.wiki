@@ -2,12 +2,7 @@
 
 This guide mainly applies to developers who have write access to the https://github.com/NOAA-GFDL repositories. These developers should follow specific conventions or policies regarding branching and merging. Even if you don't have write access to the NOAA-GFDL/* repositories the material on this page may be useful for understanding and organising your development process.
 
-Once you have downloaded all repositories with:
-```shell
-$ git clone --recursive git@github.com:NOAA-GFDL/MOM6-examples.git MOM6-examples
-```
-
-you will probably want to edit code in the sub-modules. Since sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
+Once you have downloaded all repositories using the instructions in "[[how to contribute]]" you will probably want to edit code in the sub-modules. Since sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
 
 ```
 (cd src/MOM6; git checkout dev/master)
@@ -36,7 +31,6 @@ which means everything is OK.
 If you see no messages after `git fetch` then you were already up to date. Often you will something like this:
 ```
 ~/MOM6-examples$ git fetch
-Enter passphrase for key '/home/aja/.ssh/NOAA_rsa':
 remote: Counting objects: 206, done.
 remote: Compressing objects: 100% (121/121), done.
 remote: Total 206 (delta 101), reused 116 (delta 83)
