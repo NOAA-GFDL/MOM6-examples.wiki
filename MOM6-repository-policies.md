@@ -4,7 +4,7 @@ MOM6 repositories policies (for GitHub and GitLab).
 
 MOM6 source code management (SCM) is conducted using git. git is a distributed SCM meaning that git does not require a single centralized server. For organizational and management purposes we will consider one particular repository and branch to be the canonical master but the distributed approach provides great flexibility in how we operate and collaborate.
 
-There are initially two official repositories: one on github.com, the other at gitlab.gfdl.noaa.gov. Bear in mind that your working directory is also a repository in it’s own right. There will also be forks of repositories (snapshots of a repository) that become self contained repositories. Ultimately, there will also be a third official repository with public visibility on GitHub.
+There are two official repositories: one on [GitHub.com](https://github.com/NOAA-GFDL), the other at https://gitlab.gfdl.noaa.gov. Bear in mind that your working directory is also a repository in it’s own right. There will also be forks of repositories (snapshots of a repository) that become self contained repositories.
 
 GitHub provides robust hosting with a modern web interface for collaboration, both with external developers and within a private project. GitLab is a free, open source, self-hosted alternative to GitHub which lives within the GFDL firewall.
 
@@ -225,17 +225,16 @@ Thereafter "wga" can follow a less stringent development process. Once done he/s
 
 2.  `git push origin user/wga/my_new_stuff`
 
-The last command pushes the local branch to a new remote branch on GitHub. Presumably, "wga" will want their updates incorporated into the dev/master branch. The onus is on “wga” to minimize the work needed to merge their changes. If the have let their branch age for a long time they must first merge in the latest history from dev/master:
+The last command pushes the local branch to a new remote branch on GitHub. Presumably, "wga" will want their updates incorporated into the dev/master branch. The onus is on “wga” to minimize the work needed to merge their changes. If they have let their branch age for a long time they must first merge in the latest history from dev/master:
 
-1.  `git fetch origin`
+  1. `git checkout dev/master`
+  2. `git pull`
+  3. `git checkout user/wga/my_new_stuff`
+  4. `git merge dev/master`
 
-2.  `git rebase origin/dev/master`
+Note that if you have no conflicts and have not pushed your branch then you could rebase you branch instead of merge dev/master onto it. This replays your local commits on top of the end of dev/master. If there are conflicts then rebasing will fail.
 
-Note that the rebase command attempts to replay your local commits on top of the end of dev/master. If it cannot do so it will fail, in which case you will have to do a merge instead:
-
-	 `git merge origin/dev/master`
-
-Now commit and push again, and then ask the core developers to merge in your branch. The most expedient approach to notify the core developers is via a [github pull request](#submitting-a-github-pull-request).
+If necessary, resolve any conflicts, test and commit, then push, and then ask the core developers to merge in your branch. The most expedient approach to notify the core developers is via a [github pull request](#submitting-a-github-pull-request).
 
 ## 3. A developer working on GitHub via a fork
 
@@ -243,31 +242,17 @@ Not everyone will have write access to the GitHub MOM6 repository but may instea
 
 `git clone git@github.com:<ghuser>/MOM6.git MOM6`
 
-where <ghuser> is their GitHub user id (GitHub will provide the url and clone instruction on the website). The developer can now push and pull at will to their own repository. They can even work on dev/master (not recommended). However, their repository will not be up to date with the parent MOM6 repository. Updating and staying in sync is up to the user. To sync:
+where <ghuser> is their GitHub user id (GitHub will provide the url and clone instruction on the website). The developer can now push and pull at will to their own repository. They should not work on dev/master (it works but confuses everyone). However, their repository will not be up to date with the parent MOM6 repository. Updating and staying in sync is up to the user. To sync dev/master on the user's fork (not necessary):
 
-1. `git remote add parent git@github.com:NOAA-GFDL/MOM6.git`
+1. `git checkout dev/master`
+2. `git pull https://github.com/NOAA-GFDL/MOM6.git dev/master`
+3. `git push`
 
-2. `git fetch parent`
+To merge the latest dev/master unto a user branch on a user's fork:
+1. `git checkout user_branch_name`
+2. `git pull https://github.com/NOAA-GFDL/MOM6.git dev/master`
 
-3. `git rebase parent/dev/master`
-
-4. `git push`	(by default will push to origin = forked repository)
-
-Here, parent is just a name that the user can choose. The user can then merge her up-to-date copy of dev/master onto her local branch that she was previously working on, just as if she were following the "A developer working on GitHub via a branch" workflow. Once pushed, she can invoke a "[pull request](#submitting-a-github-pull-request)" via the GitHub website.
-
-## 4. A developer working on GitLab
-
-For a developer without GitHub access, the analogous workflow to "A developer working on GitHub via a fork" can be followed except that the fork is made on GitLab. Sign-in to GitLab and then at [http://gitlab.gfdl.noaa.gov/github_mirror/noaa-gfdl-mom6](http://gitlab.gfdl.noaa.gov/github_mirror/noaa-gfdl-mom6) click “Fork”. You will recieve an email saying you have been granted “master access” and a link to the repository. You can now clone with:
-
-`git clone git@gitlab.gfdl.noaa.gov:<first.last>/noaa-gfdl-mom6.git`
-
-The process of development now follows that above except for the pull request. A pull request can be submitted via GitLab which will be emailed to the developers. However, it will be handled at the command-line and pushed via GitHub. The request will then be removed from GitLab once it is handled. It will suffice to email the developers with the GitLab branch to pull from.
-
-## 5. An end user from within GFDL
-
-An end user who is not making changes to the code or repository can clone using the http protocol from within the GFDL/HPC firewall. This is how the XML-based production-runs will operate:
-
-`	git clone http://gitlab.gfdl.noaa.gov/github_mirror/noaa-gfdl-mom6.git`
+It is possible to set up second remotes to point "upstream" to https://github.com/NOAA-GFDL/MOM6.git which simplifies commands for users familiar with git. Once the user branch is pushed, she can invoke a "[pull request](#submitting-a-github-pull-request)" via the GitHub website.
 
 # Pull requests
 
@@ -293,7 +278,7 @@ Whether you are working on a branch or a fork, when you have code ready to submi
 
 This section assumes you are prepared to meet the dev/master requirements for testing, described in section .
 
-Pull requests should be handled expediently to avoid stale code developing conflicts. Conflicts mean more work. Pull requests are sent out as notifications (emails and message on the website) but can be found in the right-side column of icons: ![image alt text](images/pull_requests.png). The workflow to handle a pull request is as follows:
+Pull requests should be handled expediently to avoid stale code developing conflicts. Conflicts mean more work. Pull requests are sent out as notifications (emails and message on the website) but can be found in the right-side column of icons: ![image alt text](images/pull_requests.png). The workflow to handle a pull request is as follows but GitHub provides command-line instructions within the "Conversation view" for each pull request:
 
 1. Assign the request to yourself by clicking "Assignee" and then your <ghuser> id.
 
