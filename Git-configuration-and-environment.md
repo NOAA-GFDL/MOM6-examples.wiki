@@ -14,11 +14,6 @@ First be sure you have access to ```git```. On the _gaea_ machine you might need
 ```
 module load git
 ```
-and if you sit at GFDL, you will also need
-```
-setenv CVS_RSH gsissh
-```
-that makes sure you are using the globus transport protocols instead of ssh when talking to the GFDL CVS server.
 
 ### Your ```git``` configuration
 Be sure that you have configured ```git``` correctly. __You only have to do this once ever per platform__. You must let git know your full name and email as they should appear in commits and requests:
