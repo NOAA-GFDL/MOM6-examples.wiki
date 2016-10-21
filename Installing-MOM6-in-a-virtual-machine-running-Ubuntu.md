@@ -73,4 +73,4 @@ sudo apt-get install openmpi-bin libopenmpi-dev
 
 Use the gfdl-ws/gnu.mk template and add `FC=mpif90 CC=mpicc LD=mpif90` at the point where `NETCDF=3 REPRO=1` is normally specified in other instructions.
 
-In recent version of libnetcdf-dev, the file `netcdf.inc` has been removed. You can get this instead with `sudo apt-get install libnetcdff-dev` (note the second "f").
+In recent version of libnetcdf-dev, the file `netcdf.inc` has been removed. You can get this instead with `sudo apt-get install libnetcdff-dev` (note the second "f"). Similarly if linking fails you might need to add `-lnetcdff` to the LIBS variable in your mkmf template.
