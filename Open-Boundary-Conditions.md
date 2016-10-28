@@ -42,5 +42,4 @@ For the future:
      - OBC_SEGMENT_002 = "J=0,I=0:N,FLATHER"
      - OBC_SEGMENT_003 = "I=N,J=0:N,FLATHER"
      - OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER"
-*    The depth/mask copy operations happen first in the east-west direction. We want to make sure the corners are covered by the north-south copying after the east-west copying and therefore we make sure to paint the corners in the north-south colors before assigning the east-west colors.
-
+*    The order should not matter.
