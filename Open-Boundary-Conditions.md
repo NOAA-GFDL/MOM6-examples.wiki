@@ -1,16 +1,12 @@
 # Open Boundary Conditions
 
-The boundaries pass from q-point to q-point. There are u,v masks for setting velocity points as normal to the boundary.
+The boundaries pass from q-point to q-point. Each boundary segment is specified separately as shown below. The boundary conditions for the southern and western sides only work in symmetric mode.
+
+The boundaries can be either specified or computed based on a radiation-type condition, possibly with nudging as well. There is land mask outside a specified boundary, ocean outside a radiation boundary.
 
 ## The old way
 
-There is a "Flather" option for each of the four sides of the domain, which applies boundary conditions to the flow normal to the corresponding side. It applies these conditions to both the baroclinic and barotropic velocities, Orlanski and Flather, respectively. It sets the outer h/eta values via a zero-gradient condition, but does nothing for the flow parallel to the boundary just outside.
-
-There are also "simple" boundaries which fix the boundary values to a specified value, currently set during initialization via a user subroutine. Updating of these exterior values is desired and being looked into.
-
-There is land mask outside a "simple" boundary, ocean outside a "Flather" boundary.
-
-The boundary conditions for the southern and western sides only work in symmetric mode.
+There was a "Flather" option for each of the four sides of the domain, which applied boundary conditions to the flow normal to the corresponding side. It applied these conditions to both the baroclinic and barotropic velocities, Orlanski and Flather, respectively. It is no longer available.
 
 ## The new way
 
@@ -21,14 +17,18 @@ Segments are a means of specifying pieces of open boundary, each being aligned w
 We start by reading the number of segments:
 
 *   OBC_NUMBER_OF_SEGMENTS = 2
-*   OBC_SEGMENT_001 = "I=0,J=23:1,SIMPLE" (PRESCRIBED)
-*   OBC_SEGMENT_002 = "J=45,I=5:15,FLATHER" (RADIATION, RADIATION+TIDES, …)
-* For the future:
+
+For each segment, there's a range of i or j at a fixed j or i. Set the fixed value first, then the range. The index order for the range will give the direction, going around the domain in a counter-clockwise direction.
+
+Once the location of the boundary is set, determine its type. Up to five descriptive words can be used. The available list is subject to change...
+*   OBC_SEGMENT_001 = "I=0,J=23:1,SIMPLE"
+*   OBC_SEGMENT_002 = "J=45,I=5:15,FLATHER, ORLANSKI, OBLIQUE, NUDGED"
+There is currently no checking to make sure you specify segment 1 first. The first one listed will be segment 1 internally. Warning for the coming of segment data!
+
+For the future:
      -   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
      -   OBC_SEGMENT_002_DATA = “SALT=IC”
      -   or OBC_SEGMENT_002_DATA = “TEMP=DOME”
-*     Set the single I,J value first. This will not work because the range is first: "I=0:9, J=0".
-*     Note that we need to know which way each segment is facing, i.e., which line of T-points is on the outside relative to the line of q-points. The index order for the I,J values will tell this, going around the domain in a counter-clockwise direction.
 
 *    For the I,J ranges, can use a shorthand of "N" for the northernmost or easternmost value instead of spelling out the numeric value:
     - "I=N,J=5:N-2" (part of eastern boundary)
@@ -38,8 +38,8 @@ We start by reading the number of segments:
 
 *    For the whole boundary to be open, including corners, one should set:
      - OBC_NUMBER_OF_SEGMENTS = 4
-     - OBC_SEGMENT_001 = "J=N,I=N+1:-1,FLATHER"
-     - OBC_SEGMENT_002 = "J=0,I=-1:N+1,FLATHER"
+     - OBC_SEGMENT_001 = "J=N,I=N:0,FLATHER"
+     - OBC_SEGMENT_002 = "J=0,I=0:N,FLATHER"
      - OBC_SEGMENT_003 = "I=N,J=0:N,FLATHER"
      - OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER"
 *    The depth/mask copy operations happen first in the east-west direction. We want to make sure the corners are covered by the north-south copying after the east-west copying and therefore we make sure to paint the corners in the north-south colors before assigning the east-west colors.
