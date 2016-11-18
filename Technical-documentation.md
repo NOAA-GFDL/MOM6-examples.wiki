@@ -10,6 +10,12 @@
 - The [source code documentation](http://noaa-gfdl.github.io/MOM6/APIs/) is automatically generated using doxygen.
 - How to [use doxygen with MOM6](https://github.com/NOAA-GFDL/MOM6/wiki/Doxygen), and generate html locally.
 
+### Feature documents
+
+Documents describing design and implementation of MOM6 technical features.
+
+- [Vertical remapping of diagnostics using ALE infrastructure](https://github.com/NOAA-GFDL/MOM6/wiki/MOM6-diagnostic-vertical-remapping)
+
 # Other Publications
 
 [Software Quality and Testing for Geophysical Models](https://slides.com/nicjhan/software-quality-for-geophysical-models) by Nicholas Hannah. A presentation discussing motivation for engineering/software quality in geophysical models and outlining several interesting techniques for testing numerical codes.
