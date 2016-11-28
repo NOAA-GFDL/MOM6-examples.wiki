@@ -26,15 +26,6 @@ Once the location of the boundary is set, determine its type. Up to five descrip
 *   OBC_SEGMENT_001 = "I=0,J=23:1,SIMPLE"
 *   OBC_SEGMENT_002 = "J=45,I=5:15,FLATHER, ORLANSKI, OBLIQUE, NUDGED"
 
-* There is currently no checking to make sure you specify segment 1 first. The first one listed will be segment 1 internally. Warning for the coming of segment data!
-
-* Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (though there can be barotropic ORLANSKI+NUDGED which isn't quite the same as FLATHER). These can either come from an internal configuration using the "user" directory or from an external file.
-
-For the future:
-*   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
-*   OBC_SEGMENT_002_DATA = “SALT=IC”
-*   or OBC_SEGMENT_002_DATA = “TEMP=DOME”
-
 *    For the I,J ranges, can use a shorthand of "N" for the northernmost or easternmost value instead of spelling out the numeric value:
     - "I=N,J=5:N-2" (part of eastern boundary)
     - "I=0,J=N:0" (entire western boundary)
@@ -49,3 +40,14 @@ For the future:
      - OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER"
 
 *    The order should not matter.
+
+* There is currently no checking to make sure you specify segment 1 first. The first one listed will be segment 1 internally. Warning for the coming of segment data!
+
+* Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (though there can be barotropic ORLANSKI+NUDGED which isn't quite the same as FLATHER). These can either come from an internal configuration using the "user" directory or from an external file.
+
+### For the future:
+
+*   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
+*   OBC_SEGMENT_002_DATA = “SALT=IC”
+*   or OBC_SEGMENT_002_DATA = “TEMP=DOME”
+
