@@ -1,12 +1,12 @@
 # Open Boundary Conditions
 
-The boundaries pass from q-point to q-point. Each boundary segment is specified separately as shown below. The boundary conditions for the southern and western sides only work in symmetric mode.
+The boundaries pass from q-point to q-point. Each boundary segment is specified separately in the MOM_input file as shown below. The boundary conditions for the southern and western sides only work in symmetric mode.
 
 The boundaries can be either specified or computed based on a radiation-type condition, possibly with nudging as well. There is land mask outside a specified boundary, ocean outside a radiation boundary.
 
 ## The old way
 
-There was a "Flather" option for each of the four sides of the domain, which applied boundary conditions to the flow normal to the corresponding side. It applied these conditions to both the baroclinic and barotropic velocities, Orlanski and Flather, respectively. It is no longer available.
+There was a "Flather" option for each of the four sides of the domain, which applied boundary conditions to the flow normal to the corresponding side. It applied these conditions to both the baroclinic and barotropic velocities, Orlanski and Flather, respectively. It is no longer available, however picking the "LEGACY" option is meant to reproduce the old answers.
 
 ## The new way
 
@@ -39,15 +39,21 @@ Once the location of the boundary is set, determine its type. Up to five descrip
      - OBC_SEGMENT_003 = "I=N,J=0:N,FLATHER"
      - OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER"
 
-*    The order should not matter.
+*    The order should not matter. However, the internal number will match the order in the file, not the numbering of the segments. Warning for the coming of segment data!
 
-* There is currently no checking to make sure you specify segment 1 first. The first one listed will be segment 1 internally. Warning for the coming of segment data!
+* Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (there can also be barotropic ORLANSKI+NUDGED which isn't quite the same as FLATHER). These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
 
-* Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (though there can be barotropic ORLANSKI+NUDGED which isn't quite the same as FLATHER). These can either come from an internal configuration using the "user" directory or from an external file.
-
-### For the future:
+### Under construction:
 
 *   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
 *   OBC_SEGMENT_002_DATA = “SALT=IC”
 *   or OBC_SEGMENT_002_DATA = “TEMP=DOME”
+*   OBC_SEGMENT_003_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0
 
+For the first example, the value in parentheses is the name of the variable in the file.
+
+Right now, values in MOM_input have to be in the order shown in the fourth line, U then V then SSH (T and S for later).
+
+OBCs on tangential velocities have been turned off until we can fix something there...
+
+There is now both OBC_CONFIG and OBC_VALUES_CONFIG. The former was set up in the old days and the latter was added to be different from the old ways. Perhaps we can use the old name for the new way now?
