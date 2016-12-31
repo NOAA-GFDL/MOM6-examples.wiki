@@ -57,3 +57,5 @@ Right now, values in MOM_input have to be in the order shown in the fourth line,
 OBCs on tangential velocities have been turned off until we can fix something there...
 
 There is now both OBC_CONFIG and OBC_VALUES_CONFIG. The former was set up in the old days and the latter was added to be different from the old ways. Perhaps we can use the old name for the new way now?
+
+For providing data, one should know that open boundaries are internally extended by one on each end to allow for open corner points.
