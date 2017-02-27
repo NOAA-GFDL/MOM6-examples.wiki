@@ -23,25 +23,46 @@ We start by setting the number of segments:
 For each segment, there's a range of i or j at a fixed j or i. Set the fixed value first, then the range. The index order for the range will give the direction, going around the domain in a counter-clockwise direction.
 
 Once the location of the boundary is set, determine its type. Up to five descriptive words can be used. The available list is subject to change...
+
 *   OBC_SEGMENT_001 = "I=0,J=23:1,SIMPLE"
-*   OBC_SEGMENT_002 = "J=45,I=5:15,FLATHER, ORLANSKI, OBLIQUE, NUDGED"
+*   OBC_SEGMENT_002 = "J=45,I=5:15,FLATHER, OBLIQUE, NUDGED"
 
-*    For the I,J ranges, can use a shorthand of "N" for the northernmost or easternmost value instead of spelling out the numeric value:
-    - "I=N,J=5:N-2" (part of eastern boundary)
-    - "I=0,J=N:0" (entire western boundary)
-    - "I=N-2,J=N-10:N-2" (eastern boundary condition 2 rows in)
-    - Maybe even shorthand for the entire boundary being open? "IJ=N" (not yet)
+For the I,J ranges, can use a shorthand of "N" for the northernmost or easternmost value instead of spelling out the numeric value:
 
-*    For the whole boundary to be open, including corners, one should set:
-     - OBC_NUMBER_OF_SEGMENTS = 4
-     - OBC_SEGMENT_001 = "J=N,I=N:0,FLATHER"
-     - OBC_SEGMENT_002 = "J=0,I=0:N,FLATHER"
-     - OBC_SEGMENT_003 = "I=N,J=0:N,FLATHER"
-     - OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER"
+* "I=N,J=5:N-2" (part of eastern boundary)
+* "I=0,J=N:0" (entire western boundary)
+* "I=N-2,J=N-10:N-2" (eastern boundary condition 2 rows in)
+* Maybe even shorthand for the entire boundary being open? "IJ=N" (not yet)
 
-*    The order should not matter. However, the internal number will match the order in the file, not the numbering of the segments. Warning for the coming of segment data!
+For the whole boundary to be open, including corners, one should set:
 
-* Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (there can also be barotropic ORLANSKI+NUDGED which isn't quite the same as FLATHER). These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
+* OBC_NUMBER_OF_SEGMENTS = 4
+* OBC_SEGMENT_001 = "J=N,I=N:0,FLATHER"
+* OBC_SEGMENT_002 = "J=0,I=0:N,FLATHER"
+* OBC_SEGMENT_003 = "I=N,J=0:N,FLATHER"
+* OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER"
+
+The order should not matter.
+
+Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (there is also barotropic ORLANSKI+NUDGED which isn't quite the same as FLATHER). These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
+
+OBCs on tangential velocities are applied via choices to the vorticity and strain boundary condition. These options are available globally. Set at most one of these:
+
+* OBC_ZERO_VORTICITY = True
+* OBC_FREESLIP_VORTICITY = True
+                                    
+Also, at most one of these:
+
+* OBC_ZERO_STRAIN = True
+* OBC_FREESLIP_STRAIN = True
+                                    
+When using biharmonic viscosity, you probably also want this:
+
+* OBC_ZERO_BIHARMONIC = True
+
+The gradient of kinetic energy is also set to zero across open boundaries.
+
+User-specified fields for open boundaries can be set via OBC_USER_CONFIG in MOM_input, DOME, for instance. This is currently the only way to provide the cross-boundary transport required for SPECIFIED boundaries.
 
 ### Under construction:
 
@@ -54,8 +75,4 @@ For the first example, the value in parentheses is the name of the variable in t
 
 Right now, values in MOM_input have to be in the order shown in the fourth line, U then V then SSH (T and S for later).
 
-OBCs on tangential velocities have been turned off until we can fix something there...
-
-There is now both OBC_CONFIG and OBC_VALUES_CONFIG. The former was set up in the old days and the latter was added to be different from the old ways. Perhaps we can use the old name for the new way now?
-
-For providing data, one should know that open boundaries are internally extended by one on each end to allow for open corner points.
+For providing data, one should know that open boundaries are internally extended by one on each end to allow for open corner points. We're trying to understand and get rid of this need...
