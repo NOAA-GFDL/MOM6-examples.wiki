@@ -6,7 +6,7 @@ The boundaries can be either specified or computed based on a radiation-type con
 
 ## The old way
 
-There was a "Flather" option for each of the four sides of the domain, which applied boundary conditions to the flow normal to the corresponding side. It applied these conditions to both the baroclinic and barotropic velocities, Orlanski and Flather, respectively. It is no longer available, however picking the "LEGACY" option is meant to reproduce the old answers.
+There was a "Flather" option for each of the four sides of the domain, which applied boundary conditions to the flow normal to the corresponding side. It applied these conditions to both the baroclinic and barotropic velocities, Orlanski and Flather, respectively. It is no longer available, however picking the "FLATHER, ORLANSKI" options is meant to reproduce the old answers.
 
 ## The new way
 
@@ -22,7 +22,7 @@ We start by setting the number of segments:
 
 For each segment, there's a range of i or j at a fixed j or i. Set the fixed value first, then the range. The index order for the range will give the direction, going around the domain in a counter-clockwise direction.
 
-Once the location of the boundary is set, determine its type. Up to five descriptive words can be used. The available list is subject to change...
+Once the location of the boundary is set, determine its type. Up to five descriptive words can be used. Some examples:
 
 *   OBC_SEGMENT_001 = "I=0,J=23:1,SIMPLE"
 *   OBC_SEGMENT_002 = "J=45,I=5:15,FLATHER, OBLIQUE, NUDGED"
@@ -44,7 +44,23 @@ For the whole boundary to be open, including corners, one should set:
 
 The order should not matter.
 
-Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (there is also barotropic ORLANSKI+NUDGED which isn't quite the same as FLATHER). These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
+The boundary types are currently:
+
+* SIMPLE - the boundary values are specified. User-specified fields for open boundaries can be set via OBC_USER_CONFIG in MOM_input, DOME, for instance. This user code is currently the only way to provide the cross-boundary transport required for SIMPLE boundaries. Supercritical is another example.
+
+* GRADIENT - zero gradient of all fields near the boundary.
+
+* FLATHER - a radiation boundary condition on the barotropic flow which attempts to comply with exterior values, tidal or otherwise.
+
+* ORLANSKI - a radiation boundary condition on the baroclinic flow.
+
+* OBLIQUE - a radiation boundary condition for both barotropic and baroclinic flows using oblique phase speeds.
+
+* NUDGED - a modifier on the radiation conditions (ORLANSKI and OBLIQUE) to nudge to exterior values.
+
+The above list is subject to change.
+
+Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively. These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
 
 OBCs on tangential velocities are applied via choices to the vorticity and strain boundary condition. These options are available globally. Set at most one of these:
 
@@ -61,8 +77,6 @@ When using biharmonic viscosity, you probably also want this:
 * OBC_ZERO_BIHARMONIC = True
 
 The gradient of kinetic energy is also set to zero across open boundaries.
-
-User-specified fields for open boundaries can be set via OBC_USER_CONFIG in MOM_input, DOME, for instance. This is currently the only way to provide the cross-boundary transport required for SPECIFIED boundaries.
 
 ### Under construction:
 
