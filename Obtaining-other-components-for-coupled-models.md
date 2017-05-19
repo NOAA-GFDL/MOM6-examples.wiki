@@ -44,7 +44,7 @@ find LM3/land_lad2 -type f -name \*.F90 -exec cpp -Duse_libMPI -Duse_netCDF -DSP
 find LM3/land_lad2 -type f -name \*.F90.cpp -exec rename .F90.cpp .f90 {} \;
 find LM3/land_lad2 -type f -name \*.F90 -exec rename .F90 .F90_preCPP {} \;
 ```
-
+Starting with the "warsaw" release, LM3 uses HDF5 file i/o, so it is necessary to make sure that the appropriate library is available from whichever script or shell is used for compilation.  This can be done by adding a command like `module load cray-hdf5`.
 ## AM2
 AM2 is the lat-lon atmospheric model used in CM2.1, ESM2M and ESM2G
 ```
