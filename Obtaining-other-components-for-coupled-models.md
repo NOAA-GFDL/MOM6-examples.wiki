@@ -26,7 +26,7 @@ ice_ocean_extras is a stripped down version of ice_param, monin_obukhov and diag
 SIS is the original version of the GFDL B-grid sea-ice component. From within the `src/` directory:
 ```bash
 git clone http://gitlab.gfdl.noaa.gov/fms/ice_sis.git SIS
-cd SIS; git checkout ulm_201510
+cd SIS; git checkout warsaw
 ```
 
 ## LM3
@@ -34,7 +34,7 @@ LM3 is the land model used in ESM2M and ESM2G
 ```bash
 mkdir -p LM3
 (cd LM3; git clone http://gitlab.gfdl.noaa.gov/fms/land_param.git)
-(cd LM3/land_param; git checkout ulm_201510)
+(cd LM3/land_param; git checkout warsaw)
 (cd LM3; git clone http://gitlab.gfdl.noaa.gov/fms/land_lad2.git)
 (cd LM3/land_lad2; git checkout 9359c877e6f27a6292911d55754b3bda5c1091b9)
 ```
@@ -50,11 +50,11 @@ AM2 is the lat-lon atmospheric model used in CM2.1, ESM2M and ESM2G
 ```
 mkdir -p AM2
 (cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_fv_dynamics.git)
-(cd AM2/atmos_fv_dynamics; git checkout ulm_201510)
+(cd AM2/atmos_fv_dynamics; git checkout warsaw)
 (cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_drivers.git)
-(cd AM2/atmos_drivers; git checkout ulm_201510)
+(cd AM2/atmos_drivers; git checkout warsaw)
 (cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_shared.git)
-(cd AM2/atmos_shared; git checkout ulm_201510)
+(cd AM2/atmos_shared; git checkout warsaw)
 ```
 
 ## coupler
@@ -83,7 +83,7 @@ Ice_param is also needed to run any coupled model but only a stripped down versi
 For fully coupled models:
 ```
 git clone git@gitlab.gfdl.noaa.gov:fms/ice_param.git
-cd ice_param; git clone ulm_201510
+cd ice_param; git clone warsaw
 ```
 
 [[Back to Getting Started|Getting-started#downloading-additional-model-components]]
