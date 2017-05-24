@@ -36,7 +36,7 @@ mkdir -p LM3
 (cd LM3; git clone http://gitlab.gfdl.noaa.gov/fms/land_param.git)
 (cd LM3/land_param; git checkout warsaw)
 (cd LM3; git clone http://gitlab.gfdl.noaa.gov/fms/land_lad2.git)
-(cd LM3/land_lad2; git checkout 9359c877e6f27a6292911d55754b3bda5c1091b9)
+(cd LM3/land_lad2; git checkout verona_201701)
 ```
 LM3 needs some preprocessing. The following expands CPP macros which otherwise causes compile-time errors for the gnu compiler:
 ```bash
@@ -44,6 +44,7 @@ find LM3/land_lad2 -type f -name \*.F90 -exec cpp -Duse_libMPI -Duse_netCDF -DSP
 find LM3/land_lad2 -type f -name \*.F90.cpp -exec rename .F90.cpp .f90 {} \;
 find LM3/land_lad2 -type f -name \*.F90 -exec rename .F90 .F90_preCPP {} \;
 ```
+To use land_null or a "verona" version of land_lad with the "warsaw" coupler, the flag "-D_USE_LEGACY_LAND" needs to be added to the compile script. Another release in the near future will make this flag unnecessary for any "warsaw" land code.
 Starting with the "warsaw" release, LM3 uses HDF5 file i/o, so it is necessary to make sure that the appropriate library is available from whichever script or shell is used for compilation.  This can be done by adding a command like `module load cray-hdf5`.
 ## AM2
 AM2 is the lat-lon atmospheric model used in CM2.1, ESM2M and ESM2G
