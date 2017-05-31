@@ -313,7 +313,7 @@ to get a session with 64 (2x32) processors for 2 hours.
 ```
 msub -I -X -m n -l walltime=02:00:00 -l nodes=15:ppn=32
 ```
-to get a session with 480 (15x32) processors for 2 hours.
+to get a session with 480 (15x32) processors for 2 hours.  Note: may need to drop the -X option if there is a problem with the display settings. 
 
 Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `aprun` should be on `/lustre/f1`, which is why we suggest working on the /lustre file-system when setting up MOM6.
 
