@@ -310,6 +310,10 @@ To run the model interactively you can obtain an interactive session on a batch 
 msub -I -X -m n -l walltime=02:00:00 -l nodes=2:ppn=32
 ```
 to get a session with 64 (2x32) processors for 2 hours.
+```
+msub -I -X -m n -l walltime=02:00:00 -l nodes=15:ppn=32
+```
+to get a session with 480 (15x32) processors for 2 hours.
 
 Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `aprun` should be on `/lustre/f1`, which is why we suggest working on the /lustre file-system when setting up MOM6.
 
