@@ -26,7 +26,7 @@ ice_ocean_extras is a stripped down version of ice_param, monin_obukhov and diag
 SIS is the original version of the GFDL B-grid sea-ice component. From within the `src/` directory:
 ```bash
 git clone http://gitlab.gfdl.noaa.gov/fms/ice_sis.git SIS
-cd SIS; git checkout warsaw
+cd SIS; git checkout 2be67d1a7d54be5da2f7843ee052c2ad76843627
 ```
 
 ## LM3
