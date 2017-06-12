@@ -16,6 +16,8 @@ These steps will create a repository with a structure as follows:
 >     └── MOM6
 > ```
 
+You can choose to put expt1 under "ocean_only" if you want to mimic the structure in MOM6-examples and maintain different classes of experiments, such as "ocean_only" or "coupled".
+
 First create a new folder and initialize git. This folder will be what you get after a `git clone` and has the equivalent role that MOM6-examples has for GFDL experiments. We recommend naming the folder with the name of the repository you intend to use:
 ```bash
 mkdir My_experiments
