@@ -2,16 +2,30 @@ In other documentation we describe our to [clone the MOM6-examples repository](h
 
 ## Minimum setup for ocean-only experiments
 
-First create a new folder and initialize git:
+These steps will create a repository with a structure as follows:
+> ```bash
+> $ tree -L 2 My_experiments
+> My_experiments
+> ├── expt1
+> │   ├── diag_table
+> │   ├── input.nml
+> │   └── MOM_input
+> └── src
+>     ├── FMS
+>     ├── mkmf
+>     └── MOM6
+> ```
+
+First create a new folder and initialize git. This folder will be what you get after a `git clone` and has the equivalent role that MOM6-examples has for GFDL experiments. We recommend naming the folder with the name of the repository you intend to use:
 ```bash
 mkdir My_experiments
 cd My_experiments
 git init
 ```
 
-By default git will use branch "master". If you want to develop on a different branch (MOM6 use "dev/master" for development) then do:
+By default git will use branch "master". If you want to develop on a different branch then you can change the branch now:
 ```bash
-git checkout -b dev/master
+git checkout -b my_dev_branch
 ```
 
 Now add the software and source code needed to build an ocean-only model:
@@ -138,3 +152,17 @@ cd ../ # Back to top level
 git add expt1
 git commit -m "Added ocean-only experiment expt1 (based on benchmark from MOM6-examples)"
 ```
+
+## Push your repository to GitHub
+
+Form the above steps you now had a working directory under version control with git. Now to collaborate, or even just backup, you can push it up to GitHub.
+1. Create a new repository on GitHub by going to your account and clicking on the "+" icon "Create new..." (top-right of GitHub page once you are logged in).
+2. Enter a name for the repository (we recommend using the same name for the folder you created and the repository but it is not mandatory)
+3. Do **not** check "Initialize this repository with a README" nor add license or README files. You want a blank repository to push to since you already created a history in the steps above.
+4. Create the blank respository by clicking "Create repository"
+5. On the next page you will be given instructions for pushing, under the title "…or push an existing repository from the command line", which will be something like:
+```bash
+git remote add origin https://github.com/<my_github_account>/My_experiments
+git push -u origin my_dev_branch
+```
+where the "my_dev_branch" is whatever you decided to use as the first branch (e.g. "master" by default).
