@@ -97,7 +97,7 @@ git commit -m "Added components needed for ice-ocean experiments"
 
 ## Create your own ocean-only experiment
 
-First name your experiment and create a directory (here we use "expt1"):
+From the "My_experiments" directory, first name your experiment and create a directory (here we use "expt1"):
 ```bash
 mkdir expt1
 cd expt1
