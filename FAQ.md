@@ -4,6 +4,18 @@
 
 ## Compile
 
+* Unclassifiable statement
+
+When compiling FMS if you see
+```fortran
+.../src/FMS/diag_manager/diag_axis.F90:1517.4:
+
+    associate (axis=>Axes(id))
+    1
+Error: Unclassifiable statement at (1)
+```
+then you are likely using an older version of gcc. The FMS code now uses Fortran 2003 extensions that need newer versions of compilers (gcc 4.8 and 5.3 are known to work). 
+
 *  No such FMS subroutine
 
 If you see an compiler error such as 
