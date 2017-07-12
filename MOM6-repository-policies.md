@@ -28,7 +28,7 @@ A **repository** primarily contains files and their history. It may also contain
 
 <b>Pull</b>ing is essentially a "fetch" followed by a "merge" for the current branch you are on.
 
-<b>Fork</b>ing is a web-based analog of cloning. A fork is new repository that looks like a snapshot of the parent repository. There is a virtual connection between the two repositories but commits (pushes) are independent and forks thus are potentially static unless explicitly updated. Forks allow development by a user without interference with the parent repository. To work with a fork, the user must clone with the url of the fork, or add the fork as a second remote.
+<b>Fork</b>ing is a web-based analog of cloning. A fork is new repository that looks like a snapshot of the parent repository. There is a virtual connection between the two repositories but commits (pushes) are independent and forks thus are potentially static unless explicitly updated. Forks allow independent development by a user without interference with the parent repository. To work with a fork, the user must clone with the url of the fork, or add the fork as a second remote.
 
 # MOM6 repositories
 
@@ -36,17 +36,15 @@ A **repository** primarily contains files and their history. It may also contain
 
 The GitHub repository requires you to have a GitHub account. If you are a federal employee then you need to have applied for permission to have a GitHub account to use for government work. This repository is where the core developers will push their commits to share with each other. The front end is at: https://github.com/NOAA-GFDL/MOM6.
 
-## MOM6 GitLab repository
-
-The GitLab repository is accessible from within the GFDL firewall and through ssh tunnels or https from our HPCs. The GitLab repository is strictly read-only and mirrors the entirety of the GitHub MOM6 repository. The mirroring process occurs at 15 minutes intervals. Any GFDL user can use GitLab, can clone the GitLab repository and can create forks of the repository to which they can then write. The GitLab front end is at: [http://gitlab.gfdl.noaa.gov](http://gitlab.gfdl.noaa.gov).
-
 ## MOM6 versus MOM6-examples repository
 
 Everything that applies to the MOM6 repository also applies to the MOM6-examples repository. As of October 2014, the MOM6 repository exclusively contains source code while everything else, namely the configuration data and tools, reside in the MOM6-examples repository.
 
 ## Branches on MOM6 repositories
 
-These branch naming conventions apply to the MOM6 GitHub repository but reflect both i) the FMS policies (adopted on other repositories) and ii) a recommendation of best practices for personal repositories forked by users.
+We promote a branch naming policy for the purposes of organizing work within the repositories. However, we no longer allow user branches on the primary repositories. Rather, all users (developers included) should use forks for any work, whether their own or for work to be submitted to the primary repositories. The branch naming conventions still can be useful but are somewhat redundant since the branches reside on forks.
+
+The following branch naming conventions mostly reflect both i) the FMS policies (adopted on other repositories) and ii) a recommendation of best practices for personal repositories forked by users.
 
 <table>
   <tr>
@@ -61,8 +59,13 @@ These branch naming conventions apply to the MOM6 GitHub repository but reflect 
   </tr>
   <tr>
     <td>dev/master</td>
-    <td>The effective master branch for developers.</td>
+    <td>The effective master branch for coordinating updates between labs and for preparing releases to master.</td>
     <td>Requires complete compliance to commit rules (see section on dev/master).</td>
+  </tr>
+  <tr>
+    <td>dev/gfdl</td>
+    <td>The effective main collaborative branch for developers at GFDL.</td>
+    <td>Requires complete compliance to commit rules (see section on dev/gfdl).</td>
   </tr>
   <tr>
     <td>dev/&lt;project&gt;</td>
@@ -80,8 +83,6 @@ These branch naming conventions apply to the MOM6 GitHub repository but reflect 
     <td>This may lag the city releases if there is non-published work at risk of exposure.</td>
   </tr>
 </table>
-
-1 new suggestion to better accommodate FMS policies.
 
 A [schematic](images/branch_schematic.png) shows how branches can be related.
 
@@ -105,9 +106,9 @@ There are some guidelines that apply to all branches.
 
 5. Never rebase a branch that has been pushed. Once an upstream repository has your history, any changes to that history will be rejected.
 
-### Policies for dev/master
+### Policies for dev/gfdl
 
-dev/master is the collaborative branch for developers. dev/master has strict guidelines for commits since any code/data/results on dev/master is considered sanctioned.
+dev/gfdl is the collaborative branch for developers at GFDL. dev/gfdl has strict guidelines for commits since it form the basis of future developments and most production work. 
 
 1. At all times code compiles without errors using all sanctioned compilers (currently gnu, intel, PGI).
 
@@ -119,17 +120,40 @@ dev/master is the collaborative branch for developers. dev/master has strict gui
 
 5. No partial commits.
 
-6. Changes to checksums (timestats) must be scientifically justified.
+6. Changes to checksums (ocean.stats) must be scientifically justified.
+
+### Policies for dev/master
+
+dev/master is the branch used for preparing releases and syncing between institutional forks (other labs).
+
+1. All the rules for dev/gfdl apply to dev/master.
+
+2. All changes to dev/master are submitted via pull requests to the parent repository, i.e. NOAA-GFDL/MOM6.
+   - The strict limitation to pull requests helps orchestrate updates between the forks.
+   - Pull requests should ideally come from the primary development branch of the respective fork, e.g. dev/gfdl, dev/<lab>.
+   - Minor contributions should be submitted to dev/gfdl or the primary development branch of the respective fork.
+
+3. Pull requests will only be merged once reviewers from the major forks have accepted 
 
 ### Other branches
 
 #### dev/&lt;project&gt;
 
-dev/&lt;project&gt; is for collaborative development on a feature/project that cannot meet the strict rules of dev/master, such as being in a working state at all times. We typically might use such a branch for a large-scale refactor.
+dev/&lt;project&gt; is for collaborative development on a feature/project that cannot meet the strict rules of dev/gfdl or dev/master, such as being in a working state at all times. We typically might use such a branch for a large-scale refactor.
 
-#### user/&lt;abc&gt;/&lt;project&gt;
+#### Branches on user forks
 
-user/&lt;abc&gt;/&lt;project&gt; is under user control and has no restrictions. It can be used for keeping personal versions of updates or for preparing updates to present back to dev/master. If you intend to maintain lots of, or long-lived, branches then you might be better served by a forked repository.
+Since a user's fork is under their sole control, they are free to name branches as they see fit. The previous requirement to use user/&lt;abc&gt;/&lt;project&gt; is no longer meaningful since user branches are not allowed on the main repository. Well named branches for feature updates, bug fixes or long-lived development are strongly encouraged. The use of underscores or hyphens as word separators is advised and either can be used, e.g. bugfix_symmetric_coriolis_term and bugfix-symmetric-coriolis-term equally good branch names.
+
+Even on user forks, we strongly encourage the use of feature branches for development. It allows for easy submission of pull requests.
+
+It is generally a bad idea to develop on branches master, dev/master or dev/gfdl - the history of your copy of that branch on your fork will be out of sync and forever different from the corresponding branch on the parent repository. Again, we strongly encourage the use of feature branches for organizing your work.
+
+#### Chained branches / stacking pull requests
+
+If you have a development that depends on a previous development that is not yet merged, it is still advisable to work with feature branches but to branch on top of a branch. Say feature2 depends on code modifications of feature1. Code feature1 on branch-feature1 and so that branch-feature1 can be submitted as pull request. Then create branch-feature2 off of branch-feature1 so that branch-feature2 can be submitted as a second pull request. The second branch and request will contain the commits from the first. However, once the first pull request is merged, the commits in the second pull request will be reduced to just those relevant to that request. This helps simplify the review and merge process.
+
+When stacking pull requests, please indicate that this is the case in the pull request message.
 
 ## Commit logging guidelines
 
@@ -153,179 +177,12 @@ Here is a ruler:
 ```
 A discussion/recommendation about commit messages can be found [here](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 
+_The blank line after the summary is mandatory_. If you skip the blank line the entire message is concatenated into the title.
+
 ### Useful summary line
 
 It can be challenging to get enough information into the short summary line and so the 50 character limit is not a hard limit. Too little information is worse than not enough information. A summary line such as "Bug fix" is almost useless. "Bug fix in MOM_ALE.F90" is better and "Bug fix: uninitialized variable (dXdYdZ) in MOM_ALE.F90" is even better despite being 55 characters long.
 
 ### Short-hand to indicate answer changes
 
-To indicate when a commit changes answers (i.e. when a `timestats.*` file was updated) please insert an asterisk (\*) to the summary line, e.g. "\*Bug fix: uninitialized variable (dXdYdX) in MOM_ALE", which is 52 characters long. This helps us track experiment evolution. When ansers change, the commit message should list the experiments for which the answers changed.
-
-# Workflows
-
-There are several flavors of workflow depending on access and role. Note that these use cases are written for a single repository for brevity. Since MOM6, SIS2 and MOM6-examples are spread out over linked repositories the actual commit procedure is a little longer than indicated here. See the work flow use cases on the [MOM6-examples wiki](https://github.com/NOAA-GFDL/MOM6-examples/wiki).
-
-## 1. A core-developer working on GitHub
-
-Core developers typically will be working on the dev/master collaborative branch. Working on dev/master requires they validate all the code with all the examples using all the compilers - it IS a lot of work. They also typically work out of one cloned repository, initialized as follows:
-
-`git clone git@github.com:NOAA-GFDL/MOM6.git MOM6`
-
-Their workflow involves the following (nested) process:
-
-1. Develop code/inputs/regression checksums
-
-    1. edit code
-
-    2. compile with all compilers
-
-    3. run all tests with all executables
-
-    4. check all answers
-
-THIS WHOLE BULLET IS VERY IMPORTANT, AND IS VERY TIME CONSUMING, AND IS MANDATORY.
-
-2. Commit updates (to working repository)
-
-    5.  `git add <files>`
-
-    6.  `git commit` (see the [commit log guidelines](#commit-logging-guidelines))
-
-3. Fetch and pull from GitHub
-
-    7.  `git fetch`    (this will indicate whether the upstream has newer updates)
-
-    8. if any updates
-
-        1. `git pull`  (or `git merge origin/dev/master`)
-
-        2. if any conflicts, resolve
-
-        3. return to step 1
-
-4. Push updates to GitHub
-
-    9.  `git push`
-
-This workflow requires very frequent synchronization otherwise the the merge/conflict resolution steps can take too long that the parent repository updates before you are ready to push.
-
-Comment: The whole testing procedure takes approximately 10-15 minutes and involves running over a hundred tests with half a dozen executables. The core developers have each independently developed their own method of running these tests. It is not uncommon for the different methods to disagree, which has inevitably led us to uncovering subtle bugs. The excessive effort involved is more than we can expect of all contributors so we only insist on this rigorous testing when committing directly to dev/master. Other contributors should user the next workflow.
-
-## 2. A developer working on GitHub via a branch
-
-In the instance that a developer is not able to meet all the testing requirements of dev/master, they should create and work on a user branch. This involves creating a local branch in the form user/&lt;abc&gt;/&lt;project&gt;. For example, developer "wga" would use the following command:
-
-`git checkout dev/master`	(the new branch starts from dev/master)
-
-`git checkout -b user/wga/my_new_stuff`
-
-Thereafter "wga" can follow a less stringent development process. Once done he/she can commit and push as follows:
-
-1.  `git commit`
-
-2.  `git push origin user/wga/my_new_stuff`
-
-The last command pushes the local branch to a new remote branch on GitHub. Presumably, "wga" will want their updates incorporated into the dev/master branch. The onus is on “wga” to minimize the work needed to merge their changes. If they have let their branch age for a long time they must first merge in the latest history from dev/master:
-
-  1. `git checkout dev/master`
-  2. `git pull`
-  3. `git checkout user/wga/my_new_stuff`
-  4. `git merge dev/master`
-
-Note that if you have no conflicts and have not pushed your branch then you could rebase you branch instead of merge dev/master onto it. This replays your local commits on top of the end of dev/master. If there are conflicts then rebasing will fail.
-
-If necessary, resolve any conflicts, test and commit, then push, and then ask the core developers to merge in your branch. The most expedient approach to notify the core developers is via a [github pull request](#submitting-a-github-pull-request).
-
-## 3. A developer working on GitHub via a fork
-
-Not everyone will have write access to the GitHub MOM6 repository but may instead just have read access. In this instance they can use the fork process to submit updates. This can also be used when the developer does not want their branches to show up on the main repository while they are experimenting with updates. First the user forks the repository on the GitHub website and then:
-
-`git clone git@github.com:<ghuser>/MOM6.git MOM6`
-
-where <ghuser> is their GitHub user id (GitHub will provide the url and clone instruction on the website). The developer can now push and pull at will to their own repository. They should not work on dev/master (it works but confuses everyone). However, their repository will not be up to date with the parent MOM6 repository. Updating and staying in sync is up to the user. To sync dev/master on the user's fork (not necessary):
-
-1. `git checkout dev/master`
-2. `git pull https://github.com/NOAA-GFDL/MOM6.git dev/master`
-3. `git push`
-
-To merge the latest dev/master unto a user branch on a user's fork:
-1. `git checkout user_branch_name`
-2. `git pull https://github.com/NOAA-GFDL/MOM6.git dev/master`
-
-It is possible to set up second remotes to point "upstream" to https://github.com/NOAA-GFDL/MOM6.git which simplifies commands for users familiar with git. Once the user branch is pushed, she can invoke a "[pull request](#submitting-a-github-pull-request)" via the GitHub website.
-
-# Pull requests
-
-## Submitting a GitHub pull request
-
-Whether you are working on a branch or a fork, when you have code ready to submit to the core developers to merge onto dev/master you should make a "pull request". This is managed via the github website.
-
-1. Navigate to your branch (either via the branch tab or thepull down menu in the commits tab).
-
-2. Click the green icon, ![image alt text](images/compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create puul request".
-
-3. The next page shows you the change relative to where you start your branch on dev/master.
-
-4. Click ![image alt text](images/create_pull_request.png).
-
-5. Fill out a descriptive but succinct title
-
-6. In the comment box, please summarize all the commits involved and explain or justify the code changes.
-
-7. Then click ![image alt text](images/send_pull_request.png) and you are done.
-
-## Handling a GitHub pull request (for core developers only)
-
-This section assumes you are prepared to meet the dev/master requirements for testing, described in section .
-
-Pull requests should be handled expediently to avoid stale code developing conflicts. Conflicts mean more work. Pull requests are sent out as notifications (emails and message on the website) but can be found in the right-side column of icons: ![image alt text](images/pull_requests.png). The workflow to handle a pull request is as follows but GitHub provides command-line instructions within the "Conversation view" for each pull request:
-
-1. Assign the request to yourself by clicking "Assignee" and then your <ghuser> id.
-
-2. Click the blue words command line which will expand the commands you will use to obtain the code. Something like
-
-```
-git fetch origin
-git checkout -b user/aja/stuff origin/user/aja/stuff
-git merge dev/master
-```
-
-What this does is checkout the branch user/aja/stuff and then makes sure it is up to date with dev/master by merging in the latest code.
-
-3. Compile and run the tests as if you were [testing a mod on dev/master](#policies-for-devmaster).
-
-4. If everything passes muster, you should now merge back onto dev/master with:
-```
-git checkout dev/master
-git merge --no-ff user/aja/stuff
-```
-5. The last step is to push your changes to github. There is a choice here:
-
-    1. You can simply issue `git push origin dev/master`. The pull request should now appear as "closed" on the web-site.
-    2. OR, if there were no conflicts and the web-page has the icon ![image alt text](images/merge_pull_request.png) you can complete the merge via the web. This latter option has one advantage which is that you can annotate the handling of the request ie. write comments whilst closing the request.
-
-### Tip
-
-GitHub recommends the above approach but you can reduce the number of times you test a pull request by doing the following instead:
-```
-git fetch origin
-git checkout -b user/aja/stuff origin/user/aja/stuff
-git checkout dev/master
-git merge --no-ff --no-commit user/aja/stuff
-```
-Now test, and if everything passes, finish up with ```git commit```. If things fail, ```git reset HEAD``` will un-stage the merge and you can cleanup. This method is shorter if things work but longer if there is a problem with the code.
-
-## Handling a pull request from GitLab
-
-To merge a branch or fork hosted on GitLab, a new remote should be added (once-only) to your working copy:
-
-`git remote add XYZ git@gitlab.gfdl.noaa.gov:<user>/noaa-gfdl-mom7.git`
-
-Check out the specific branch with:
-
-```
-git checkout -b user/abc/stuff XYZ/user/abc/stuff
-git merge dev/master
-```
-
-"XYZ" is an arbitrary label for the remote repository. Thereafter, proceed as for a [GitHub pull request](#submitting-a-github-pull-request) using the command line.
+To indicate when a commit changes answers (i.e. when an `ocean.stats.*` file was updated) please insert an asterisk (\*) to the summary line, e.g. "\*Bug fix: uninitialized variable (dXdYdX) in MOM_ALE", which is 52 characters long. This helps us track experiment evolution. When answers change, the commit message should summarize the experiments for which the answers changed.
