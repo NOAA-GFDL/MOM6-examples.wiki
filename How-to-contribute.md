@@ -26,10 +26,10 @@ Advantages:
 * Commits affecting just configurations are limited to the MOM6-examples repository.
 * Deployment of a specific set of configurations is ensured to have a specific version of source codes.
 * Leads to smaller individual repositories so you do not have to download everything at once.
+* Allows different groups to maintain separate configurations pointing to the same source codes.
 
 Disadvantages:
-* If you need a branch that changes both source code and configuration/regressions then you now need to create a branch in each repository.
-* It *is* more complicated than a single mega-repository ... until you get used to it.
+* It *seems* more complicated than a single mega-repository ... until you get used to it.
 
 ## The state of submodules
 
@@ -53,45 +53,35 @@ Changes not staged for commit:
 	modified:   src/MOM6 (new commits)
 ```
 
-it might mean the submodule `src/MOM6` need to be updated with `git submodule update src/MOM6`.
+it might mean the submodule `src/MOM6` needs to be updated with `git submodule update src/MOM6`.
 
-## Setting up your own code repositories
+## Setting up your working directory
 
-__NEW__: Even those with write access to the https://github.com/NOAA-GFDL repositories now need to update the submodule URLs after cloning.
+In order to push updates to GitHub, you will first need a "GitHub fork" of the particular repository. To reduce the burden on you of keep everything in sync, only make forks of repositories that you plan to edit. You will then point the URL in your working directory to your fork.
 
-**If you do NOT have push access** to the http://github.com/NOAA-GFDL repositories then you will need to read the [[following sections|How-to-contribute#about-github-forks]] about creating a fork of one or more of the NOAA-GFDL/* repositories, depending on where it is that you want to make changes. Here's some useful GitHub documentation to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
+See the [[following sections|How-to-contribute#about-github-forks]] about creating a fork of one or more of the NOAA-GFDL/* repositories, depending on where it is that you want to make changes. Here's some useful GitHub documentation to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
 
 After you have made a fork, or if you already have push-access to a repository, then you will need to set the URL appropriately for each repository where you will be making changes and pushing to a remote (e.g. GitHub).
 
-For example, if you have push-access to https://github.com/NOAA-GFDL/MOM6-examples then
-```bash
-cd MOM6-examples/
-git remote set-url origin git@github.com:NOAA-GFDL/MOM6-examples.git
-```
-Here, "origin" is the default name for a remote. You can have multiple remotes and/or use different names but this is typically not needed.
-
-If instead you have a fork of MOM6-examples then
+For example, if you have a fork of MOM6-examples then
 ```bash
 cd MOM6-examples/
 git remote set-url origin git@github.com:your_GitHub_account/MOM6-examples.git
 ```
-where you must replace "your_GitHub_account" with your GitHub account name.
+where you must replace "your_GitHub_account" with your GitHub account name. Here, "origin" is the default name for a remote. You can have multiple remotes and/or use different names but this is typically not needed.
 
-Similarly, if you have push-access to https://github.com/NOAA-GFDL/MOM6 or a fork then
-```bash
-cd src/MOM6/
-git remote set-url origin git@github.com:NOAA-GFDL/MOM6.git
-```
-or
+Similarly, if you have a fork of MOM6 source code then
 ```bash
 cd src/MOM6/
 git remote set-url origin git@github.com:your_GitHub_account/MOM6.git
 ```
 accordingly.
 
-Do the above for each repository/fork that you have push-access to.
+Do the above for each repository/fork that you forked or have push-access to.
 
 ### About GitHub forks
+
+Since forks are a key mechanism for contributing to MOM6, we should explain a few things.
 
 - A GitHub "fork" makes a complete copy of a repository at an instant in time; the entire history up to the moment of forking is copied.
 - The fork is under the control of the fork creator (you).
@@ -101,7 +91,7 @@ Do the above for each repository/fork that you have push-access to.
 - Forks can be kept in sync with the parent repository (e.g. https://help.github.com/articles/fork-a-repo/).
   - Syncing is manual, not automatic.
 - You can treat a fork like a branch. It is really much much more than a branch but you _can_ treat your fork as a branch.
-- You can think of a fork as a "multi-branch", where you create your own branch off of every existing branch. (However, at this point, it is best not to think to deeply.).
+- You can think of a fork as a "multi-branch", where you create your own branch off of every existing branch. (However, at this point, it is best not to think too deeply.).
 
 Here are some typical setups based on forking:
 
@@ -124,7 +114,7 @@ Here are some typical setups based on forking:
 
 ### Gotcha with forks
 
-- The most common problem with forks is users immediately update an existing branch (e.g. master or dev/master) which makes it hard to later sync with the parent repository when the corresponding branch has diverged. Solution:
+- The most common problem with forks is users immediately update an existing branch (e.g. master, dev/master, or dev/gfdl) which makes it hard to later sync with the parent repository when the corresponding branch has diverged. Solution:
   - Create your own new branches when committing your own work into your fork.
 
 ### Creating and cloning a fork
@@ -167,7 +157,7 @@ Let's assume that you want to make changes to REPO-X (which could be one of MOM6
 
 Now that you have a fork of the repositories you can go ahead and make changes. How you organize development is up to you.
 
-__Always work on a branch__ - never commit changes to the `dev/master` branch or an existing unrelated branch.
+__Always work on a branch__ - never commit changes to the `master`, `dev/master`, or `dev/gfdl` branches or an existing unrelated branch.
 
 It is good practice to use a new branch for each individual project.
 
@@ -176,53 +166,67 @@ Read the [[Developers Guide|Developers-guide]] and [Branching and merging](http:
 
 ## Syncing a fork with the NOAA-GFDL repositories
 
-The following instructions assume that you are working from a fork of the master repositories **AND** all your own commits are on other branches (not on dev/master). For this we'll assume you have forked/cloned the MOM6-examples repository. Imagine that some changes are made to the main (upstream) NOAA-GFDL repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
+### Sync using with multiple remotes method
+
+The following instructions assume that you are working from a fork of the NOAA-GFDL repositories **AND** all your own commits are on other branches (not on master, dev/master or dev/gfdl). For this we'll assume you have forked/cloned the MOM6 (source code) repository. Imagine that some changes are made to the main (upstream) NOAA-GFDL repository that you would like to incorporate into your fork. You can do this, for example, with MOM-examples:
 
 1. Sync your dev/master with the parent dev/master
   ```bash
-  git remote add upstream git@github.com:NOAA-GFDL/MOM6-examples.git
+  git remote add upstream git@github.com:NOAA-GFDL/MOM6.git
   git checkout dev/master
   git pull upstream dev/master
   ```
+  You could replace dev/master with dev/gfdl if you are keeping up to date with the developer branch.
 
-2. If you want dev/master on your fork (on GitHub) to be uptodate
+2. If you want dev/master on your fork (on GitHub) to be up to date then do
   ```bash
   git push
   ```
 
-Note that `upstream` is a label of your choice. You could equally call it `GFDL` or `fred`, e.g. `git remote add GFDL git@github.com:NOAA-GFDL/MOM6-examples.git`. You only need to add a remote once per working directory.
+Note that `upstream` is a label of your choice. You could equally call it `GFDL` or `fred`, e.g. `git remote add GFDL git@github.com:NOAA-GFDL/MOM6.git`. You only need to add a remote once per working directory.
 
-As an alternative, you can forego adding a remote. Let's say you have commits on your own branch 'mybranch' and you've heard that the master repository has new commits that you really really need to use. We will blend, sync and merge in two steps.
+### Syncing using the single remote method
 
-1. Sync your dev/master with the parent dev/master
-  ```
-  git checkout dev/master
-  git pull https://github.com/NOAA-GFDL/MOM6-examples.git dev/master
-  git push
-  ```
-  This syncs `dev/master` on your fork of MOM6-examples with the NOAA-GFDL repository. If you set up a remote as above, the pull command could be `git pull upstream dev/master`.
+Some users find multiple remotes confusing. As an alternative, you can forego adding a remote. Let's say you have commits on your own branch 'mybranch' and you've heard that the master repository has new commits that you really really need to use. We will blend, sync and merge in two steps.
 
-2. Merge the new commits on dev/master into your branch
-  ```
-  git checkout mybranch
-  git merge dev/master
-  ```
-  If you have any conflicts then you will need to resolve them by editing the affected files files, `git add` those files and then `git commit` to finalize the merge. Hopefully, if you sync frequently enough, conflicts will be few and far between.
+Sync your dev/master with the parent dev/master:
+```
+git checkout dev/master
+git pull https://github.com/NOAA-GFDL/MOM6.git dev/master
+git push
+```
+  This syncs `dev/master` on your fork of MOM6 with the NOAA-GFDL repository. This is equivalent to `git pull upstream dev/master` in the multiple remote method above. Again, you can replace dev/master with dev/gfdl if you wish to stay up to date with the GFDL developers.
 
-  If you are happy with the merge then you can
-  ```
-  git push
-  ```
-  to push your branch up to GitHub for safe keeping.
+### Pulling the latest code into your branch
 
-In the above commands, you can replace `MOM6-examples` with `MOM6` to sync your forked repository of the MOM6 source code.
+If you have synced dev/master (or dev/gfdl) using one of the above methods you can now merge the new commits on dev/master into your branch with:
+```
+git checkout mybranch
+git merge dev/master
+```
+If you have any conflicts then you will need to resolve them by editing the affected files, `git add` those files and then `git commit` to finalize the merge. Hopefully, if you sync frequently enough, conflicts will be few and far between.
+
+If you are happy with the merge then you can
+```
+git push
+```
+to push your branch up to GitHub for safe keeping.
+
+You can mimic the single remote method and pull directly onto your branch without syncing dev/master or dev/gfdl by doing this:
+```
+git checkout mybranch
+git pull https://github.com/NOAA-GFDL/MOM6.git dev/master
+```
+which will fetch and merge commits in one step.
 
 ## Contributing changes to the NOAA-GFDL repository
 
-Once you have code ready to submit to the core developers to merge onto dev/master there's three things that need to be done:
+Once you have code ready to submit to the core developers to merge onto dev/gfdl there are three things that need to be done:
   1. Make sure your fork/branch has all the latest changes, see [[Syncing a fork with the NOAA-GFDL repositories|How-to-contribute#syncing-a-fork-with-the-NOAA-GFDL-repositories]].
   1. Run tests and make sure they pass, described below. _We will not consider code that does not compile or unnecessarily changes to existing configurations/solutions._
   1. Create a pull request, described below.
+
+Note that most contributions are to be made to dev/gfdl so that dev/master and master evolve more slowly.
 
 ### Testing
 
@@ -242,7 +246,7 @@ A pull request is a request to the upstream (NOAA-GFDL) github user/organisation
 
 2. Click the green icon, ![image alt text](images/compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create pull request".
 
-3. The next page shows you the change relative to where you start your branch on dev/master.
+3. The next page shows you the change relative to where you start your branch on dev/gfdl.
 
 4. Click ![image alt text](images/create_pull_request.png).
 
