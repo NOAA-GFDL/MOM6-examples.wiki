@@ -3,7 +3,7 @@
 This page will help you to get to the point of running some basic test cases using MOM6 and SIS2. If you have any problems please check the issues pages and see the [[FAQ]]. There are a few broad steps:
 
   1. [Downloading model source code and tools](#downloading-the-source-code-and-tools)
-  1. [Downloading input data](#downloading-input-data)
+  1. [Downloading input data](#downloading-input-data)F
   1. [Compiling the models](#compiling-the-models)
   1. [Running a test case](#running-a-test-case)
   1. [Checking your results](#checking-your-results)
@@ -290,7 +290,7 @@ cd ocean_only/double_gyre/
 mkdir -p RESTART
 mpirun -n 8 ../../build/intel/ocean_only/repro/MOM6
 ```
-The `mkdir -p RESTART` is needed so that the model can write out a restart state at the end of the test. Also you may need to replace "aprun" with the name of your MPI run executable. The smaller test cases, like double gyre, can be run on a single core with:
+The `mkdir -p RESTART` is needed so that the model can write out a restart state at the end of the test. Also you may need to replace "mpirun" with the name of your MPI run executable. The smaller test cases, like double gyre, can be run on a single core with:
 
 ```
 cd ocean_only/double_gyre/
@@ -318,9 +318,9 @@ to get a session with 480 (15x32) processors for 2 hours.  Note: may need to dro
 
 Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `aprun` should be on `/lustre/f1`, which is why we suggest working on the /lustre file-system when setting up MOM6.
 
-## Checking your results
+## Checking and examining your results
 
-Once you have run the test case you will get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
+Once you have run the test case you will get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``mpirun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
 
 The numerical results will depend on the specifics of your platform (chip, operating system, compiler vendor, versions, etc.) and so "bit for bit" reproducing the results obtained on GFDL platforms is not guaranteed. Some basics are expected for the checked-in experiments:
 - The generated output documenting parameters and configuration (MOM_parameter_doc.*) should be indentical (except for choices of processor layout).
@@ -337,8 +337,8 @@ To look at netCDF output, you might need to combine the netcdf files, if you ran
 module load fre
 mppnccombine <fname>.nc
 ```
-where "\<fname\>" is the root for the files to be combined.
+where "\<fname\>" is the root for the files to be combined. If you do not have access to the mppnccombine command then you can find the source code for the tool at https://github.com/NOAA-GFDL/FRE-NCtools.
 
-If you do not have access to the mppnccombine command then you can find the source code for the tool at https://github.com/NOAA-GFDL/FRE-NCtools.
+The content of the netcdf files is controlled by the model input file `diag_table`. See [Diagnostics](http://mom6.readthedocs.io/en/latest/api/generated/pages/Diagnostics.html) from the [MOM6 documentation](http://mom6.readthedocs.io/). You will need a netcdf browser (such as ncview) or the appropriate netcdf libraries within your analysis software (e.g. scipy.io.netcdf or netCDF4 for python).
 
 See [[Running and changing the "benchmark" test|Tutorials#running-and-changing-the-benchmark-test]] for another example of running an ocean-only model and how to change the configuration.
