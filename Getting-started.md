@@ -288,7 +288,7 @@ How a test is run depends a lot on your platform. On most systems you'll need to
 ```
 cd ocean_only/double_gyre/
 mkdir -p RESTART
-aprun -n 8 ../../build/intel/ocean_only/repro/MOM6
+mpirun -n 8 ../../build/intel/ocean_only/repro/MOM6
 ```
 The `mkdir -p RESTART` is needed so that the model can write out a restart state at the end of the test. Also you may need to replace "aprun" with the name of your MPI run executable. The smaller test cases, like double gyre, can be run on a single core with:
 
@@ -304,6 +304,7 @@ On _gaea_ you will be logged into a front-end node on which you compiled. The mo
 * Front-end nodes - can see `/home` and `/lustre/f1`. Use for editing, compiling and submitting jobs.
 * Batch nodes - can see `/home` and `/lustre/f1`. Use for launching the executable with `aprun`.
 * Compute nodes - can only see `/lustre/f1`.
+* Use `aprun` instead of `mpirun`.
 
 To run the model interactively you can obtain an interactive session on a batch node with (for example):
 ```
@@ -321,7 +322,11 @@ Although this shell can see /home the executable will not be able to. Therefore 
 
 Once you have run the test case you will get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``aprun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
 
-You can check your results by comparing the newly generated `ocean.stats` file to an existing one:
+The numerical results will depend on the specifics of your platform (chip, operating system, compiler vendor, versions, etc.) and so "bit for bit" reproducing the results obtained on GFDL platforms is not guaranteed. Some basics are expected for the checked-in experiments:
+- The generated output documenting parameters and configuration (MOM_parameter_doc.*) should be indentical (except for choices of processor layout).
+- The absence of any `U_velocity_truncations` or `V_velocity_truncations` files, which if present indicate numerical instabilities.
+
+If you want an example of regression files used by GFDL for testing, you can look in a [demonstration regression repository](https://github.com/adcroft/Gaea-stats-MOM6-examples). If you clone this regressions repository, or better yet, maintain one of your own for you platform, then you could check your results by comparing the newly generated `ocean.stats` file to the committed one:
 ```
 diff ocean.stats ocean.stats.intel
 ```
@@ -334,6 +339,6 @@ mppnccombine <fname>.nc
 ```
 where "\<fname\>" is the root for the files to be combined.
 
-If you do not have access to the mppnccombine command then you can search for it on the Internet, download it and compile.
+If you do not have access to the mppnccombine command then you can find the source code for the tool at https://github.com/NOAA-GFDL/FRE-NCtools.
 
 See [[Running and changing the "benchmark" test|Tutorials#running-and-changing-the-benchmark-test]] for another example of running an ocean-only model and how to change the configuration.
