@@ -6,7 +6,7 @@ This page will help you to get to the point of running some basic test cases usi
   1. [Downloading input data](#downloading-input-data)F
   1. [Compiling the models](#compiling-the-models)
   1. [Running a test case](#running-a-test-case)
-  1. [Checking your results](#checking-your-results)
+  1. [Checking your results](#checking-and-examining-your-results)
 
 ## Downloading the source code and tools
 
