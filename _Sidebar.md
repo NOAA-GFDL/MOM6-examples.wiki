@@ -8,7 +8,7 @@
 * [[Download data|Getting-started#downloading-input-data]]
 * [[Compile|Getting-started#compiling-the-models]]
 * [[Run|Getting-started#running-a-test-case]]
-* [[Check|Getting-started#checking-your-results]]
+* [[Check|Getting-started#checking-and-examining-your-results]]
 
 **[[Tutorials]]**
 
