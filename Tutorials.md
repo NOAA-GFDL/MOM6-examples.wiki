@@ -1,5 +1,27 @@
 # Tutorials
 
+## Explanatory Jupyter notebooks
+
+The following jupyter notebooks (formerly IPython) illustrate some analysis of MOM6 output with explanation. You can peruse the notebooks on GitHub by navigating through [MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/tree/dev/gfdl).
+
+You can also run the notebooks interactively yourself. You will need jupyter installed (we recommend using conda to obtain and manage python):
+```bash
+cd MOM6-examples/
+jupyter notebook
+```
+And then open the URL posted in the output (if it doesn't open automatically).
+
+| Notebook title | Location | Notes |
+| -------------- | -------- | ----- |
+| [Visualizing and animating sea surface height](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/double_gyre/Visualizing%20and%20animating%20sea-surface%20height.ipynb) | [MOM6-examples/ocean_only/double_gyre/](https://github.com/NOAA-GFDL/MOM6-examples/tree/dev/gfdl/ocean_only/double_gyre) | gist of notebook with [images](https://gist.github.com/adcroft/2a2b91d66625fd534372) |
+| [Understanding native output](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/flow_downslope/Understanding%20native%20output%20data%20from%20MOM6.ipynb) | [MOM6-examples/ocean_only/flow_downslope/](https://github.com/NOAA-GFDL/MOM6-examples/tree/dev/gfdl/ocean_only/flow_downslope) | gist of notebook with [images](https://gist.github.com/adcroft/dde8d3fafd77d0caaa5613e64f1d7eff) |
+| Cheat sheet for using a Mosaic grid | [gist.github.com](https://gist.github.com/adcroft/c1e207024fe1189b43dddc5f1fe7dd6c) | |
+| Hydrographic section through Gibraltar Straits | [gist.github.com](https://gist.github.com/adcroft/47ee2517303105150442) | Uses some climate model output |
+| [Surface flux budgets](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/global_ALE/z/Surface%20flux%20analysis.ipynb) in ocean-only mode | [MOM6-examples/ocean_only/global_ALE/z/](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/global_ALE/z/) | Illustrates ways to combine surface flux diagnostics |
+| [Surface flux budgets](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ice_ocean_SIS/GOLD_SIS/Surface%20flux%20analysis.ipynb) in ice-ocean mode | [MOM6-examples/ice_ocean_SIS/GOLD_SIS/](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ice_ocean_SIS/GOLD_SIS/) | Illustrates ways to combine surface flux diagnostics |
+| [Choke point transports in OM4](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ice_ocean_SIS2/OM4_025/OM4_Sections_Transport.ipynb) | [MOM6-examples/ice_ocean_SIS2/OM4_025/](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ice_ocean_SIS2) | From early in OM4 development |
+| [Single column physics comparison](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/single_column/single%20column%20comparison.ipynb) | [MOM6-examples/ocean_only/single_column/](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/single_column/) | Compares three boundary layer schemes for a BATS profile |
+
 ## Anatomy of an example directory
 
 The directories corresponding to individual examples follow a common pattern of contents. Examples that have no binary input data typically look like:
@@ -13,10 +35,7 @@ MOM6-examples/ocean_only/benchmark/
 |-- MOM_override
 |-- MOM_parameter_doc.all
 |-- MOM_parameter_doc.layout
-|-- MOM_parameter_doc.short
-|-- ocean.stats.gnu
-|-- ocean.stats.intel
-`-- ocean.stats.pgi
+`-- MOM_parameter_doc.short
 ```
 Of the above, only some files are read by the model while the rest are written. We record them in order version control the experiment as a whole, and to regression test the code.
 
@@ -29,8 +48,8 @@ Of the above, only some files are read by the model while the rest are written. 
 | MOM_parameter_doc.all | OUT | Records **all** the run-time parameters that are not associated with the parallelization. |
 | MOM_parameter_doc.short | OUT | Records all the **non-default** run-time parameters that are not associated with the parallelization. |
 | MOM_parameter_doc.layout | OUT | Records all the run-time parameters that are associated with the parallelization. These parameters are computational and do not affect the numerical solution. |
-| ocean.stats.* | OUT | are ascii files with a few key statistics/metrics used for bitwise regression testing by the core-MOM6 team. |
 | available_diags | OUT | a list of available diagnostics. |
+| ocean.stats.* | OUT | are ascii files with a few key statistics/metrics used for bitwise regression testing by the core-MOM6 team. These files are version controlled in a separate "regressions" repository that is platform specific. |
 
 When you run the models you will so other files appear:
 - *.nc - Most diagnostics will be in netcdf files named in `diag_table`. There are a few others that are written to files such as "ocean_geometry.nc", "timestats.nc", "MOM_IC.nc", which are controlled by MOM6 rather than through the diagnostics manager.
