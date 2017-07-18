@@ -29,9 +29,9 @@
 **[[Developer's Guide|Developers-guide]]**
 
 * [Obtaining other components](Obtaining-other-components-for-coupled-models)
-* [[Workflow|Developers-guide#workflow]]
 * [[Creating your own repository|Create-your-own-repository-of-experiments]]
-* [Policies](Developers-guide#policies)
+* [[Version control with git|Developers-guide#version-control-with-git]]
+* [[Policies|Developers-guide#policies]]
 
 **[[Technical Documentation]]**
 
