@@ -12,6 +12,10 @@
 
 **[[Tutorials]]**
 
+* [[Jupyter notebooks|Tutorials#explanatory-jupyter-notebooks]]
+* [[Anatomy of run directory|Tutorials#anatomy-of-an-example-directory]]
+* [[Modifying an example|Tutorials#running-and-changing-the-benchmark-test]]
+
 **[[How to Contribute]]**
 
 * [[Updating this wiki|How-to-contribute#how-to-update-this-wiki]]
