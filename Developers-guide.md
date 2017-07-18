@@ -4,26 +4,43 @@ This guide mainly was originally written for developers who have write access to
 
 ## Contents
 
-1. [Workspace setup](#workspace-setup)
-1. [git status and fetch](#git-status-and-fetch)
-1. [Your branch is behind and can be fast-forwarded - git pull](#your-branch-is-behind-and-can-be-fast-forwarded---git-pull)
-1. [Creating a branch](#creating-a-branch)
-1. [Your branch is ahead - git push](#your-branch-is-ahead---git-push)
-1. [Your branch has diverged - git pull --rebase](#your-branch-has-diverged---git-pull---rebase)
-1. [Sub-module has modified content](#sub-module-has-modified-content)
-1. [Sub-module has new commits](#sub-module-has-new-commits)
-1. [Useful git commands](#useful-git-commands)
+1. [Initial workspace setup](#initial-workspace-setup)
+1. [Version control with git](#version-control-with-git)
+   1. [git status and fetch](#git-status-and-fetch)
+   1. [Your branch is behind and can be fast-forwarded - git pull](#your-branch-is-behind-and-can-be-fast-forwarded---git-pull)
+   1. [Creating a branch](#creating-a-branch)
+   1. [Your branch is ahead - git push](#your-branch-is-ahead---git-push)
+   1. [Your branch has diverged - git pull --rebase](#your-branch-has-diverged---git-pull---rebase)
+   1. [Sub-module has modified content](#sub-module-has-modified-content)
+   1. [Sub-module has new commits](#sub-module-has-new-commits)
+   1. [Useful git commands](#useful-git-commands)
 1. [Commit procedure for MOM6 and MOM6-examples](#commit-procedure-for-mom6-and-mom6-examples)
-1. [Debugging processor non-reproducibility issues](#debugging-processor-non-reproducibility-issues)
-1. [Symmetric and tri-polar checking](#symmetric-and-tri-polar-checking)
-1. [Concerning bitwise reproduction of simulations](#concerning-bitwise-reproduction-of-simulations)
+   1. [Evaluating a pull request via the gitlab pipeine](#evaluating-a-pull-request-via-the-gitlab-pipeline-core-developers-only)
+   1. [Handling a pull request manually](#handling-a-github-pull-request-manually)
+   1. [Updating MOM6-examples](#add-new-version-of-mom6-and-new-output-in-mom6-examples)
+1. [Debugging](#debugging)
+   1. [Debugging processor non-reproducibility issues](#debugging-processor-non-reproducibility-issues)
+   1. [Symmetric and tri-polar checking](#symmetric-and-tri-polar-checking)
+   1. [Concerning bitwise reproduction of simulations](#concerning-bitwise-reproduction-of-simulations)
 1. [Policies](#policies)
 
 ***
 
-### Workspace setup
+## Initial workspace setup
 
-Once you have downloaded all repositories using the instructions in "[[How to contribute]]" you will probably want to edit code in the sub-modules. Since sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
+### Update remote urls
+
+Each submodule of MOM6-examples is committed with a `https` protocol pointing to a NOAA-GFDL repository. For any submodule that you plan to edit change the remote to point to your fork, e.g.:
+```bash
+cd MOM6-examples/src/MOM6/
+git remote set-url origin git@github.com:<github_account>/MOM6.git
+```
+
+This setup allows you to push to your fork of github. See "[[Syncing a fork|How-to-contribute#syncing-using-the-single-remote-method]]" for more info.
+
+### Checkout dev/gfdl
+
+Since sub-modules have specific versions checked out, after your initial recursive clone you will need to checkout the latest branch instead. Type:
 
 ```
 (cd src/MOM6; git checkout dev/gfdl)
@@ -31,11 +48,15 @@ Once you have downloaded all repositories using the instructions in "[[How to co
 ```
 Sometimes, a `git status` in MOM6-examples will reveal that nothing appears to have changed. That is because the HEAD of dev/master on all repositories are in sync and consistent with those recorded in MOM6-examples. If you ever issue a `git submodule update` then the submodule(s) will be reset to the appropriate detached state.
 
-Switching to dev/gfdl gets you to the latest version of code/configurations. You should not make changes on this branch but create a new branch here.
+Switching to dev/gfdl gets you to the latest version of code/configurations. You should not make changes on this branch but create a new branch from here. See "[Creating a branch](#creating-a-branch)" for more.
 
 ## Version control with git
 
 There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
+
+git has many features that make it a very popular version control system. Unlike CVS, used for earlier versions of GFDL models, git versions the entire source tree as one entity, not on a file by file basis. A single commit may contain changes to many files and submodules which allows interfaces to evolve consistently.
+
+git is also distributed which allows peer-to-peer exchanges without going through a central server. To share code updates with collaborate at the next desk you do not need to push your changes via the original NOAA-GFDL repositories.
 
 ### git status and fetch
 
@@ -251,38 +272,174 @@ Here are a few git commands:
 - `git submodule update src/SIS2` to update just the submodule SIS2.  
 
 
-### Commit procedure for MOM6 and MOM6 examples
+## Commit procedure for MOM6 and MOM6 examples
 
 This section illustrates how to make coordinate commits between two repositories, namely MOM6-examples and the sub-module MOM6. The same applies to the sub-module SIS2. This is a step needed when changes in MOM6 invoke changes in MOM6-examples and the merge process cannot be handled by the GitHub web interface.
 
 The usual workflow for code development is:
-  1. Develop and test code
-  2. Commit code changes to MOM6
-  3. Add new version of MOM6 and new output in MOM6-examples
+  1. [Develop and test code](#1-develop-and-test-code)
+  2. [Commit code changes to MOM6](#2-commit-code-changes-to-mom6)
+  3. [Submit a pull request](#3-submit-a-pull-request)
 
 #### 1. Develop and test code
 
-  This typically involves editing source code, compiling with all compilers, running tests with all executables and checking answers.
+This typically involves editing source code, compiling with all compilers, running tests with all executables and checking answers.
 
-  Rules for commiting to dev/gfdl are in section [Policies for dev/master](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
+Rules for commiting to dev/gfdl are in section [Policies for dev/master](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
   1. each commit compiles without errors using all sanctioned compilers.
   1. regression tests pass with all the sanctioned compilers.
   1. commits are logged following the commit logging guidelines.
 
+Steps involved are usually:
+  1. on dev/gfdl, update to latest code:
+      ```bash
+      git checkout dev/gfdl
+      git pull https://github.com/NOAA-GFDL/MOM6.git dev/gfdl
+      ```
+  2. create a feature branch
+      `git checkout -b new_branch`
+  3. edit code
+  4. compile
+  5. run tests
+  6. check model output
+  7. debug and iterate through steps 4-6.
+
 #### 2. Commit code changes to MOM6
 
-  Commit to the MOM6 first (or the relevant sub-module) so that the new commit hash of MOM6 can be recorded with any associated changes in MOM6-examples.
+Commit to the MOM6 first (or the relevant sub-module) so that the new commit hash of MOM6 can be recorded with any associated changes in MOM6-examples.
   ```
 cd src/MOM6
 git add file1 [file2] ...
 git commit
-git push
+git push new_branch
 ```
-Should there be any updates on GitHub before the `git push` then the testing procedure in 1. should be revisited. The `git push` is not immediately necessary but it will be required before a `git push` of MOM6-examples so you might as well do "push MOM6" now. Besides, the longer you leave it, the more likely you'll have to update and merge.
+Because you are working on a feature branch they should not be any conflicts with GitHub.
 
-#### 3. Add new version of MOM6 and new answers in MOM6-examples
+If you are happy with your branch then [submit a pull request](#3.-submitting-a-github-pull-request)
 
-If you `cd` up to MOM6-examples, a `git status` will now show that MOM6 has "(new commits)", e.g.:
+#### 3. Submit a pull request
+
+When you have code ready to submit to the core developers to merge onto dev/gfdl you should make a "pull request". This is managed via the github website.
+
+1. Navigate to the relevant branch on your fork (either via the branch tab or the pull down menu in the commits tab).
+
+2. Click the green icon, ![image alt text](images/compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create pull request".
+
+3. The next page shows you the change relative to where you start your branch on dev/master.
+
+4. Click ![image alt text](images/create_pull_request.png).
+
+5. Fill out a descriptive but succinct title
+
+6. In the comment box, please summarize all the commits involved and explain or justify the code changes.
+
+7. Then click ![image alt text](images/send_pull_request.png) and you are done.
+
+
+### Evaluating a pull request via the gitlab pipeline (core developers only)
+
+Pull requests should be handled expediently to avoid stale code developing conflicts. Conflicts mean more work. Pull requests are sent out as notifications (emails and message on the website) but can be found in the right-side column of icons: ![image alt text](images/pull_requests.png).
+
+It is recommended to have a separate working directory for triggering tests on the pipeline. This avoids disrupting your development workflow.
+
+#### 1. Setup
+
+You will need two remotes, one for NOAA-GFDL/MOM6 and the other for the gitlab pipeline repository:
+
+```bash
+git clone https://github.com/NOAA-GFDL/MOM6.git MOM6
+git remote add gitlab git@gitlab.gfdl.noaa.gov:ogrp/MOM6.git
+```
+you will also need to edit a line in MOM6/.git/config so that the origin section reads:
+```
+[remote "origin"]
+        url = https://github.com/NOAA-GFDL/MOM6.git
+        fetch = +refs/heads/*:refs/remotes/origin/*
+        fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
+```
+
+#### 2. Review code
+
+In a browser, go to the individual pull request under https://github.com/NOAA-GFDL/MOM6-examples/pulls .
+
+There are three tabs: "Conversation", "Commits", and "Files changed". Examine all three.
+
+Feedback and reviews are submitted under the "Files changed" tab by clicking "Review changes". 
+
+#### 3. Trigger a test
+
+Assign the pull request to your self on GitHub to indicate that the request is being evaluated.
+
+To trigger a test, fetch the pull request from github and then push it as a branch to gitlab. A typical session looks like:
+
+```
+.../MOM6> git fetch
+remote: Counting objects: 6, done.
+remote: Total 6 (delta 5), reused 6 (delta 5), pack-reused 0
+Unpacking objects: 100% (6/6), done.
+From github.com:NOAA-GFDL/MOM6
+ * [new ref]         refs/pull/551/head -> origin/pr/551
+
+.../MOM6> git checkout pr/551
+Branch pr/551 set up to track remote branch pr/551 from origin.
+Switched to a new branch 'pr/551'
+
+.../MOM6> git push gitlab pr/551
+Counting objects: 13, done.
+Delta compression using up to 48 threads.
+Compressing objects: 100% (13/13), done.
+Writing objects: 100% (13/13), 1.62 KiB | 0 bytes/s, done.
+Total 13 (delta 10), reused 0 (delta 0)
+To gitlab.gfdl.noaa.gov:ogrp/MOM6.git
+ * [new branch]      pr/551 -> pr/551
+```
+
+You can monitor the test at https://gitlab.gfdl.noaa.gov/ogrp/MOM6/pipelines.
+
+#### 4. Report results and merge
+
+In a browser, go to the individual pull request page under https://github.com/NOAA-GFDL/MOM6/pulls .
+
+If the pull request failed tests, report the results in the comment box under the "Conversations" tab.
+
+If the pull request passed tests _AND_ is being accepted, click ![Merge pull request](images/merge_pull_request.png) under the "Conversations" tab" and report the results there.
+
+### Handling a GitHub pull request manually
+
+If there are expected to be changes in model output (documentation or results) then updates to MOM6-examples and the regressions repository should be handled simultaneously which is best managed by hand.
+
+This section assumes you are prepared to meet the dev/master requirements for testing, described in [Policies for dev/gfdl](https://github.com/adcroft/MOM6-examples/wiki/MOM6-repository-policies/_edit#policies-for-devgfdl).
+
+The workflow to handle a pull request is as follows but GitHub provides command-line instructions within the "Conversation view" for each pull request:
+
+1. Assign the request to yourself by clicking "Assignee" and then your <github_account> id.
+
+2. Click the blue words command line which will expand the commands you will use to obtain the code. Something like
+
+```
+git fetch origin
+git checkout -b user-aja-stuff origin/user-aja-stuff
+git merge dev/master
+```
+
+What this does is checkout the branch user/aja/stuff and then makes sure it is up to date with dev/master by merging in the latest code.
+
+3. Compile and run the tests as if you were [testing a mod on dev/master](#policies-for-devmaster).
+
+4. If everything passes muster, you should now merge back onto dev/master with:
+```
+git checkout dev/master
+git merge --no-ff user-aja-stuff
+```
+5. The last step is to push your changes to github. There is a choice here:
+
+    1. You can simply issue `git push origin dev/master`. The pull request should now appear as "closed" on the web-site.
+    2. OR, if there were no conflicts and the web-page has the icon ![Merge pull request](images/merge_pull_request.png) you can complete the merge via the web. This latter option has one advantage which is that you can annotate the handling of the request ie. write comments whilst closing the request.
+
+### Add new version of MOM6 and new output in MOM6-examples
+
+Some commits to MOM6 change output stored in MOM6-examples. These commits should be handled manually as above.
+If you `cd` up to MOM6-examples, a `git status` will now show something like:
 > ```
 > > git status
 > # On branch dev/gfdl
@@ -321,8 +478,9 @@ git commit
 git push
 ```
 
+## Debugging
 
-## Debugging processor non-reproducibility issues
+### Debugging processor non-reproducibility issues
 
 Answers should not change, to the bit, when changing processor counts or layouts.  Within the MOM6 code, there is a tool available to help resolve problems when answers do change (processor non-reproducibility). Namely, set the run-time flag DEBUG=True, in which case MOM6 will write out a series of checksums to std_err, along with informative messages about which fields are being checked. This output is independent of processor count, provided the solutions themselves are the same. So to debug a processor non-reproducibility issue, do two short runs with different PE counts (say, 32 and 31), and look for the first point in the code where the output differs. Grep through the code to see where the first differing call can be found.  This method thus helps to isolate where in the code the processor non-reproducibility issue occurs.
 
@@ -367,6 +525,9 @@ Different machines use algorithms for floating point operations. For example, th
 
 However, in an ocean model, we are dealing with nonlinear (often chaotic) systems of equations with discrete logical branches, and we are often interested in tests that run long enough to ensure that even subtle differences in macroscopic metrics will be detected. We therefore do not expect differences that arise in the last significant bits will stay there, nor that solutions that differ even at leading order after a while are necessarily wrong. This is why our testing has emphasized bitwise identical reproduction of answers on whatever machines and compilers will actually be used.
 
+***
+
+Comment: The testing procedure is time consuming and not easy to replicate without significant computational resources. The whole testing procedure takes approximately 15-30 minutes and involves running over a hundred tests with half a dozen executables. The core developers have each independently developed their own method of running these tests. It is not uncommon for the different methods to disagree, which has inevitably led us to uncovering subtle bugs. The gitlab pipeline is more extensive yet and is a superset of the tests that the core developers run manually.
 
 
 ## Policies
