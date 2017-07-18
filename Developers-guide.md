@@ -360,7 +360,7 @@ you will also need to edit a line in MOM6/.git/config so that the origin section
 
 #### 2. Review code
 
-In a browser, go to the individual pull request under https://github.com/NOAA-GFDL/MOM6-examples/pulls .
+In a browser, go to the individual pull request under https://github.com/NOAA-GFDL/MOM6/pulls .
 
 There are three tabs: "Conversation", "Commits", and "Files changed". Examine all three.
 
