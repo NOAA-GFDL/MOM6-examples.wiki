@@ -1,13 +1,14 @@
-
 # Technical Documentation
 
-### Model configuration
+## Generated documentation
 
-- [The runtime parameter system](https://github.com/NOAA-GFDL/MOM6/wiki/MOM6-run-time-parameter-system)
+- [Runtime parameter system](http://mom6.readthedocs.io/en/latest/api/generated/pages/Runtime_parameter_system.html)
+- [Diagnostics](http://mom6.readthedocs.io/en/latest/api/generated/pages/Diagnostics.html)
 
 ### Source code documentation
 
-- The [source code documentation](http://noaa-gfdl.github.io/MOM6/APIs/) is automatically generated using doxygen.
+- [API reference](http://mom6.readthedocs.io/en/latest/api/modules.html) (Hosted on readthedocs)
+   - Doxygen formatted [API reference](http://noaa-gfdl.github.io/MOM6/APIs/) is updated less frequently.
 - How to [use doxygen with MOM6](https://github.com/NOAA-GFDL/MOM6/wiki/Doxygen), and generate html locally.
 
 ### Feature documents
