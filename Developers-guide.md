@@ -1,8 +1,29 @@
 # Developers Guide
 
-This guide mainly applies to developers who have write access to the https://github.com/NOAA-GFDL repositories. These developers should follow specific conventions or policies regarding branching and merging. Even if you don't have write access to the NOAA-GFDL/* repositories the material on this page may be useful for understanding and organising your development process.
+This guide mainly was originally written for developers who have write access to the https://github.com/NOAA-GFDL repositories. However, the guide now applies for all developers and should be useful for anyone using or contributing to MOM6. Even core-developers now use Github forks for submitting their work.
 
-Once you have downloaded all repositories using the instructions in "[[how to contribute]]" you will probably want to edit code in the sub-modules. Since sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
+## Contents
+
+1. [Workspace setup](#workspace-setup)
+1. [git status and fetch](#git-status-and-fetch)
+1. [Your branch is behind and can be fast-forwarded - git pull](#your-branch-is-behind-and-can-be-fast-forwarded---git-pull)
+1. [Creating a branch](#creating-a-branch)
+1. [Your branch is ahead - git push](#your-branch-is-ahead---git-push)
+1. [Your branch has diverged - git pull --rebase](#your-branch-has-diverged---git-pull---rebase)
+1. [Sub-module has modified content](#sub-module-has-modified-content)
+1. [Sub-module has new commits](#sub-module-has-new-commits)
+1. [Useful git commands](#useful-git-commands)
+1. [Commit procedure for MOM6 and MOM6-examples](#commit-procedure-for-mom6-and-mom6-examples)
+1. [Debugging processor non-reproducibility issues](#debugging-processor-non-reproducibility-issues)
+1. [Symmetric and tri-polar checking](#symmetric-and-tri-polar-checking)
+1. [Concerning bitwise reproduction of simulations](#concerning-bitwise-reproduction-of-simulations)
+1. [Policies](#policies)
+
+***
+
+### Workspace setup
+
+Once you have downloaded all repositories using the instructions in "[[How to contribute]]" you will probably want to edit code in the sub-modules. Since sub-modules have specific versions checked out, you will need to checkout a branch instead. Type:
 
 ```
 (cd src/MOM6; git checkout dev/gfdl)
@@ -301,7 +322,7 @@ git push
 ```
 
 
-## MOM6 debugging processor non-reproducibility issues
+## Debugging processor non-reproducibility issues
 
 Answers should not change, to the bit, when changing processor counts or layouts.  Within the MOM6 code, there is a tool available to help resolve problems when answers do change (processor non-reproducibility). Namely, set the run-time flag DEBUG=True, in which case MOM6 will write out a series of checksums to std_err, along with informative messages about which fields are being checked. This output is independent of processor count, provided the solutions themselves are the same. So to debug a processor non-reproducibility issue, do two short runs with different PE counts (say, 32 and 31), and look for the first point in the code where the output differs. Grep through the code to see where the first differing call can be found.  This method thus helps to isolate where in the code the processor non-reproducibility issue occurs.
 
