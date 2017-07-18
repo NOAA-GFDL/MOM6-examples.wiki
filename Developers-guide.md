@@ -12,7 +12,7 @@ Sometimes, a `git status` in MOM6-examples will reveal that nothing appears to h
 
 Switching to dev/gfdl gets you to the latest version of code/configurations. You should not make changes on this branch but create a new branch here.
 
-## Workflow
+## Version control with git
 
 There are many combinations of operations a developer might have to enact which in combination can be made more succinct than follows. Here, we have atomized some operations into self-contained steps from which a developer can build more sophisticated operations.
 
