@@ -500,7 +500,7 @@ Before steps fluxes%taux
 Before steps fluxes%tauy
 > h-point: c=   2811355 Before steps fluxes%ustar
 ```
-Here, taux and tauy have halo updates while ustar does not.
+Here, taux and tauy have halo checksums while ustar does not. The "c=" value refers to the checksum of the computational domain. The "sw=" is the checksum of the array offset in the "south west" direction so that part of the halo is checksummed. Similarly for "se=", "nw=" and "ne=". Basic statistics are also written out but using only the computational domain so that the values are globally meaningful.
 
 ### Symmetric and tri-polar checking
 
