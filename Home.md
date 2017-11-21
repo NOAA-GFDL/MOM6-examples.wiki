@@ -2,7 +2,7 @@ Welcome to **MOM6** - a next-generation open-source ocean model that combines th
 
 ## Quick navigation
 
-| [[About MOM6|About-MOM6]]  | [[Getting Started|Getting-started]] | [[Tutorials|Tutorials]] | [[Developers Guide|Developers-guide]] | [[Technical Documentation|Technical-documentation]] |
+| [[About MOM6\|About-MOM6]]  | [[Getting Started\|Getting-started]] | [[Tutorials\|Tutorials]] | [[Developers Guide\|Developers-guide]] | [[Technical Documentation\|Technical-documentation]] |
 |:-------------------:|:-------------:|:-------------------:|:-------------------:|:----------------:|
 | [[/images/help.png]] | [[images/tools.png]] |[[images/light_bulb.png]] |[[images/users.png]] | [[images/database.png]] |
 | Introducing MOM6 - background and overview. | A step-by-step guide to building and running MOM6. | Explore the test cases. | About the community and how to contribute. | Detailed technical documentation and related publications. |
