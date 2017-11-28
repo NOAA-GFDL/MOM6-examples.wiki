@@ -46,7 +46,7 @@ Since sub-modules have specific versions checked out, after your initial recursi
 (cd src/MOM6; git checkout dev/gfdl)
 (cd src/SIS2; git checkout dev/gfdl)
 ```
-Sometimes, a `git status` in MOM6-examples will reveal that nothing appears to have changed. That is because the HEAD of dev/master on all repositories are in sync and consistent with those recorded in MOM6-examples. If you ever issue a `git submodule update` then the submodule(s) will be reset to the appropriate detached state.
+Sometimes, a `git status` in MOM6-examples will reveal that nothing appears to have changed. That is because the HEAD of dev/gfdl on all repositories are in sync and consistent with those recorded in MOM6-examples. If you ever issue a `git submodule update` then the submodule(s) will be reset to the appropriate detached state.
 
 Switching to dev/gfdl gets you to the latest version of code/configurations. You should not make changes on this branch but create a new branch from here. See "[Creating a branch](#creating-a-branch)" for more.
 
@@ -86,7 +86,7 @@ From github.com:NOAA-GFDL/MOM6
 which means there are new commits on the server. A subsequent `git status` will show:
 ```
 On branch dev/gfdl
-Your branch is behind 'origin/dev/master' by 20 commits, and can be fast-forwarded.
+Your branch is behind 'origin/dev/gfdl' by 20 commits, and can be fast-forwarded.
   (use "git pull" to update your local branch)
 
 nothing to commit, working directory clean
@@ -131,13 +131,12 @@ Thereafter, when you are on your branch, a simple `git push` will push to the co
 
 #### When and where to branch
 
-MOM6-examples, MOM6 and SIS2 all have correspond master, dev/master and dev/gfdl branches. However, it is not necessary to create a feature branch in MOM6-examples for the corresponding MOM6 feature branch.
+MOM6-examples, MOM6 and SIS2 all have corresponding master, dev/master and dev/gfdl branches. However, it is not always necessary to create a feature branch in MOM6-examples for the corresponding MOM6 feature branch.
 * If your explicit changes are only in `src/MOM6/` then make the branch within `src/MOM6/` and the [pull request for MOM6](https://github.com/NOAA-GFDL/MOM6/pulls).
   - if there are implied changes (e.g. changes answers or parameter documentation in MOM6-examples) then a branch in MOM6-examples is also needed only if the changes are not automatic (i.e. some manual changes to inputs are required). We will see those changes in MOM6-examples and apply the update there when we evaluate the MOM6 pull request.
 * If your explicit changes are only in `src/SIS2/` then make the branch within `src/SIS2/` and the [pull request for SIS2](https://github.com/NOAA-GFDL/SIS2/pulls).
 * If your explicit changes are only in `MOM6-examples/` (e.g. in `tools/` or `ocean_only/`) then make the branch within `MOM6-examples/` and the [pull request for MOM6-examples](https://github.com/NOAA-GFDL/MOM6/pulls).
 * If you have explicit change in both `MOM6-examples/` and `src/MOM6` (or other sub-module) then we need the same branch made in both. This is the only circumstance where two pull requests would be needed - this is uncommon.
-
 
 ### Your branch is ahead - git push
 
@@ -182,7 +181,7 @@ If you issue `git pull` this will merge your 3 commits with the servers 2 commit
 
 which you should leave unchanged and save. You can optionally add annotations for the merge (be sure to leave the second line blank).
 
-If there are conflicts during the merge, you should resolve the conflicts and create commits following [[the commit procedure for MOM6 and MOM6-examples|Developers-guide#the-commit-procedure-for-MOM6-and-MOM6-examples]].
+If there are conflicts during the merge, you should resolve the conflicts and create commits following the [commit procedure for MOM6 and MOM6-examples](#commit-procedure-for-mom6-and-mom6-examples).
 
 #### `git pull --rebase` (try to avoid a merge)
 
@@ -217,7 +216,7 @@ You will need to either resolve the conflicts or "abort" and try a merge as show
 If a `git status` shows that MOM6 (or another sub-module) has "modified content" or "untracked content" then it means you have local edits in that directory, e.g.
 > ```csh
 > % git status
-> # On branch dev/master
+> # On branch dev/gfdl
 > # Changes not staged for commit:
 > #   (use "git add/rm <file>..." to update what will be committed)
 > #   (use "git checkout -- <file>..." to discard changes in working directory)
@@ -285,7 +284,7 @@ The usual workflow for code development is:
 
 This typically involves editing source code, compiling with all compilers, running tests with all executables and checking answers.
 
-Rules for commiting to dev/gfdl are in section [Policies for dev/master](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#policies-for-devmaster) but the highlights are:
+Rules for commiting to dev/gfdl are in section [Policies for dev/gfdl](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#policies-for-devgfdl) but the highlights are:
   1. each commit compiles without errors using all sanctioned compilers.
   1. regression tests pass with all the sanctioned compilers.
   1. commits are logged following the commit logging guidelines.
@@ -315,7 +314,7 @@ git push new_branch
 ```
 Because you are working on a feature branch they should not be any conflicts with GitHub.
 
-If you are happy with your branch then [submit a pull request](#3.-submitting-a-github-pull-request)
+If you are happy with your branch then [submit a pull request](#3-submit-a-pull-request)
 
 #### 3. Submit a pull request
 
@@ -325,7 +324,7 @@ When you have code ready to submit to the core developers to merge onto dev/gfdl
 
 2. Click the green icon, ![image alt text](images/compare_review_create.png), near the top left, with a mouse-over that reads "Compare, review, create pull request".
 
-3. The next page shows you the change relative to where you start your branch on dev/master.
+3. The next page shows you the change relative to where you start your branch on dev/gfdl.
 
 4. Click ![image alt text](images/create_pull_request.png).
 
@@ -408,7 +407,7 @@ If the pull request passed tests _AND_ is being accepted, click ![Merge pull req
 
 If there are expected to be changes in model output (documentation or results) then updates to MOM6-examples and the regressions repository should be handled simultaneously which is best managed by hand.
 
-This section assumes you are prepared to meet the dev/master requirements for testing, described in [Policies for dev/gfdl](https://github.com/adcroft/MOM6-examples/wiki/MOM6-repository-policies/_edit#policies-for-devgfdl).
+This section assumes you are prepared to meet the dev/gfdl requirements for testing, described in [Policies for dev/gfdl](https://github.com/adcroft/MOM6-examples/wiki/MOM6-repository-policies/#policies-for-devgfdl).
 
 The workflow to handle a pull request is as follows but GitHub provides command-line instructions within the "Conversation view" for each pull request:
 
@@ -419,21 +418,21 @@ The workflow to handle a pull request is as follows but GitHub provides command-
 ```
 git fetch origin
 git checkout -b user-aja-stuff origin/user-aja-stuff
-git merge dev/master
+git merge dev/gfdl
 ```
 
-What this does is checkout the branch user/aja/stuff and then makes sure it is up to date with dev/master by merging in the latest code.
+What this does is checkout the branch user/aja/stuff and then makes sure it is up to date with dev/gfdl by merging in the latest code.
 
-3. Compile and run the tests as if you were [testing a mod on dev/master](#policies-for-devmaster).
+3. Compile and run the tests as if you were [testing a mod on dev/gfdl](https://github.com/NOAA-GFDL/MOM6-examples/wiki/MOM6-repository-policies#policies-for-devgfdl).
 
-4. If everything passes muster, you should now merge back onto dev/master with:
+4. If everything passes muster, you should now merge back onto dev/gfdl with:
 ```
-git checkout dev/master
+git checkout dev/gfdl
 git merge --no-ff user-aja-stuff
 ```
 5. The last step is to push your changes to github. There is a choice here:
 
-    1. You can simply issue `git push origin dev/master`. The pull request should now appear as "closed" on the web-site.
+    1. You can simply issue `git push origin dev/gfdl`. The pull request should now appear as "closed" on the web-site.
     2. OR, if there were no conflicts and the web-page has the icon ![Merge pull request](images/merge_pull_request.png) you can complete the merge via the web. This latter option has one advantage which is that you can annotate the handling of the request ie. write comments whilst closing the request.
 
 ### Add new version of MOM6 and new output in MOM6-examples
