@@ -157,7 +157,7 @@ git commit -m "Added ocean-only experiment expt1 (based on benchmark from MOM6-e
 
 ## Push your repository to GitHub
 
-Form the above steps you now had a working directory under version control with git. Now to collaborate, or even just backup, you can push it up to GitHub.
+Having followed the above steps you now have a working directory under version control with git. To collaborate, or even just backup your work, you can push it up to GitHub:
 1. Create a new repository on GitHub by going to your account and clicking on the "+" icon "Create new..." (top-right of GitHub page once you are logged in).
 2. Enter a name for the repository (we recommend using the same name for the folder you created and the repository but it is not mandatory)
 3. Do **not** check "Initialize this repository with a README" nor add license or README files. You want a blank repository to push to since you already created a history in the steps above.
