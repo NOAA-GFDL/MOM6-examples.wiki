@@ -2,7 +2,7 @@
 
 The boundaries pass from q-point to q-point. Each boundary segment is specified separately in the MOM_input file as shown below. The boundary conditions for the southern and western sides only work in symmetric mode.
 
-The boundaries can be either specified or computed based on a radiation-type condition, possibly with nudging as well. There is land mask outside a specified boundary, ocean outside a radiation boundary.
+The boundaries can be either specified or computed based on a radiation-type condition, possibly with nudging as well. There is one grid cell of ocean outside an open boundary. It is best to have land beyond that which can be filled in by the model if you use the MASK_OUTSIDE_OBCS option.
 
 ## The old way
 
@@ -12,7 +12,7 @@ There was a "Flather" option for each of the four sides of the domain, which app
 
 ![Drawing of domain with open segments](https://cloud.githubusercontent.com/assets/5859571/15801848/bfd69106-2a6f-11e6-9d52-c49133165a78.png)
 
-Segments are a means of specifying pieces of open boundary, each being aligned with the i- or j-axis. We don't promise to support convex interior corners such as would be required by converting the peninsula between segment 1 and segment 2 in the figure to an open boundary.
+Segments are a means of specifying pieces of open boundary, each being aligned with the i- or j-axis. We now support convex interior corners such as would be required by converting the peninsula between segment 1 and segment 2 in the figure to an open boundary.
 
 ### Boundary specification in MOM_input
 
@@ -34,7 +34,7 @@ For the I,J ranges, can use a shorthand of "N" for the northernmost or easternmo
 * "I=N-2,J=N-10:N-2" (eastern boundary condition 2 rows in)
 * Maybe even shorthand for the entire boundary being open? "IJ=N" (not yet)
 
-For the whole boundary to be open, including corners, one should set:
+For the whole boundary to be open, one should set:
 
 * OBC_NUMBER_OF_SEGMENTS = 4
 * OBC_SEGMENT_001 = "J=N,I=N:0,FLATHER"
@@ -54,13 +54,31 @@ The boundary types are currently:
 
 * ORLANSKI - a radiation boundary condition on the baroclinic flow.
 
-* OBLIQUE - a radiation boundary condition for both barotropic and baroclinic flows using oblique phase speeds.
+* OBLIQUE - a radiation boundary condition for both barotropic and baroclinic flows using oblique phase speeds (Raymond and Kuo, 1984).
 
-* NUDGED - a modifier on the radiation conditions (ORLANSKI and OBLIQUE) to nudge to exterior values.
+* NUDGED - a modifier on the radiation conditions (ORLANSKI and OBLIQUE) to nudge to exterior velocity values.
 
 The above list is subject to change.
 
+### Outside boundary values
+
 Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively. These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
+
+*   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
+*   OBC_SEGMENT_003_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0
+
+For the first example, the value in parentheses is the name of the variable in the file. Values of 0.0 on the boundary for U, V and SSH are the default.
+
+Boundary values can also come from user code, for example:
+
+* OBC_USER_CONFIG = "dyed_obcs"
+
+As for tracers, those can come from tracer code:
+
+* USE_DYED_OBC_TRACER = True
+* NUM_DYE_TRACERS = 3
+
+### Other boundary options
 
 OBCs on tangential velocities are applied via choices to the vorticity and strain boundary condition. These options are available globally. Set at most one of these:
 
@@ -78,15 +96,26 @@ When using biharmonic viscosity, you probably also want this:
 
 The gradient of kinetic energy is also set to zero across open boundaries.
 
+#### Interior boundaries
+
+For complicated domains with interior open boundaries, you can ask for help in masking the outside grid cells:
+
+* MASK_OUTSIDE_OBCS
+
+When using this option, MOM6 will compute the mask two ways and if they don't agree, it will die with an error message. This is a sanity check on the consistency of the boundary segments.
+
+#### Tracer reservoirs and nudging timescales
+
+We are still investigating how best to set these:
+
+* OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 1.0e3 !   [m] default = 0.0
+* OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 1.0e3  !   [m] default = 0.0
+* OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 3, 360  ! [days]
+
 ### Under construction:
 
-*   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
+I believe the first of these is the default, while the second happens via tracer and/or user code instead.
+
 *   OBC_SEGMENT_002_DATA = “SALT=IC”
 *   or OBC_SEGMENT_002_DATA = “TEMP=DOME”
-*   OBC_SEGMENT_003_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0
 
-For the first example, the value in parentheses is the name of the variable in the file.
-
-Right now, values in MOM_input have to be in the order shown in the fourth line, U then V then SSH (T and S for later).
-
-For providing data, one should know that open boundaries are internally extended by one on each end to allow for open corner points. We're trying to understand and get rid of this need...
