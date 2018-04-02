@@ -54,7 +54,7 @@ The boundary types are currently:
 
 * ORLANSKI - a radiation boundary condition on the baroclinic flow.
 
-* OBLIQUE - a radiation boundary condition for both barotropic and baroclinic flows using oblique phase speeds (Raymond and Kuo, 1984).
+* OBLIQUE - a radiation boundary condition for baroclinic flows using oblique phase speeds (Raymond and Kuo, 1984).
 
 * NUDGED - a modifier on the radiation conditions (ORLANSKI and OBLIQUE) to nudge to exterior velocity values.
 
