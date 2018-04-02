@@ -44,7 +44,7 @@ For the whole boundary to be open, one should set:
 
 The order should not matter.
 
-The boundary types are currently:
+#### Boundary types are currently:
 
 * SIMPLE - the boundary values are specified. User-specified fields for open boundaries can be set via OBC_USER_CONFIG in MOM_input, DOME, for instance. This user code is currently the only way to provide the cross-boundary transport required for SIMPLE boundaries. Supercritical is another example.
 
@@ -111,6 +111,8 @@ We are still investigating how best to set these:
 * OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 1.0e3 !   [m] default = 0.0
 * OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 1.0e3  !   [m] default = 0.0
 * OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 3, 360  ! [days]
+
+Note that the reservoir lengths apply globally while the nudging timescales are per segment. The latter have two values, for inflow and outflow, where the inflow/outflow choice is based on a local phase speed. The tracer inflow/outflow choice is based on a local velocity.
 
 ### Under construction:
 
