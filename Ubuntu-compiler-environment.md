@@ -50,7 +50,6 @@ To build the MOM6 executable:
 ```bash
 (cd build/gnu/ocean_only/repro/; source ../../env; make NETCDF=3 REPRO=1 MOM6 -j)
 ```
-This time note the addition of `LD=mpif90`.
 
 ## Run MOM6 ocean-only
 For any example in `ocean_only/` that does NOT have an `INPUT/` directory, e.g. double_gyre:
