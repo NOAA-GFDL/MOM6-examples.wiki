@@ -58,6 +58,14 @@ The order should not matter.
 
 * NUDGED - a modifier on the radiation conditions (ORLANSKI and OBLIQUE) to nudge to exterior velocity values.
 
+* ORLANSKI_TAN - a radiation boundary condition for the baroclinic flow tangential to the boundary.
+
+* NUDGED_TAN - a modifier on the radiation condition to nudge tangential flow to exterior velocity values.
+
+* ORLANSKI_GRAD - a radiation boundary condition for dvdx or dudy, contributing to the vorticity and strain computations.
+
+* NUDGED_GRAD - a modifier on the radiation condition to nudge dvdx or dudy to external values.
+
 The above list is subject to change.
 
 ### Outside boundary values
@@ -84,12 +92,16 @@ OBCs on tangential velocities are applied via choices to the vorticity and strai
 
 * OBC_ZERO_VORTICITY = True
 * OBC_FREESLIP_VORTICITY = True
+* OBC_COMPUTED_VORTICITY = True   ! Uses external tangential flow.
+* OBC_SPECIFIED_VORTICITY = True  ! Uses external dvdx or dudy.
                                     
 Also, at most one of these:
 
 * OBC_ZERO_STRAIN = True
 * OBC_FREESLIP_STRAIN = True
-                                    
+* OBC_COMPUTED_STRAIN = True   ! Uses external tangential flow.
+* OBC_SPECIFIED_STRAIN = True  ! Uses external dvdx or dudy. 
+                                   
 When using biharmonic viscosity, you probably also want this:
 
 * OBC_ZERO_BIHARMONIC = True
