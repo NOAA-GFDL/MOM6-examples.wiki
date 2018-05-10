@@ -71,3 +71,24 @@ mpirun -n 8 ../../build/MOM6
 where "8" should be no more than the number of cores you selected when you configured the instance.
 
 The model runs for one model day and takes ~1 minute on 8 cores.
+
+
+***
+
+#### Extras
+
+Quick scaling tests can be done with this double loop that runs the model 4 times on 4 to 96 cores:
+```bash
+for r in $(seq 1 4); do for np in 4 8 12 16 24 32 36 48 60 64 96; do echo mpirun -n $np ../../build/MOM6 x log.c$np.r$r ; mpirun -n $np ../../build/MOM6 > log.c$np.r$r ; done ; done
+grep -h "Main loop" log.* | awk '{pe = $10 + 1 ; print pe,"\t",$4}' | sort -n -k1
+```
+
+To use "wide halos" in the barotropic solver and non-blocking communication do:
+```bash
+echo -e "BTHALO = 10\nNONBLOCKING_UPDATES = True" >> MOM_override
+```
+
+The model uses a 360x180x22 cell mesh by default. To quadruple the problem size use:
+```bash
+echo -e "#override NIGLOBAL = 720\n#override NJGLOBAL = 360" >> MOM_override
+```
