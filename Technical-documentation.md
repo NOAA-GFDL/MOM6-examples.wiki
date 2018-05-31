@@ -25,9 +25,9 @@ Documents describing design and implementation of MOM6 technical features.
 
 ## MOM6 Overview talks
 The following presentations were originally presented at Taiwan's Central Weather Bureau, but may also be useful for those wanting a relatively high-level overview of MOM6's dynamics and parameterizations.
--[MOM6 Capability Overview, Time Stepping, and ALE](https://docs.google.com/presentation/d/193cl3x7roaF4nuww8d3d694RIYoowEp26j7lLJql4hs/edit?usp=sharing)
--[Horizontal parameterizations](https://drive.google.com/open?id=1V5Lb1nIK0S1DMarZjrWvNeBx0GrBOJPeQ-nVCq_J0W8)
--[Vertical parameterizations](https://drive.google.com/open?id=18zIveDRGOitefc5tiJJBvlN4u4Y_vLkTX_mtMZDykZ0)
+- [MOM6 Capability Overview, Time Stepping, and ALE](https://docs.google.com/presentation/d/193cl3x7roaF4nuww8d3d694RIYoowEp26j7lLJql4hs/edit?usp=sharing)
+- [Horizontal parameterizations](https://drive.google.com/open?id=1V5Lb1nIK0S1DMarZjrWvNeBx0GrBOJPeQ-nVCq_J0W8)
+- [Vertical parameterizations](https://drive.google.com/open?id=18zIveDRGOitefc5tiJJBvlN4u4Y_vLkTX_mtMZDykZ0)
 
 
 
