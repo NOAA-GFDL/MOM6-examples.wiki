@@ -23,8 +23,11 @@ Documents describing design and implementation of MOM6 technical features.
 
 [Reproducibility and Transparency in Ocean Climate Modeling](https://drive.google.com/file/d/0B0C8JIWSjyrnLXF3VVJqS2NYclE/view?usp=sharing) by Nicholas Hannah, Alistair Adcroft, Robert Hallberg and Stephen Griffies. A poster presented at AGU 2015 summarizing our efforts to improve the reproducibility, openness and engineering quality of MOM6 and SIS2. 
 
-
-
+## MOM6 Overview talks
+The following presentations were originally presented at Taiwan's Central Weather Bureau, but may also be useful for those wanting a relatively high-level overview of MOM6's dynamics and parameterizations.
+-[MOM6 Capability Overview, Time Stepping, and ALE](https://docs.google.com/presentation/d/193cl3x7roaF4nuww8d3d694RIYoowEp26j7lLJql4hs/edit?usp=sharing)
+-[Horizontal parameterizations](https://drive.google.com/open?id=1V5Lb1nIK0S1DMarZjrWvNeBx0GrBOJPeQ-nVCq_J0W8)
+-[Vertical parameterizations](https://drive.google.com/open?id=18zIveDRGOitefc5tiJJBvlN4u4Y_vLkTX_mtMZDykZ0)
 
 
 
