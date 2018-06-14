@@ -130,7 +130,7 @@ dev/master is the branch used for preparing releases and syncing between institu
 
 2. All changes to dev/master are submitted via pull requests to the parent repository, i.e. NOAA-GFDL/MOM6.
    - The strict limitation to pull requests helps orchestrate updates between the forks.
-   - Pull requests should ideally come from a labelled feature branch (.e.g dev-master-candidate-2017-12-01) made from the primary development branch of the respective fork, e.g. dev/gfdl, dev/<lab>. The point of this is that the commit at the HEAD of the pull request should be on both the primary development branch and the feature branch but while the development branch may continue to evolve the feature branch will not unless fixes for the pull request are needed.
+   - Pull requests should ideally come from a labelled feature branch (.e.g dev-master-candidate-2017-12-01) made from the primary development branch of the respective fork, e.g. dev/gfdl, dev/center. The point of this is that the commit at the HEAD of the pull request should be on both the primary development branch and the feature branch but while the development branch may continue to evolve the feature branch will not unless fixes for the pull request are needed.
    - Minor contributions should be submitted to dev/gfdl or the primary development branch of the respective fork.
 
 3. Pull requests will only be merged once reviewers from the major forks have accepted the pull request.
