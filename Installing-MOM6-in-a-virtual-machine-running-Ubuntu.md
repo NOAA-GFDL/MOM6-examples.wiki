@@ -66,7 +66,7 @@ To build FMS codes we need git, csh, pkg-config, gfortran, netcdf and MPI
 ```bash
 sudo apt-get install git tcsh pkg-config
 sudo apt-get install gfortran
-sudo apt-get install netcdf-bin libnetcdf-dev
+sudo apt-get install netcdf-bin libnetcdf-dev libnetcdff-dev
 sudo apt-get install openmpi-bin libopenmpi-dev
 #sudo apt-get install mpich2 libmpich2-dev # Not needed
 ```
