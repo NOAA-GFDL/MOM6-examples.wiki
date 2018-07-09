@@ -126,6 +126,10 @@ We are still investigating how best to set these:
 
 Note that the reservoir lengths apply globally while the nudging timescales are per segment. The latter have two values, for inflow and outflow, where the inflow/outflow choice is based on a local phase speed. The tracer inflow/outflow choice is based on a local velocity.
 
+### Reentrant considerations
+
+If a domain is reentrant, there is a potential need for boundary segments to exist in the reentrant halo. It is possible to specify the end-point indices to extend into the reentrant halo up to ten grid points, but only parallel to the reentrant direction. For instance, a domain that's reentrant in x can have segments at fixed J with I indices extending beyond 0 to N. In fact, the user must extend the segments for a truly reentrant domain with a full-length open boundary.
+
 ### Under construction:
 
 I believe the first of these is the default, while the second happens via tracer and/or user code instead.
