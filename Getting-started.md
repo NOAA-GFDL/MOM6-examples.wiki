@@ -308,13 +308,13 @@ On _gaea_ you will be logged into a front-end node on which you compiled. The mo
 
 To run the model interactively you can obtain an interactive session on a batch node with (for example):
 ```
-msub -I -X -m n -l walltime=02:00:00 -l nodes=2:ppn=32
+msub -I -X -m n -l walltime=02:00:00 -l nodes=2,partition=c3
 ```
 to get a session with 64 (2x32) processors for 2 hours.
 ```
-msub -I -X -m n -l walltime=02:00:00 -l nodes=15:ppn=32
+msub -I -X -m n -l walltime=01:00:00 -l nodes=10,partition=c4
 ```
-to get a session with 480 (15x32) processors for 2 hours.  Note: may need to drop the -X option if there is a problem with the display settings. 
+to get a session with 380 (10x36) processors for 1 hour.  Note: may need to drop the -X option if there is a problem with the display settings. 
 
 Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `aprun` should be on `/lustre/f1`, which is why we suggest working on the /lustre file-system when setting up MOM6.
 
