@@ -192,7 +192,7 @@ You only have to do this once.
 
 ### Installing data sets on another platform
 
-You can construct your own `datasets` directory that the link `.datasets` points to by downloading and unpacking each of the tar files at ftp://ftp.gfdl.noaa.gov/pub/aja/datasets/ into your own central location and linking `.datasets` to that location.
+You can construct your own `datasets` directory that the link `.datasets` points to by downloading and unpacking each of the tar files at ftp://ftp.gfdl.noaa.gov/perm/Alistair.Adcroft/MOM6-testing/ into your own central location and linking `.datasets` to that location.
 
 Note that not all tar files are needed at once but some tests might use data from more than one file. We try to reuse data between tests and the directory names within the datasets location are not necessarily those of the tests in MOM6-examples.
 
