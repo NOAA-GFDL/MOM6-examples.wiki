@@ -173,12 +173,21 @@ The files are actually links relative to a non-existent link `.datasets`. This l
 
 Follow the instructions below to create a `.datasets` link.
 
-### Linking data sets on _Gaea_
+### Linking data sets on _Gaea_ (f1)
 
 ```bash
 cd MOM6-examples/
 
 ln -sf /lustre/f1/pdata/gfdl_O/datasets .datasets
+```
+You only have to do this once.
+
+### Linking data sets on _Gaea_ (f2)
+
+```bash
+cd MOM6-examples/
+
+ln -sf /lustre/f2/pdata/gfdl/gfdl_O/datasets .datasets
 ```
 You only have to do this once.
 
