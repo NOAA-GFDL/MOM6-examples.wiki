@@ -18,7 +18,7 @@ Most of the source code is hosted on GitHub. Check that `git` is setup on your m
 
 All files need to be visible to the compute nodes on your machine. For example on the _gaea_ platform the files are best placed on the lustre file system. Be aware that many parts of the lustre file system are swept (i.e., your files are erased). To avoid having files swept, it is best to use the unswept area, e.g.:
 ```
-cd /lustre/f1/unswept/$USER/
+cd /lustre/f2/dev/$USER/
 ```
 Note that the lustre file system is **NOT** backed up. The home file system is backed up but of limited size, and since it is not visible from the compute nodes, using home is more difficult.
 
