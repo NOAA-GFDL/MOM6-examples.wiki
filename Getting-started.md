@@ -26,6 +26,8 @@ In general if you are making changes to the source code it's important to use `g
 
 If you are running the model on a desktop/laptop then it shouldn't matter where you put the source.
 
+*Note: The `/lustre/f1` mount is now read-only and is staged for shutdown.  Instructions have not yet been fully updated to use `/lustre/f2`.*
+
 ### Cloning the core repositories
 
 The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules. To get a better understanding of the repository layout see [[Understanding the repository layout|How-to-contribute#understanding-the-repository-layout]].
