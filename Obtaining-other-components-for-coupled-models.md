@@ -51,23 +51,16 @@ AM2 is the lat-lon atmospheric model used in CM2.1, ESM2M and ESM2G
 ```
 mkdir -p AM2
 (cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_fv_dynamics.git)
-(cd AM2/atmos_fv_dynamics; git checkout warsaw)
+(cd AM2/atmos_fv_dynamics; git checkout warsaw_201803)
 (cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_drivers.git)
-(cd AM2/atmos_drivers; git checkout warsaw)
+(cd AM2/atmos_drivers; git checkout warsaw_201803)
 (cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_shared.git)
-(cd AM2/atmos_shared; git checkout warsaw)
+(cd AM2/atmos_shared; git checkout warsaw_201803)
 ```
 
 ## coupler
 
-coupler is needed for any configuration other than ocean-only. The version of coupler on GitHub is now included as a sub-module (ie. src/coupler is obtained when you do a `git clone --recursive` for MOM6-examples). However, if you need to get a non-released/development version of coupler then do the following. From within the `src/` directory type:
-```
-git clone http://gitlab.gfdl.noaa.gov/fms/coupler.git
-```
-or, if you will be pushing back to the repository use:
-```
-git clone git@gitlab.gfdl.noaa.gov:fms/coupler.git
-```
+coupler is needed for any configuration other than ocean-only. The version of coupler on GitHub is now included as a sub-module (ie. src/coupler is obtained when you do a `git clone --recursive` for MOM6-examples).
 
 ## atmos_null
 
