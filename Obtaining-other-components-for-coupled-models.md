@@ -16,7 +16,7 @@ ocean_only/             | MOM6 FMS
 ice_ocean_SIS/          | MOM6 SIS FMS atmos_null coupler land_null ice_param icebergs
 ice_ocean_SIS2/         | MOM6 SIS2 FMS atmos_null coupler land_null ice_param icebergs
 land_ice_ocean_LM3_SIS2 | MOM6 SIS2 FMS atmos_null coupler LM3 ice_param icebergs
-coupled_AM2_LM3_SIS     | MOM6 SIS FMS AM2 LM3 coupler ice_param icebergs
+coupled_AM2_LM3_SIS     | MOM6 SIS FMS AM2 LM3 coupler ice_param
 coupled_AM2_LM3_SIS2    | MOM6 SIS2 FMS AM2 LM3 coupler ice_param icebergs
 
 
