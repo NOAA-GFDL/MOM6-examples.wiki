@@ -78,8 +78,10 @@ mkdir -p AM2
 (cd AM2/atmos_fv_dynamics; git checkout warsaw_201803)
 (cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_drivers.git)
 (cd AM2/atmos_drivers; git checkout warsaw_201803)
-(cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_shared.git)
+(cd AM2; git clone http://gitlab.gfdl.noaa.gov/fms/atmos_shared_am3.git)
 (cd AM2/atmos_shared; git checkout warsaw_201803)
+git checkout http://gitlab.gfdl.noaa.gov/fms/atmos_param_am3.git
+(cd atmos_param_am3; git checkout warsaw_201803)
 ```
 
 [[Back to Getting Started|Getting-started#downloading-additional-model-components]]
