@@ -26,7 +26,7 @@ In general if you are making changes to the source code it's important to use `g
 
 If you are running the model on a desktop/laptop then it shouldn't matter where you put the source.
 
-*Note: The `/lustre/f1` mount is now read-only and is staged for shutdown.  Instructions have not yet been fully updated to use `/lustre/f2`.*
+*Note: The `/lustre/f1` filesystem has been unmounted. Instructions have not yet been fully updated to use `/lustre/f2`.*
 
 ### Cloning the core repositories
 
@@ -113,7 +113,7 @@ After downloading all of the above the directory tree should look like:
 > |   |-- SIS2
 > |   |-- atmos_null
 > |   |-- coupler
-> |   |-- ice_ocean_extras
+> |   |-- ice_param
 > |   |-- icebergs
 > |   |-- land_null
 > |   `-- mkmf
@@ -281,7 +281,7 @@ This step is an alternative to the above "Compiling MOM6 without SIS2".
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
 (cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_ocean_extras,icebergs,SIS2,FMS/coupler,FMS/include}/)
+../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,icebergs,SIS2,FMS/coupler,FMS/include}/)
 (cd build/intel/ice_ocean_SIS2/repro/; \
 ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -Duse_AM3_physics -D_USE_LEGACY_LAND_' path_names )
 ```
