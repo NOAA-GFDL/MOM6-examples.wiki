@@ -83,12 +83,6 @@ git submodule add https://github.com/NOAA-GFDL/land_null.git src/land_null
 git submodule add https://github.com/NOAA-GFDL/icebergs.git src/icebergs
 ```
 
-Unfortunately there are some little bits of code that are not yet available on GitHub in a self-contained repository:
-```bash
-wget -o/dev/null -O- https://github.com/NOAA-GFDL/MOM6-examples/archive/dev/master.tar.gz | tar -zxv --strip-components=1 -f - MOM6-examples-dev-master/src/ice_ocean_extras
-```
-which should populate "src/ice_ocean_extras" with the folders diag_integral, ice_param and monin_obukhov.
-
 Let's commit these additions:
 ```bash
 git add .
