@@ -82,7 +82,7 @@ Boundary values can also come from user code, for example:
 * OBC_USER_CONFIG = "dyed_obcs"
 
 Note that setting an OBC_USER_CONFIG is a promise to handle _all_ boundary values and cannot be used with
-OBC_SEGMENT_XXX_DATA unless the user code parses the OBC_SEGMENT_XXX_DATA strings.
+OBC_SEGMENT_XXX_DATA unless the user code parses the OBC_SEGMENT_XXX_DATA strings. However, "dyed_obcs" are a special case and can be used with these DATA strings.
 
 As for tracers, those can come from tracer code:
 
