@@ -81,6 +81,9 @@ Boundary values can also come from user code, for example:
 
 * OBC_USER_CONFIG = "dyed_obcs"
 
+Note that setting an OBC_USER_CONFIG is a promise to handle _all_ boundary values and cannot be used with
+OBC_SEGMENT_XXX_DATA.
+
 As for tracers, those can come from tracer code:
 
 * USE_DYED_OBC_TRACER = True
