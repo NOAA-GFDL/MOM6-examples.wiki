@@ -46,7 +46,11 @@ The order should not matter.
 
 #### Boundary types are currently:
 
-* SIMPLE - the boundary values are specified. User-specified fields for open boundaries can be set via OBC_USER_CONFIG in MOM_input, DOME, for instance. This user code is currently the only way to provide the cross-boundary transport required for SIMPLE boundaries. Supercritical is another example.
+* SIMPLE - the boundary values of normal velocities are specified. User-specified fields for open boundaries can be set via OBC_USER_CONFIG in MOM_input, DOME, for instance. This user code is currently the only way to provide the cross-boundary transport required for SIMPLE boundaries. Supercritical is another example.
+
+* SIMPLE_TAN - the boundary values of tangential velocities are specified. Does not need any user code for transports.
+
+* SIMPLE_GRAD - the boundary value of the normal gradient of tangential flow is specified.
 
 * GRADIENT - zero gradient of all fields near the boundary.
 
@@ -70,7 +74,7 @@ The above list is subject to change.
 
 ### Outside boundary values
 
-Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively. These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
+Note that FLATHER and NUDGED imply the need for boundary values, barotropic and baroclinic, respectively (SIMPLE  is both baroclinic and barotropic). These can either come from an internal configuration using the "user" directory, from a set value in MOM_input, or from an external file.
 
 *   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
 *   OBC_SEGMENT_003_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0
@@ -128,6 +132,10 @@ We are still investigating how best to set these:
 * OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 3, 360  ! [days]
 
 Note that the reservoir lengths apply globally while the nudging timescales are per segment. The latter have two values, for inflow and outflow, where the inflow/outflow choice is based on a local phase speed. The tracer inflow/outflow choice is based on a local velocity.
+
+#### Time filtering of radiation phase speed
+
+By default, there is time filtering of the radiation phase speed set with the OBC_RAD_VEL_WT option. The default of 0.3 uses 0.3 of the current time's estimate and the rest from a running mean. Setting this to 1.0 turns off the filtering. With the filtering, the tangential velocity and/or its gradient use the phase speed of the normal velocity, while turning off the filtering allows them to compute their own phase speeds. We will be evaluating these options to see what works best, perhaps obsoleting inferior options.
 
 ### Reentrant considerations
 
