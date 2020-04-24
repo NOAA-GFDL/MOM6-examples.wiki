@@ -26,8 +26,6 @@ In general if you are making changes to the source code it's important to use `g
 
 If you are running the model on a desktop/laptop then it shouldn't matter where you put the source.
 
-*Note: The `/lustre/f1` filesystem has been unmounted. Instructions have not yet been fully updated to use `/lustre/f2`.*
-
 ### Cloning the core repositories
 
 The source code is split across several repositories. These are arranged in a hierarchy with MOM6-examples at the top as a "super repository", and the other repositories configured as submodules. To get a better understanding of the repository layout see [[Understanding the repository layout|How-to-contribute#understanding-the-repository-layout]].
@@ -302,23 +300,64 @@ mkdir -p RESTART
 
 ### Running on Gaea
 
-On _gaea_ you will be logged into a front-end node on which you compiled. The model executable can only execute in parallel on the compute nodes. The executable is loaded onto the compute nodes with the `aprun` command which is invoked from a batch node. Job scripts (batch scripts) run on the batch nodes and are normally  submitted from the front-end nodes. In brief:
-* Front-end nodes - can see `/home` and `/lustre/f1`. Use for editing, compiling and submitting jobs.
-* Batch nodes - can see `/home` and `/lustre/f1`. Use for launching the executable with `aprun`.
-* Compute nodes - can only see `/lustre/f1`.
-* Use `aprun` instead of `mpirun`.
+On _gaea_ you will be logged into a front-end node on which you compiled. The model executable can only execute in parallel on the compute nodes. The executable is loaded onto the compute nodes with the `srun` command which is invoked from a batch node. Job scripts (batch scripts) run on the batch nodes and are normally  submitted from the front-end nodes. In brief:
+* Front-end nodes - can see `/home` and `/lustre/f2`. Use for editing, compiling and submitting jobs.
+* Batch nodes - can see `/home` and `/lustre/f2`. Use for launching the executable with `srun`.
+* Compute nodes - can only see `/lustre/f2`.
+* Use `srun` instead of `mpirun`.
+
+#### 1. Interactively
 
 To run the model interactively you can obtain an interactive session on a batch node with (for example):
 ```
-msub -I -X -m n -l walltime=02:00:00 -l nodes=2,partition=c3
+salloc -n 60 -t 125 -p batch --cluster c4
 ```
-to get a session with 64 (2x32) processors for 2 hours.
+This allocates you 60 cores for 125 minutes on cluster c4 in queue=batch
+You can also ask for N nodes (one node=36 cores):
 ```
-msub -I -X -m n -l walltime=01:00:00 -l nodes=10,partition=c4
+salloc -N 10 -t 60 -p batch --cluster c4
 ```
-to get a session with 380 (10x36) processors for 1 hour.  Note: may need to drop the -X option if there is a problem with the display settings. 
+to get a session with 360 (10x36) processors for 1 hour. If you want to use the debugger, you can use:
+```
+salloc --x11=first -q interactive --cluster c4 -N 2
+```
 
-Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `aprun` should be on `/lustre/f1`, which is why we suggest working on the /lustre file-system when setting up MOM6.
+Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `srun` should be on `/lustre/f2`, which is why we suggest working on the /lustre file-system when setting up MOM6. Running the model (here on 60 cores) is then done with:
+
+```
+srun -n 60 ./MOM6 
+```
+
+#### 2. Simple batch job
+
+The simplest batch script (say mom.sub) to run the model would look like:
+
+```
+#!/bin/bash
+
+#SBATCH -n 60
+## if you prefer to specify nodes, use instead:
+##SBATCH -N 10
+#SBATCH --time=0:60:00
+#SBATCH --job-name="MOM6"
+#SBATCH --output=slurm.out
+#SBATCH --error=slurm.err
+#SBATCH --qos=normal
+#SBATCH --partition=batch
+#SBATCH --clusters=c4
+## obviously use your group account:
+#SBATCH --account=gfdl_o
+
+srun -n 60 ./MOM6
+```
+
+then submit to the scheduler with:
+
+```
+sbatch mom.sub
+```
+
+
 
 ## Checking and examining your results
 
