@@ -228,7 +228,7 @@ It is best to compile the shared code separately from the model code (proves qui
 mkdir -p build/intel/shared/repro/
 (cd build/intel/shared/repro/; rm -f path_names; \
 ../../../../src/mkmf/bin/list_paths -l ../../../../src/FMS; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF" path_names)
 ```
 The above creates the file ```build/intel/shared/repro/Makefile``` which you can use to build the fms library:
 ```
@@ -236,7 +236,7 @@ The above creates the file ```build/intel/shared/repro/Makefile``` which you can
 ```
 which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". To use the GNU compiler instead of Intel then change "intel.mk" to "gnu.mk".
 
-If these step fails then it's very likely that your build template - "intel.mk" in this case - does not match your environment, please see [[Setting up build configuration|FAQ#how-to-set-up-a-build-configuration-file]]
+If these step fails then it's very likely that your build template - "ncrc-intel.mk" in this case - does not match your environment, please see [[Setting up build configuration|FAQ#how-to-set-up-a-build-configuration-file]]
 
 ### Compiling MOM6 in ocean-only mode (without SIS2)
 
@@ -244,8 +244,8 @@ With the FMS library compiled, you can now build the MOM6 code:
 ```
 mkdir -p build/intel/ocean_only/repro/
 (cd build/intel/ocean_only/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD' path_names)
+../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,config_src/external,src/{*,*/*}}/ ; \
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' path_names)
 ```
 One can also use dynamic_symmetric instead of dynamic.This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
@@ -270,9 +270,9 @@ This step is an alternative to the above "Compiling MOM6 without SIS2".
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
 (cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,icebergs,SIS2,FMS/coupler,FMS/include}/)
+../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver,external} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,icebergs,SIS2,FMS/coupler,FMS/include}/)
 (cd build/intel/ice_ocean_SIS2/repro/; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD -Duse_AM3_physics -D_USE_LEGACY_LAND_' path_names )
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_AM3_physics -D_USE_LEGACY_LAND_' path_names )
 ```
 
 Finally, compile the MOM6 sea-ice ocean coupled model with:
