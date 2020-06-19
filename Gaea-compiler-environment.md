@@ -13,7 +13,7 @@ module unload PrgEnv-gnu
 module unload PrgEnv-cray
 
 module load PrgEnv-intel
-module swap intel intel/16.0.3.210
+module swap intel intel/18.0.6.288
 module unload netcdf
 module load cray-netcdf
 module load cray-hdf5
@@ -33,7 +33,7 @@ module unload PrgEnv-gnu
 module unload PrgEnv-cray
 
 module load PrgEnv-gnu
-module swap gcc gcc/5.3.0
+module swap gcc gcc/7.3.0
 module unload netcdf
 module load cray-netcdf
 module load cray-hdf5
