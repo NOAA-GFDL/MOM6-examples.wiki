@@ -12,7 +12,7 @@ This page will help you to get to the point of running some basic test cases usi
 
 ### Check that `git` is configured
 
-Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [[Set Up Git|https://help.github.com/articles/set-up-git/]] and [[Git configuration and environment]] for details.
+Most of the source code is hosted on GitHub. Check that `git` is setup on your machine and that you can "talk" to GitHub. See [[Set Up Git|https://help.github.com/articles/set-up-git/]] (to install if you don't already have it - unlikely) and [[Git configuration and environment]] for details.
 
 ### Where to download/install
 
