@@ -22,6 +22,14 @@ git config --global user.name "Robert Griffies"
 git config --global user.email "Robert.Griffies@noaa.gov"
 ```
 
+### Caching your password
+
+If you are using the HTTPS protocol instead of SSH you will find it useful for `git` to remember you credentials for a period. You can configure this with:
+```
+git config --global credential.helper cache
+git config --global credential.helper 'cache --timeout=3600'
+```
+
 #### Tip
 Turn on "colors" in git for with:
 ```
