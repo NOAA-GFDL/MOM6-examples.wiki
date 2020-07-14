@@ -2,7 +2,7 @@ MOM6 repositories policies (for GitHub and GitLab).
 
 # Rationale
 
-MOM6 source code management (SCM) is conducted using git. git is a distributed SCM meaning that git does not require a single centralized server. For organizational and management purposes we will consider one particular repository and branch to be the canonical master but the distributed approach provides great flexibility in how we operate and collaborate.
+MOM6 source code management (SCM) is conducted using git. git is a distributed SCM meaning that git does not require a single centralized server. For organizational and management purposes developers at GFDL consider one particular repository and branch to be authoritative but the distributed approach provides great flexibility in how we operate and collaborate with other developers and users.
 
 There are two official repositories: one on [GitHub.com](https://github.com/NOAA-GFDL), the other at https://gitlab.gfdl.noaa.gov. Bear in mind that your working directory is also a repository in its own right. There will also be forks of repositories (snapshots of a repository) that become self contained repositories.
 
@@ -53,38 +53,23 @@ The following branch naming conventions mostly reflect both i) the FMS policies 
     <td>Comments</td>
   </tr>
   <tr>
-    <td>master</td>
-    <td>Released code.</td>
-    <td>City and public releases.</td>
-  </tr>
-  <tr>
-    <td>dev/master</td>
-    <td>The effective master branch for coordinating updates between labs and for preparing releases to master.</td>
-    <td>Requires complete compliance to commit rules (see section on dev/master).</td>
+    <td>main</td>
+    <td>The authoritative branch for coordinating updates between labs and for users to consider as sanctioned code.</td>
+    <td>Requires complete compliance to commit rules (see section on "main" branch).</td>
   </tr>
   <tr>
     <td>dev/gfdl</td>
-    <td>The effective main collaborative branch for developers at GFDL.</td>
+    <td>The effective main branch for developers at GFDL.</td>
     <td>Requires complete compliance to commit rules (see section on dev/gfdl).</td>
   </tr>
   <tr>
-    <td>dev/&lt;project&gt;</td>
+    <td>proj/&lt;project&gt;</td>
     <td>A collaborative side-project branch.</td>
-    <td>For large-scale changes that cannot continuously comply to the dev/master rules for commits. Project dependent restrictions on commits.</td>
-  </tr>
-  <tr>
-    <td>user/&lt;abc&gt;/&lt;project&gt;</td>
-    <td>A personal branch belonging to user "abc".</td>
-    <td>Used for experimental commits which might be dead-end. No restrictions.</td>
-  </tr>
-  <tr>
-    <td>public<sup>1</sup></td>
-    <td>Publicly released code.</td>
-    <td>This may lag the city releases if there is non-published work at risk of exposure.</td>
+    <td>For large-scale changes that cannot continuously comply to the main branch rules for commits. Project dependent restrictions on commits.</td>
   </tr>
 </table>
 
-A [schematic](images/branch_schematic.png) shows how branches can be related.
+Note that earlier versions of this document had many more branches but with the default use of forks the need for branch naming policies is reduced. A [schematic](images/branch_schematic.png) shows how branches can be related.
 
 ### Comment on the style of branch names
 
@@ -122,15 +107,15 @@ dev/gfdl is the collaborative branch for developers at GFDL. dev/gfdl has strict
 
 6. Changes to checksums (ocean.stats) must be scientifically justified.
 
-### Policies for dev/master
+### Policies for the main branch ("main")
 
-dev/master is the branch used for preparing releases and syncing between institutional forks (other labs).
+"main" is the branch used for syncing between institutional forks (other labs). Because it has undergone testing by all these fork owners it can be considered the best starting place for users and production work.
 
-1. All the rules for dev/gfdl apply to dev/master.
+1. All the rules for dev/gfdl apply to main.
 
-2. All changes to dev/master are submitted via pull requests to the parent repository, i.e. NOAA-GFDL/MOM6.
+2. All changes to main are submitted via pull requests to the parent repository, i.e. NOAA-GFDL/MOM6.
    - The strict limitation to pull requests helps orchestrate updates between the forks.
-   - Pull requests should ideally come from a labelled feature branch (.e.g dev-master-candidate-2017-12-01) made from the primary development branch of the respective fork, e.g. dev/gfdl, dev/center. The point of this is that the commit at the HEAD of the pull request should be on both the primary development branch and the feature branch but while the development branch may continue to evolve the feature branch will not unless fixes for the pull request are needed.
+   - Pull requests should ideally come from a labelled feature branch (.e.g main-candidate-2017-12-01) made from the primary development branch of the respective fork, e.g. dev/gfdl, dev/center. The point of this is that the commit at the HEAD of the pull request should be on both the primary development branch and the feature branch but while the development branch may continue to evolve the feature branch will not unless fixes for the pull request are needed.
    - Minor contributions should be submitted to dev/gfdl or the primary development branch of the respective fork.
 
 3. Pull requests will only be merged once reviewers from the major forks have accepted the pull request.
@@ -139,9 +124,9 @@ dev/master is the branch used for preparing releases and syncing between institu
 
 ### Other branches
 
-#### dev/&lt;project&gt;
+#### proj/&lt;project&gt;
 
-dev/&lt;project&gt; is for collaborative development on a feature/project that cannot meet the strict rules of dev/gfdl or dev/master, such as being in a working state at all times. We typically might use such a branch for a large-scale refactor.
+proj/&lt;project&gt; is for collaborative development on a feature/project that cannot meet the strict rules of dev/gfdl or main, such as being in a working state at all times. We typically might use such a branch for a large-scale refactor.
 
 #### Branches on user forks
 
@@ -149,7 +134,7 @@ Since a user's fork is under their sole control, they are free to name branches 
 
 Even on user forks, we strongly encourage the use of feature branches for development. It allows for easy submission of pull requests.
 
-It is generally a bad idea to develop on branches master, dev/master or dev/gfdl - the history of your copy of that branch on your fork will be out of sync and forever different from the corresponding branch on the parent repository. Again, we strongly encourage the use of feature branches for organizing your work.
+It is generally a bad idea to develop on branches main or dev/gfdl - the history of your copy of that branch on your fork will be out of sync and forever different from the corresponding branch on the parent repository. Again, we strongly encourage the use of feature branches for organizing your work.
 
 #### Chained branches / stacking pull requests
 
