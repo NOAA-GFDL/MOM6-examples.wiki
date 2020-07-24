@@ -58,7 +58,7 @@ module unload PrgEnv-gnu
 module unload PrgEnv-cray
 
 module load PrgEnv-pgi
-module swap pgi pgi/16.5.0
+module swap pgi pgi/19.10.0
 module unload netcdf
 module load cray-netcdf
 module load cray-hdf5
