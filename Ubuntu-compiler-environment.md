@@ -43,7 +43,7 @@ To create the Makefile for compiling MOM6:
 ```bash
 mkdir -p build/gnu/ocean_only/repro/
 (cd build/gnu/ocean_only/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ; \
+../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,config_src/external,src/{*,*/*}}/ ; \
 ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/linux-ubuntu-trusty-gnu.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 To build the MOM6 executable:
