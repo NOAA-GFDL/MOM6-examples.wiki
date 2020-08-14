@@ -1,4 +1,4 @@
-In other documentation we describe our to [clone the MOM6-examples repository](https://github.com/NOAA-GFDL/MOM6-examples/wiki/How-to-contribute#creating-and-cloning-a-fork) of experiment configurations. Here we describe how to construct your own independent repository in which you can keep your own configurations.
+In other documentation we describe how to [clone the MOM6-examples repository](https://github.com/NOAA-GFDL/MOM6-examples/wiki/How-to-contribute#creating-and-cloning-a-fork) of experiment configurations. Here we describe how to construct your own independent experiment repository in which you can keep your own configurations.
 
 ## Minimum setup for ocean-only experiments
 
