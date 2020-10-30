@@ -57,7 +57,7 @@ it might mean the submodule `src/MOM6` needs to be updated with `git submodule u
 
 ## Setting up your working directory
 
-In order to push updates to GitHub, you will first need a "GitHub fork" of the particular repository. To reduce the burden on you of keep everything in sync, only make forks of repositories that you plan to edit. You will then point the URL in your working directory to your fork.
+In order to push updates to GitHub, you will first need a "GitHub fork" of the particular repository. To reduce the burden on you of keeping everything in sync, only make forks of repositories that you plan to edit. You will then point the URL in your working directory to your fork.
 
 See the [[following sections|How-to-contribute#about-github-forks]] about creating a fork of one or more of the NOAA-GFDL/* repositories, depending on where it is that you want to make changes. Here's some useful GitHub documentation to get started: [[fork-a-repo|https://help.github.com/articles/fork-a-repo/]].
 
