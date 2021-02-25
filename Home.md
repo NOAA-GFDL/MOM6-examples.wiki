@@ -9,12 +9,12 @@ Welcome to **MOM6** - a next-generation open-source ocean model that combines th
 
 ## Getting help and reporting issues
 
-For all help requests and error reports please create a "GitHub issue" in the appropriate repository:
+For help requests please join the MOM6 forum at https://bb.cgd.ucar.edu/cesm/forums/mom6.148/. For error reports please create a "GitHub issue" in the appropriate repository:
 * [MOM6-examples issues](https://github.com/NOAA-GFDL/MOM6-examples/issues) for installation and setup, the tools or model configurations.
 * [MOM6 issues](https://github.com/NOAA-GFDL/MOM6/issues) for MOM6 source code (bugs and feature requests).
 * [SIS2 issues](https://github.com/NOAA-GFDL/SIS2/issues) for SIS2 source code (bugs and feature requests).
 
-Before reaching out to us, you might find your problem in the list of open or closed issues or in the [[FAQ]]. Using "GitHub issues" helps us help you by tracking the problem - an email for help can often get lost in the clutter.
+Before reaching out to us, you might find your problem in the list of open or closed issues or in the [[FAQ]]. Using "GitHub issues" helps us help you by tracking the problem - a direct email for help can often get lost in the clutter while a forum message will help others too.
 
 ### For self-help
 
