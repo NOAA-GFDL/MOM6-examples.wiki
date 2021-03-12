@@ -204,7 +204,7 @@ We need to build different executables depending on the coupled mode of the mode
 
 The phases of compilation are:
 
-1. Create a `path_names` file that contains the relative path to the source files. This uses the `list_paths` tools which ships with FRE but is also provided in the [mkmf](https://github.com/NOAA-GFDL/mkmf) package that you installed in the above [Downloading build tools and templates](#downloading-build-tools-and-templates) section.
+1. Create a `path_names` file that contains the relative path to the source files. This uses the `list_paths` tools which ships with FRE but is also provided in the [mkmf](https://github.com/NOAA-GFDL/mkmf) package that you installed in the above [Build tools and compilation templates](#build-tools-and-compilation-templates) section.
 1. Create a `Makefile` that will compile your library or executable. This uses the `mkmf` tool which ships with FRE.
 1. Compile your library or executable.
 
@@ -244,10 +244,10 @@ With the FMS library compiled, you can now build the MOM6 code:
 ```
 mkdir -p build/intel/ocean_only/repro/
 (cd build/intel/ocean_only/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,config_src/external,src/{*,*/*}}/ ; \
+../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/infra/FMS1,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,config_src/external,src/{*,*/*}}/ ; \
 ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' path_names)
 ```
-One can also use dynamic_symmetric instead of dynamic.This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
+One can also use dynamic_nonsymmetric instead of dynamic_symmetric. This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
 Finally, compile the MOM6 ocean-only model with:
 ```
@@ -261,7 +261,9 @@ Passing `-I ../../shared/repro` via the `-o` option to mkmf is making sure that 
 
 Again, to compile in debug mode, change "repro" to "debug" in every place above.
 
-To run the circle_obcs case, you need to replace config_src/dynamic with config_src/dynamic_symmetric above.
+The circle_obcs case requires compilation with `config_src/memory/dynamic_symmetric`.
+
+The long list on the command-line of directories under `config_src/` points to specific variants of code, such as different "caps" or drivers, different memory models, and stubs for packages that can be used by MOM6. This allows the user to construct different executables and/or compile with different packages represented by the stubs. For example, we selected the FMS1 infrastucture (`infra/FMS1`), the symmetric-memory model (`memory/dynamic_symmetric`) which is our preferred shape for arrays, the solo_driver (`config_src/solo_driver`) needed for uncoupled ocean-only mode, and everything under `external` which are the blank stubs so this model will be cheaper to run than with full data-assimilation and biogeochemical capabilities.
 
 ### Compiling MOM6 in MOM6-SIS2 coupled mode
 
@@ -270,7 +272,7 @@ This step is an alternative to the above "Compiling MOM6 without SIS2".
 ```
 mkdir -p build/intel/ice_ocean_SIS2/repro/
 (cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/config_src/{dynamic,coupled_driver,external} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,icebergs,SIS2,FMS/coupler,FMS/include}/)
+../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/config_src/{infra/FMS1,memory/dynamic_symmetric,drivers/FMS_cap,external} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,icebergs,SIS2,FMS/coupler,FMS/include}/)
 (cd build/intel/ice_ocean_SIS2/repro/; \
 ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_AM3_physics -D_USE_LEGACY_LAND_' path_names )
 ```
@@ -361,7 +363,7 @@ sbatch mom.sub
 
 ## Checking and examining your results
 
-Once you have run the test case you will get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran``mpirun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
+Once you have run the test case you will get some output (and/or a netcdf HDF5 error that will indicate that you did not create the `RESTART/` folder above) in the directory from which you ran `srun` or `mpirun` (i.e. in `MOM6-examples/ocean_only/double_gyre/` for the above example).
 
 The numerical results will depend on the specifics of your platform (chip, operating system, compiler vendor, versions, etc.) and so "bit for bit" reproducing the results obtained on GFDL platforms is not guaranteed. Some basics are expected for the checked-in experiments:
 - The generated output documenting parameters and configuration (MOM_parameter_doc.*) should be indentical (except for choices of processor layout).
