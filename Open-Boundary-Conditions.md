@@ -141,6 +141,19 @@ By default, there is time filtering of the radiation phase speed set with the OB
 
 If a domain is reentrant, there is a potential need for boundary segments to exist in the reentrant halo. It is possible to specify the end-point indices to extend into the reentrant halo up to ten grid points, but only parallel to the reentrant direction. For instance, a domain that's reentrant in x can have segments at fixed J with I indices extending beyond 0 to N. In fact, the user must extend the segments for a truly reentrant domain with a full-length open boundary.
 
+### Tidal boundary conditions
+
+One can now add tides to an open boundary. MOM6 can internally compute the tides you ask for. A specification involving the eight major constituents as well as two long-period tides is as follows:
+
+*   OBC_TIDE_N_CONSTITUENTS = 10    ! default = 0
+*   OBC_TIDE_CONSTITUENTS = "M2,S2,N2,K2,K1,O1,P1,Q1,MM,MF" !
+*   OBC_TIDE_ADD_EQ_PHASE = True    !   [Boolean] default = False
+*   OBC_TIDE_ADD_NODAL = True       !   [Boolean] default = False
+*   OBC_TIDE_REF_DATE = 1980, 1, 1  !
+*   OBC_TIDE_NODAL_REF_DATE = 1980, 7, 2 ! default = 0
+
+This is independent of and in addition to the body force tides which were developed for the global model. It can make sense to specify both kinds of tidal forcing for regional domains.
+
 ### Under construction:
 
 I believe the first of these is the default, while the second happens via tracer and/or user code instead.
