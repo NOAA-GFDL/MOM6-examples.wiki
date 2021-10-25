@@ -143,7 +143,7 @@ If a domain is reentrant, there is a potential need for boundary segments to exi
 
 ### Tidal boundary conditions
 
-Tidal boundary conditions are documented in the [PR adding tides](https://github.com/NOAA-GFDL/MOM6/pull/1191)
+Tidal boundary conditions are documented in the [PR adding tides](https://github.com/NOAA-GFDL/MOM6/pull/1191).
 One can now add tides to an open boundary. MOM6 can internally compute the tides you ask for. A specification involving the eight major constituents as well as two long-period tides is as follows:
 
 *   OBC_TIDE_N_CONSTITUENTS = 10    ! default = 0
@@ -154,6 +154,16 @@ One can now add tides to an open boundary. MOM6 can internally compute the tides
 *   OBC_TIDE_NODAL_REF_DATE = 1980, 7, 2 ! default = 0
 
 This is independent of and in addition to the body force tides which were developed for the global model. It can make sense to specify both kinds of tidal forcing for regional domains.
+
+More on the tides from Andrew Ross:
+ > OBC_TIDE_NODAL_REF_DATE should be updated every year or so as the model goes forward. 
+
+> TIDE_REF_DATE should not need to be changed as the model runs. It should just be a date within ~100 years of your model run to make the tide calculations more accurate. I pick January 1 on the very first year of the full model run, as you currently have. To get accurate tidal forcing you also need TIDE_USE_EQ_PHASE = True.
+
+> You shouldn't need to change OBC_TIDE_REF_DATE as the mode runs either, but what you set it to depends on how the phases in your tidal boundary conditions are defined:
+> 1. If the phase is a lag relative to the equilibrium tide at 0° longitude, you should set OBC_TIDE_ADD_EQ_PHASE = True (this adds a calculation of the phase of the equilibrium tide at 0°) and set OBC_TIDE_REF_DATE to a date sometime close to your model run (I also pick the first January 1). 
+> 2. If the phase is a lag relative to a local model time, you should set OBC_TIDE_ADD_EQ_PHASE = False and set OBC_TIDE_REF_DATE to the local time. 
+
 
 ### Under construction:
 
