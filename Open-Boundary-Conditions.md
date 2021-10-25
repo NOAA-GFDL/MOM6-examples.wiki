@@ -143,6 +143,7 @@ If a domain is reentrant, there is a potential need for boundary segments to exi
 
 ### Tidal boundary conditions
 
+Tidal boundary conditions are documented in the [PR adding tides](https://github.com/NOAA-GFDL/MOM6/pull/1191)
 One can now add tides to an open boundary. MOM6 can internally compute the tides you ask for. A specification involving the eight major constituents as well as two long-period tides is as follows:
 
 *   OBC_TIDE_N_CONSTITUENTS = 10    ! default = 0
