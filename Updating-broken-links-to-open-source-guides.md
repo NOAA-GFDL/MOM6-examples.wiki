@@ -2,7 +2,7 @@
 
 MOM6 is an open source project. This means that it relies on a global community of users and developers to maintain and improve the model. It is licenced under the [[GPLv3|https://www.gnu.org/licenses/quick-guide-gplv3.html]]. If you use MOM6 and find anything that needs fixing, or make changes that you think could be useful to others, please contribute the changes back to the main repository.
 
-MOM6 uses [[Github|https://github.com]] to manage collaboration. If you are not familiar with GitHub, don't worry, there's lots of excellent documentation out there, for example these [[guides|https://guides.github.com/]]. In particular contributing to an open source project is explained [[here|https://guides.github.com/activities/contributing-to-open-source/]]. Please read through this before continuing, it will make it a lot easier to understand the terminology.
+MOM6 uses [[Github|https://github.com]] to manage collaboration. If you are not familiar with GitHub, don't worry, there's lots of excellent documentation out there, for example these [[guides|https://opensource.guide/]]. In particular contributing to an open source project is explained [[here|https://opensource.guide/how-to-contribute/]]. Please read through this before continuing, it will make it a lot easier to understand the terminology.
 
 ## How to update this wiki
 
