@@ -171,3 +171,14 @@ I believe the first of these is the default, while the second happens via tracer
 *   OBC_SEGMENT_002_DATA = “SALT=IC”
 *   or OBC_SEGMENT_002_DATA = “TEMP=DOME”
 
+## Sea Ice Open boundaries
+
+To run with MERGED_CONTINUITY in SIS2, the ice-ocean stresses will be wrong if MOM_input and SIS_input differ in where the open boundaries are located. This is still very much a work in progress, but this works for now:
+
+* OBC_NUMBER_OF_SEGMENTS = 4
+* OBC_SEGMENT_001 = "J=N,I=N:0,FLATHER"
+* OBC_SEGMENT_002 = "J=0,I=0:N,FLATHER"
+* OBC_SEGMENT_003 = "I=N,J=0:N,FLATHER"
+* OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER"
+
+More to come...
