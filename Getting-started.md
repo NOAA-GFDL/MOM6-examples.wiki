@@ -382,6 +382,6 @@ mppnccombine <fname>.nc
 ```
 where "\<fname\>" is the root for the files to be combined. If you do not have access to the mppnccombine command then you can find the source code for the tool at https://github.com/NOAA-GFDL/FRE-NCtools.
 
-The content of the netcdf files is controlled by the model input file `diag_table`. See [Diagnostics](http://mom6.readthedocs.io/en/latest/api/generated/pages/Diagnostics.html) from the [MOM6 documentation](http://mom6.readthedocs.io/). You will need a netcdf browser (such as ncview) or the appropriate netcdf libraries within your analysis software (e.g. scipy.io.netcdf or netCDF4 for python).
+The content of the netcdf files is controlled by the model input file `diag_table`. See [Diagnostics](https://mom6.readthedocs.io/en/main/api/generated/pages/Diagnostics.html) from the [MOM6 documentation](http://mom6.readthedocs.io/). You will need a netcdf browser (such as ncview) or the appropriate netcdf libraries within your analysis software (e.g. scipy.io.netcdf or netCDF4 for python).
 
 See [[Running and changing the "benchmark" test|Tutorials#running-and-changing-the-benchmark-test]] for another example of running an ocean-only model and how to change the configuration.
