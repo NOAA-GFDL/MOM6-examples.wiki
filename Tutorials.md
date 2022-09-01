@@ -13,6 +13,7 @@ And then open the URL posted in the output (if it doesn't open automatically).
 
 | Notebook title | Location | Notes |
 | -------------- | -------- | ----- |
+| [MOM6 cookbook](https://mom6-analysiscookbook.readthedocs.io) | https://mom6-analysiscookbook.readthedocs.io/ | A collection of explanatory python notebooks
 | [Visualizing and animating sea surface height](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/double_gyre/Visualizing%20and%20animating%20sea-surface%20height.ipynb) | [MOM6-examples/ocean_only/double_gyre/](https://github.com/NOAA-GFDL/MOM6-examples/tree/dev/gfdl/ocean_only/double_gyre) | gist of notebook with [images](https://gist.github.com/adcroft/2a2b91d66625fd534372) |
 | [Understanding native output](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/flow_downslope/Understanding%20native%20output%20data%20from%20MOM6.ipynb) | [MOM6-examples/ocean_only/flow_downslope/](https://github.com/NOAA-GFDL/MOM6-examples/tree/dev/gfdl/ocean_only/flow_downslope) | gist of notebook with [images](https://gist.github.com/adcroft/dde8d3fafd77d0caaa5613e64f1d7eff) |
 | [Cheat sheet for using a Mosaic grid](https://gist.github.com/adcroft/c1e207024fe1189b43dddc5f1fe7dd6c) | gist.github.com | Illustrates the mosaic grid-spec used for defining input grids|
