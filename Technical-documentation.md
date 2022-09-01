@@ -17,6 +17,10 @@ Documents describing design and implementation of MOM6 technical features.
 
 - [Vertical remapping of diagnostics using ALE infrastructure](https://github.com/NOAA-GFDL/MOM6/wiki/MOM6-diagnostic-vertical-remapping)
 
+# Key papers
+
+See the MOM6 [google scholar page](https://scholar.google.com/citations?hl=en&user=1h9qOwMAAAAJ&view_op=list_works&authuser=4&gmla=AJsN-F4pK3OKg3Isg1p8Pf4FT6Fm3sjRzUKm-J_7WBXKwXHC5kTg_-jRqkWt1lbx1PbuKPzutLw2umRP36oZO0H1ecRBIzbhRAyNr86bLCl9AvV-Vw3uYME)
+
 # Other Publications
 
 [Software Quality and Testing for Geophysical Models](https://slides.com/nicjhan/software-quality-for-geophysical-models) by Nicholas Hannah. A presentation discussing motivation for engineering/software quality in geophysical models and outlining several interesting techniques for testing numerical codes.
