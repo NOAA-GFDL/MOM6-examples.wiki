@@ -198,6 +198,14 @@ Note that not all tar files are needed at once but some tests might use data fro
 
 ## Compiling the models
 
+### Compilation method
+
+There are two methods for building MOM6: either autoconf or the GFDL `mkmf` toolchain.
+
+The autoconf approach will automatically configure the compiler and gather any dependencies, but can only be used for ocean-only builds.  It offers a path to quickly getting started, but users who plan to either work with the coupled models or use the GFDL workflow may prefer to familiarize themselves with the `mkmf` approach.
+
+To build with autoconf, consult the [MOM6 README](https://github.com/NOAA-GFDL/MOM6/tree/dev/gfdl/ac).  The instructions below describe the `mkmf` build process.
+
 ### Overview
 
 We need to build different executables depending on the coupled mode of the model. All modes require MOM6 and FMS source code. When used in ice-ocean mode, whether with SIS or SIS2, we must link in a "null" land- and atmosphere-models. In fully coupled mode you also need the full land and atmosphere source codes.
