@@ -8,7 +8,7 @@
 ### Source code documentation
 
 - [MOM6 source code documentation](http://mom6.readthedocs.io/) (a.k.a. API reference, hosted on readthedocs)
-   - Doxygen formatted [API reference](https://mom6.readthedocs.io/en/main/apiref.html/) is updated less frequently.
+   - Doxygen formatted [API reference](https://mom6.readthedocs.io/en/main/apiref.html) is updated less frequently.
 - How to [use doxygen with MOM6](https://github.com/NOAA-GFDL/MOM6/wiki/Doxygen), and generate html locally.
 
 ### Feature documents
