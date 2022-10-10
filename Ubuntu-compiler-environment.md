@@ -10,7 +10,7 @@ Each release of Ubuntu has different version of the compilers and libraries. The
 - Ubuntu 20.04.5 "Focal Fossa", use `mkmf/templates/linux-ubuntu-focal-gnu.mk`
 - Ubuntu 18.04.6 "Bionic Beaver", use `mkmf/templates/linux-ubuntu-bionic-gnu.mk`
 - Ubuntu 16.04.07 "Xenial Xerus", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
-- Ubuntu 14.04.06 "Trusty Tahr", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
+- Ubuntu 14.04.06 "Trusty Tahr", use `mkmf/templates/linux-ubuntu-trusty-gnu.mk`
 
 The instructions below use "jammy" which have been tested on Ubuntu 22.04.01 LTS.
 
