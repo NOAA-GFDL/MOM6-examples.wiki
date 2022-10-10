@@ -1,20 +1,13 @@
 # Supplementary instructions for Ubuntu Linux environments
 
-These instructions closely follow the instructions outlined for GFDL's HPC platforms with 
+These instructions closely follow the instructions outlined for GFDL's HPC platforms using FMS's `mkmf` tool for creating a Makefile.
 
 ## Setup a compiler environment on Ubuntu
 
 Execute the following commands to install the compilation prerequisites on an Ubuntu machine:
 
 ```bash
-sudo apt-get install csh
-sudo apt-get install make
-sudo apt-get install gfortran
-sudo apt-get install openmpi-bin
-sudo apt-get install libopenmpi-dev
-sudo apt-get install libnetcdf-dev
-sudo apt-get install libnetcdff-dev
-sudo apt-get install netcdf-bin
+sudo apt install make gfortran netcdf-bin libnetcdf-dev libnetcdff-dev openmpi-bin libopenmpi-dev
 ```
 
 ## Create a blank `env` file
@@ -25,13 +18,25 @@ mkdir -p build/gnu
 echo > build/gnu/env
 ```
 
+## Ubuntu versions (read!)
+
+Each release of Ubuntu has different version of the compilers and libraries. There is an mkmf template for each version of Ubuntu.
+
+- Ubuntu 22.04.1 "Jammy Jellyfish", use `mkmf/templates/linux-ubuntu-jammy-gnu.mk`
+- Ubuntu 20.04.5 "Focal Fossa", use `mkmf/templates/linux-ubuntu-focal-gnu.mk`
+- Ubuntu 18.04.6 "Bionic Beaver", use `mkmf/templates/linux-ubuntu-bionic-gnu.mk`
+- Ubuntu 16.04.07 "Xenial Xerus", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
+- Ubuntu 14.04.06 "Trusty Tahr", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
+
+The instructions below use "jammy" which have been tested on Ubuntu 22.04.01 LTS.
+
 ## Building libfms.a
 To build the Makefile use:
 ```bash
 mkdir -p build/gnu/shared/repro/
 (cd build/gnu/shared/repro/; rm -f path_names; \
 ../../../../src/mkmf/bin/list_paths -l ../../../../src/FMS; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/linux-ubuntu-trusty-gnu.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/linux-ubuntu-jammy-gnu.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 To build the FMS library (libfms.a):
 ```bash
@@ -44,7 +49,7 @@ To create the Makefile for compiling MOM6:
 mkdir -p build/gnu/ocean_only/repro/
 (cd build/gnu/ocean_only/repro/; rm -f path_names; \
 ../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/infra/FMS1,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,config_src/external,src/{*,*/*}}/ ; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/linux-ubuntu-trusty-gnu.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/linux-ubuntu-jammy-gnu.mk -o '-I../../shared/repro' -p 'MOM6 -L../../shared/repro -lfms' -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
 ```
 To build the MOM6 executable:
 ```bash
