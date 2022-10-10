@@ -221,8 +221,9 @@ We typically apply above steps either component-by-component (the usual method w
 ### Setting up the compile environment
 
 The first step is to ensure that you have all the necessary prerequisite software installed. As a minimum you'll need: a fortran compiler (such as gfortran), an MPI implementation (such as openmpi or mpich2), and netcdf libraries and headers. Here are some instructions for specific platforms:
-  - Gaea: [[set up a compiler environment|Gaea-compiler-environment]].
+  - Gaea: [[set up a compiler environment on Gaea|Gaea-compiler-environment]].
   - Ubuntu: [[set up the GNU toolchain|Ubuntu-compiler-environment]].
+  - Windows: use the Windows Subsystem for Linux (WSL) section of [[Ubuntu compiler environment|Ubuntu-compiler-environment#windows-subsystem-for-linux-wsl]], then follow [[Ubuntu instructions|Ubuntu-compiler-environment]]
   - Fedora: [[set up the GNU toolchain|Fedora-compiler-environment]].
 
 Feel free to add instructions for your platform if they differ considerably from the above.
