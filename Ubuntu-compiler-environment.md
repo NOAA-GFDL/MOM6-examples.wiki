@@ -2,6 +2,18 @@
 
 These instructions closely follow the instructions outlined for GFDL's HPC platforms using FMS's `mkmf` tool for creating a Makefile.
 
+## Ubuntu versions (read!)
+
+Each release of Ubuntu has different version of the compilers and libraries. There is an mkmf template for each version of Ubuntu.
+
+- Ubuntu 22.04.1 "Jammy Jellyfish", use `mkmf/templates/linux-ubuntu-jammy-gnu.mk`
+- Ubuntu 20.04.5 "Focal Fossa", use `mkmf/templates/linux-ubuntu-focal-gnu.mk`
+- Ubuntu 18.04.6 "Bionic Beaver", use `mkmf/templates/linux-ubuntu-bionic-gnu.mk`
+- Ubuntu 16.04.07 "Xenial Xerus", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
+- Ubuntu 14.04.06 "Trusty Tahr", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
+
+The instructions below use "jammy" which have been tested on Ubuntu 22.04.01 LTS.
+
 ## Setup a compiler environment on Ubuntu
 
 Execute the following commands to install the compilation prerequisites on an Ubuntu machine:
@@ -17,18 +29,6 @@ The following commands make use of a file `build/gnu/env` that can contain any l
 mkdir -p build/gnu
 echo > build/gnu/env
 ```
-
-## Ubuntu versions (read!)
-
-Each release of Ubuntu has different version of the compilers and libraries. There is an mkmf template for each version of Ubuntu.
-
-- Ubuntu 22.04.1 "Jammy Jellyfish", use `mkmf/templates/linux-ubuntu-jammy-gnu.mk`
-- Ubuntu 20.04.5 "Focal Fossa", use `mkmf/templates/linux-ubuntu-focal-gnu.mk`
-- Ubuntu 18.04.6 "Bionic Beaver", use `mkmf/templates/linux-ubuntu-bionic-gnu.mk`
-- Ubuntu 16.04.07 "Xenial Xerus", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
-- Ubuntu 14.04.06 "Trusty Tahr", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
-
-The instructions below use "jammy" which have been tested on Ubuntu 22.04.01 LTS.
 
 ## Building libfms.a
 To build the Makefile use:
