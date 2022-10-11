@@ -1,0 +1,44 @@
+# Instructions for MacOS
+
+This page includes specific instructions for compiling MOM6 on a MacOS system.
+
+Many users have successfully built MOM6 on Macs, but many others have encountered challenges which were not always resolvable.  Consider this page as a starting point, which will evolve over time to address these issues.
+
+## Dependencies
+
+It is recommended that you first install the XCode development tools.
+
+https://developer.apple.com/xcode/
+
+You will need the following dependencies to compile the model:
+
+* Fortran compiler (GFortran, Intel Fortran)
+* netCDF, with Fortran bindings
+* MPI (OpenMPI, MPICH)
+
+These can be installed with a package manager such as Homebrew or MacPorts.
+
+Instructions for Homebrew are shown below.
+```
+brew install make
+brew install gfortran
+brew unlink open-mpi
+brew install mpich
+brew install netcdf
+brew install netcdf-fortran
+```
+
+## Compilation
+
+When building the Makefile with mkmf, you must select the appropriate MacOS template file.  Two are currently included:
+
+* `macOS-gnu8-mpich3.mk`
+* `osx-gnu.mk`
+
+Additional templates will be provided as we learn more about the needs of MacOS systems.
+
+## Troubleshooting
+
+Differences across versions of MacOS can cause unexpected problems which are difficult to predict.  For example, there may be incompatibilities between XCode tools and the GNU toolchain, such as installed by Homebrew.
+
+As issues arise, they will be documented on this page.
