@@ -229,20 +229,33 @@ The first step is to ensure that you have all the necessary prerequisite softwar
 
 Feel free to add instructions for your platform if they differ considerably from the above.
 
-The following instructions are for GFDL's HPC "Gaea" using the Intel compiler within the Cray's Intel programming environment. They will need adapting to work on other platforms.
+The following instructions are for GFDL's HPC "Gaea" using the Intel compiler within the Cray's Gnu programming environment. They will need adapting to work on other platforms.
+
+We'll create an "env" file for convenience, which is sourced at each compile step below:
+```
+mkdir build
+cat > env << EOFA
+module unload PrgEnv-pgi PrgEnv-intel PrgEnv-gnu darshan
+module unload PrgEnv-pgi PrgEnv-intel PrgEnv-gnu
+module load PrgEnv-gnu
+module unload netcdf gcc
+module load gcc/9.3.0 cray-hdf5 cray-netcdf
+EOFA
+```
+Alternatively, you could run those module commands once in your shell and omit the `source ../env` that appear below.
 
 ### Compiling the FMS shared code
 
 It is best to compile the shared code separately from the model code (proves quicker when building multiple versions of the model). From the MOM6-examples/ directory:
 ```
-mkdir -p build/intel/shared/repro/
-(cd build/intel/shared/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ../../../../src/FMS; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF" path_names)
+mkdir -p build/fms/
+(cd build/fms; rm -f path_names; \
+../../src/mkmf/bin/list_paths -l ../../src/FMS; \
+../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-gnu.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF" path_names)
 ```
-The above creates the file ```build/intel/shared/repro/Makefile``` which you can use to build the fms library:
+The above creates the file ```build/fms/Makefile``` which you can use to build the fms library:
 ```
-(cd build/intel/shared/repro/; source ../../env; make NETCDF=3 REPRO=1 libfms.a -j)
+(cd build/fms/; source ../env; make NETCDF=3 REPRO=1 libfms.a -j)
 ```
 which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". To use the GNU compiler instead of Intel then change "intel.mk" to "gnu.mk".
 
@@ -252,22 +265,22 @@ If these step fails then it's very likely that your build template - "ncrc-intel
 
 With the FMS library compiled, you can now build the MOM6 code:
 ```
-mkdir -p build/intel/ocean_only/repro/
-(cd build/intel/ocean_only/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/infra/FMS1,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,config_src/external,src/{*,*/*}}/ ; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' path_names)
+mkdir -p build/ocean_only/
+(cd build/ocean_only/; rm -f path_names; \
+../../src/mkmf/bin/list_paths -l ./ ../../src/MOM6/{config_src/infra/FMS1,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,config_src/external,src/{*,*/*}}/ ; \
+../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-gnu.mk -o '-I../fms' -p MOM6 -l '-L../fms -lfms' path_names)
 ```
 One can also use dynamic_nonsymmetric instead of dynamic_symmetric. This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
 Finally, compile the MOM6 ocean-only model with:
 ```
-(cd build/intel/ocean_only/repro/; source ../../env; make NETCDF=3 REPRO=1 MOM6 -j)
+(cd build/ocean_only/; source ../env; make REPRO=1 MOM6 -j)
 ```
 If successful you should now have an ocean executable: `build/intel/ocean_only/repro/MOM6`.
 
 #### Comments
 
-Passing `-I ../../shared/repro` via the `-o` option to mkmf is making sure that the modules files associated with libfms.a can be found. Similarly passing `'-L../../shared/repro -lfms'` via the `-l` option to mkmf is specifying where to look for libfms.a.
+Passing `-I ../fms` via the `-o` option to mkmf is making sure that the modules files associated with libfms.a can be found. Similarly passing `'-L../fms -lfms'` via the `-l` option to mkmf is specifying where to look for libfms.a.
 
 Again, to compile in debug mode, change "repro" to "debug" in every place above.
 
@@ -280,16 +293,16 @@ The long list on the command-line of directories under `config_src/` points to s
 This step is an alternative to the above "Compiling MOM6 without SIS2".
 
 ```
-mkdir -p build/intel/ice_ocean_SIS2/repro/
-(cd build/intel/ice_ocean_SIS2/repro/; rm -f path_names; \
-../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/config_src/{infra/FMS1,memory/dynamic_symmetric,drivers/FMS_cap,external} ../../../../src/MOM6/src/{*,*/*}/ ../../../../src/{atmos_null,coupler,land_null,ice_param,icebergs,SIS2,FMS/coupler,FMS/include}/)
-(cd build/intel/ice_ocean_SIS2/repro/; \
-../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/ncrc-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_AM3_physics -D_USE_LEGACY_LAND_' path_names )
+mkdir -p build/ice_ocean_SIS2/
+(cd build/ice_ocean_SIS2/; rm -f path_names; \
+../../src/mkmf/bin/list_paths -l ./ ../../src/MOM6/config_src/{infra/FMS1,memory/dynamic_symmetric,drivers/FMS_cap,external} ../../src/MOM6/src/{*,*/*}/ ../../src/{atmos_null,coupler,land_null,ice_param,icebergs,SIS2,FMS/coupler,FMS/include}/)
+(cd build/ice_ocean_SIS2/; \
+../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-gnu.mk -o '-I../fms' -p MOM6 -l '-L../fms -lfms' -c '-Duse_AM3_physics -D_USE_LEGACY_LAND_' path_names )
 ```
 
 Finally, compile the MOM6 sea-ice ocean coupled model with:
 ```
-(cd build/intel/ice_ocean_SIS2/repro/; source ../../env; make NETCDF=3 REPRO=1 MOM6 -j)
+(cd build/ice_ocean_SIS2/; source ../env; make REPRO=1 MOM6 -j)
 ```
 A successful compilation will yield the file `build/intel/ice_ocean_SIS2/repro/MOM6`.
 
@@ -300,14 +313,14 @@ How a test is run depends a lot on your platform. On most systems you'll need to
 ```
 cd ocean_only/double_gyre/
 mkdir -p RESTART
-mpirun -n 8 ../../build/intel/ocean_only/repro/MOM6
+mpirun -n 8 ../../build/ocean_only/MOM6
 ```
 The `mkdir -p RESTART` is needed so that the model can write out a restart state at the end of the test. Also you may need to replace "mpirun" with the name of your MPI run executable. The smaller test cases, like double gyre, can be run on a single core with:
 
 ```
 cd ocean_only/double_gyre/
 mkdir -p RESTART
-../../build/intel/ocean_only/repro/MOM6
+../build/ocean_only/MOM6
 ```
 
 ### Running on Gaea
