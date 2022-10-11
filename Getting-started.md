@@ -224,7 +224,7 @@ The first step is to ensure that you have all the necessary prerequisite softwar
   - Gaea: [[set up a compiler environment on Gaea|Gaea-compiler-environment]].
   - Ubuntu: [[set up the GNU toolchain|Ubuntu-compiler-environment]].
   - Windows: use the Windows Subsystem for Linux (WSL) section of [[Ubuntu compiler environment|Ubuntu-compiler-environment#windows-subsystem-for-linux-wsl]], then follow [[Ubuntu instructions|Ubuntu-compiler-environment]]
-  - MacOS: [[set up the GNU toolchain|MacOS-Compiler-Environment]].
+  - MacOS: [[set up MacOS environment|MacOS-Compiler-Environment]].
   - Fedora: [[set up the GNU toolchain|Fedora-compiler-environment]].
 
 Feel free to add instructions for your platform if they differ considerably from the above.
