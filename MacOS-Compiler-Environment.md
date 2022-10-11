@@ -42,3 +42,14 @@ Additional templates will be provided as we learn more about the needs of MacOS 
 Differences across versions of MacOS can cause unexpected problems which are difficult to predict.  For example, there may be incompatibilities between XCode tools and the GNU toolchain, such as installed by Homebrew.
 
 As issues arise, they will be documented on this page.
+
+### An old Mac (2017)
+
+During the build, I was getting stuff like:
+`clang: error: invalid version number in ‘-mmacosx-version-min=11.0’` from MacOS version 11.7.
+The answer suggested by Dr Google worked:
+
+```
+sudo rm -rf /Library/Developer/CommandLineTools
+sudo xcode-select --install
+```
