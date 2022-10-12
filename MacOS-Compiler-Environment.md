@@ -36,25 +36,10 @@ When building the Makefile with mkmf, you must select the appropriate MacOS temp
 
 For the M1 chip with OS12.0.1, the following changes were reuqired to the osx-gnu.mk makefile:
 
-git diff
-diff --git a/templates/osx-gnu.mk b/templates/osx-gnu.mk
-index 6be1067..42e448b 100644
---- a/templates/osx-gnu.mk
-+++ b/templates/osx-gnu.mk
-@@ -81,6 +81,7 @@ MAKEFLAGS += --jobs=$(shell sysctl -n hw.ncpu)
- 
- # Required Preprocessor Macros:
- CPPDEFS += -Duse_netCDF
-+CPPDEFS += -DHAVE_GETTID
- 
- # Additional Preprocessor Macros needed due to  Autotools and CMake
- 
-@@ -96,7 +97,7 @@ endif
- FPPFLAGS += $(shell nf-config --fflags)
- 
- # Base set of Fortran compiler flags
--FFLAGS := -fcray-pointer -fdefault-double-8 -fdefault-real-8 -Waliasing -ffree-line-length-none -fno-range-check
-+FFLAGS := -fcray-pointer -fdefault-double-8 -fdefault-real-8 -Waliasing -ffree-line-length-none -fno-range-check -fallow-invalid-boz -fallow-argument-mismatch
+*Add this line under `CPPDEFS += -Duse_netCDF':
+CPPDEFS += -DHAVE_GETTID
+*Change this line `FFLAGS := -fcray-pointer -fdefault-double-8 -fdefault-real-8 -Waliasing -ffree-line-length-none -fno-range-check' to:
+FFLAGS := -fcray-pointer -fdefault-double-8 -fdefault-real-8 -Waliasing -ffree-line-length-none -fno-range-check -fallow-invalid-boz -fallow-argument-mismatch
 
 Additional templates will be provided as we learn more about the needs of MacOS systems.
 
