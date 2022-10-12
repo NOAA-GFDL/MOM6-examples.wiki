@@ -12,7 +12,7 @@ Each release of Ubuntu has different version of the compilers and libraries. The
 - Ubuntu 16.04.07 "Xenial Xerus", use `mkmf/templates/linux-ubuntu-xenial-gnu.mk`
 - Ubuntu 14.04.06 "Trusty Tahr", use `mkmf/templates/linux-ubuntu-trusty-gnu.mk`
 
-The instructions below use "jammy" which have been tested on Ubuntu 22.04.01 LTS.
+The instructions below use "jammy" which have been tested on Ubuntu 22.04.01 LTS. Which distribution of Linux do you have? Try `cat /etc/*-release`.
 
 ## Setup a compiler environment on Ubuntu
 
