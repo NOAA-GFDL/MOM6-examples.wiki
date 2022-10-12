@@ -22,6 +22,8 @@ Execute the following commands to install the compilation prerequisites on an Ub
 sudo apt install make gfortran netcdf-bin libnetcdf-dev libnetcdff-dev openmpi-bin libopenmpi-dev
 ```
 
+If the above fails you might have to do `sudo apt update` first.
+
 ## Create a blank `env` file
 
 The following commands make use of a file `build/env` that can contain any local environment changes need for compilation:
