@@ -38,7 +38,7 @@ When building the Makefile with mkmf, you must select the appropriate MacOS temp
 * `macOS-gnu8-mpich3.mk`
 * `osx-gnu.mk`
 
-For the M1 chip with OS12.0.1, the following changes were reuqired to the osx-gnu.mk makefile:
+For the M1 chip with OS12.0.1, the following changes were reuqired to the `osx-gnu.mk` makefile:
 
 * Add this line under `CPPDEFS += -Duse_netCDF`:
 `CPPDEFS += -DHAVE_GETTID`
