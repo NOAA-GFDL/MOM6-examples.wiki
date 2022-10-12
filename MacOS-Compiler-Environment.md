@@ -22,7 +22,6 @@ Instructions for Homebrew are shown below.
 ```
 brew install make
 brew install gfortran
-brew unlink open-mpi
 brew install mpich
 brew install netcdf
 brew install netcdf-fortran
