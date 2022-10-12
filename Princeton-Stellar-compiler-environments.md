@@ -1,8 +1,10 @@
-# Setup compiler environment on _stellar_
+### Tips
 
-There is useful and concise documentation about how to use _stellar_ at https://researchcomputing.princeton.edu/systems/stellar .
+- There is useful and concise documentation about how to use _stellar_ at https://researchcomputing.princeton.edu/systems/stellar .
+- On _stellar_, you need to load the same modules on the compute nodes in order to run (because the libraries are dynamically linked).
+- A flexible way to access stellar is through the OnDemand web interface: https://mystellar.princeton.edu/ . To get a shell, use "Clusters->Shell Access".
 
-On _stellar_, you need to load the same modules on the compute nodes in order to run (because the libraries are dynamically linked).
+# Compiler environments on _stellar_
 
 ## GCC 8
 
@@ -26,6 +28,6 @@ Working modules are
 ```
 module load intel/2021.1.2 openmpi/intel-2021.1/4.1.0 hdf5/intel-2021.1/1.10.6 netcdf/intel-19.1/hdf5-1.10.6/4.7.4
 ```
-A customized mkmf template is needed. at this time.
+A customized mkmf template is needed at this time.
 
 [[Back to Getting Started|Getting-started#setting-up-the-compile-environment]]
