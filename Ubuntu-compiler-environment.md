@@ -71,8 +71,8 @@ mpirun -np 4 ../../build/ocean_only/MOM6
 
 ## Windows Subsystem for Linux (WSL)
 
-Windows now has well supported access to Linux distributions via the _Windows Subsystem for Linux_ (WSL). To install an Ubuntu distribution the simplest approach is via the "Windows Store":
-- Open the Windows Store from the Start Menu and search for "Ubuntu LTS" (LTS stands for long term support)
+Windows now has well supported access to Linux distributions via the _Windows Subsystem for Linux_ (WSL). To install an Ubuntu distribution the simplest approach is via the "Microsoft Store":
+- Open the Microsoft Store from the Start Menu and search for "Ubuntu LTS" (LTS stands for long term support)
 - Select a version (e.g. [Ubuntu 22.04.01 LTS](https://apps.microsoft.com/store/detail/ubuntu-22041-lts/9PN20MSR04DW)) and then click Install
 - In your Start Menu, there will now be a new "app" “Ubuntu 22.04.01 LTS” (or equivalent). YOu might find it under “Recently added” if you have that enabled. Click to start the app. This triggers the configuration of the linux instance.
 - You’ll be prompted to create a username and password (this is local to the linux installation and independent of the host and all other accounts). It should then provide a linux prompt.
