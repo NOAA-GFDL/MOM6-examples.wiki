@@ -29,6 +29,8 @@ brew install netcdf-fortran
 
 Note: make sure that brew is updated. In oder to run `brew update`, you may first need to run the command `git -C /usr/local/Homebrew/Library/Taps/homebrew/homebrew-core fetch --unshallow`
 
+Note 2: You may need to install Apple's command line developer tools by running `xcode-select --install`
+
 ## Compilation
 
 When building the Makefile with mkmf, you must select the appropriate MacOS template file.  Two are currently included:
