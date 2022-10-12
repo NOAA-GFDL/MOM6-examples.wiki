@@ -106,3 +106,13 @@ becomes
 ```
         input_filename = 'r'
 ```
+
+# Python environment
+
+Almost all the analysis examples above use python. Here's some steps to setup a working python environment that should work for the examples above:
+1. Find the appropriate bash script installer for your system from https://docs.conda.io/en/latest/miniconda.html#linux-installers and copy the URL
+2. Download the installer with _wget_, e.g. `wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh` where the second argument is the URL from step 1.
+3. Run the installer script with `bash Miniconda3-py39_4.12.0-Linux-x86_64.sh`, where the second argument is the name of the actual script you downloaded.
+4. Answer the questions. We recommended saying "Y" to updating your .bashrc.
+5. Create a python environment using `conda create -n mom6py jupyter xarray matplotlib numpy netcdf4`
+6. Launch a jupyter notebook with `jupyter notebook` and click the URL that appears in the terminal.
