@@ -36,9 +36,9 @@ When building the Makefile with mkmf, you must select the appropriate MacOS temp
 
 For the M1 chip with OS12.0.1, the following changes were reuqired to the osx-gnu.mk makefile:
 
-*Add this line under `CPPDEFS += -Duse_netCDF':
+* Add this line under `CPPDEFS += -Duse_netCDF':
 CPPDEFS += -DHAVE_GETTID
-*Change this line `FFLAGS := -fcray-pointer -fdefault-double-8 -fdefault-real-8 -Waliasing -ffree-line-length-none -fno-range-check' to:
+* Change this line `FFLAGS := -fcray-pointer -fdefault-double-8 -fdefault-real-8 -Waliasing -ffree-line-length-none -fno-range-check' to:
 FFLAGS := -fcray-pointer -fdefault-double-8 -fdefault-real-8 -Waliasing -ffree-line-length-none -fno-range-check -fallow-invalid-boz -fallow-argument-mismatch
 
 Additional templates will be provided as we learn more about the needs of MacOS systems.
