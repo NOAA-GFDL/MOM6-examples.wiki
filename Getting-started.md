@@ -226,6 +226,7 @@ The first step is to ensure that you have all the necessary prerequisite softwar
   - Windows: use the Windows Subsystem for Linux (WSL) section of [[Ubuntu compiler environment|Ubuntu-compiler-environment#windows-subsystem-for-linux-wsl]], then follow [[Ubuntu instructions|Ubuntu-compiler-environment]]
   - MacOS: [[set up MacOS environment|MacOS-Compiler-Environment]].
   - Fedora: [[set up the GNU toolchain|Fedora-compiler-environment]].
+  - Princeton's stellar [[compiler environments|Princeton-Stellar-compiler-environments]].
 
 Feel free to add instructions for your platform if they differ considerably from the above.
 
