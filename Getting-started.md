@@ -260,7 +260,7 @@ The above creates the file ```build/fms/Makefile``` which you can use to build t
 ```
 which creates the file `build/intel/shared/repro/libfms.a`. This is a library that we will link to after compiling the MOM6 source code.  Note that to create a debug compilation, change "repro" to "debug". To use the GNU compiler instead of Intel then change "intel.mk" to "gnu.mk".
 
-If these step fails then it's very likely that your build template - "ncrc-intel.mk" in this case - does not match your environment, please see [[Setting up build configuration|FAQ#how-to-set-up-a-build-configuration-file]]
+If these step fails then it's very likely that your build template - "ncrc-gnu.mk" in this case - does not match your environment, please see [[Setting up build configuration|FAQ#how-to-set-up-a-build-configuration-file]]
 
 ### Compiling MOM6 in ocean-only mode (without SIS2)
 
