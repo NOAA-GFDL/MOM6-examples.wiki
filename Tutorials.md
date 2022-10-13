@@ -115,4 +115,5 @@ Almost all the analysis examples above use python. Here's some steps to setup a 
 3. Run the installer script with `bash Miniconda3-py39_4.12.0-Linux-x86_64.sh`, where the second argument is the name of the actual script you downloaded.
 4. Answer the questions. We recommended saying "Y" to updating your .bashrc.
 5. Create a python environment using `conda create -n mom6py jupyter xarray matplotlib numpy netcdf4`
-6. Launch a jupyter notebook with `jupyter notebook` and click the URL that appears in the terminal.
+6. Activate the new environment `conda activate mom6py`
+7. Launch a jupyter notebook with `jupyter notebook` and click the URL that appears in the terminal.
