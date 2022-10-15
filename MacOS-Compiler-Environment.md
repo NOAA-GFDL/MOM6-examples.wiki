@@ -16,7 +16,7 @@ You will need the following dependencies to compile the model:
 * netCDF, with Fortran bindings
 * MPI (OpenMPI, MPICH)
 
-These can be installed with a package manager such as Homebrew or MacPorts.
+These can be installed with a package manager such as Homebrew or MacPorts.  Another option is to use a Conda environment.
 
 Instructions for Homebrew are shown below.
 ```
@@ -25,6 +25,11 @@ brew install gfortran
 brew install mpich
 brew install netcdf
 brew install netcdf-fortran
+```
+
+Many of the compilation instructions assume that an `env` file was created.  These errors can be suppressed with an empty file.
+```
+echo > build/env
 ```
 
 Note: make sure that brew is updated. In order to run `brew update`, you may first need to run the command `git -C /usr/local/Homebrew/Library/Taps/homebrew/homebrew-core fetch --unshallow`
