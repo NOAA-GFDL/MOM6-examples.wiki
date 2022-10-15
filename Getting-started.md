@@ -247,13 +247,17 @@ Alternatively, you could run those module commands once in your shell and omit t
 
 ### Compiling the FMS shared code
 
-It is best to compile the shared code separately from the model code (proves quicker when building multiple versions of the model). From the MOM6-examples/ directory:
+It is best to compile the shared code separately from the model code (proves quicker when building multiple versions of the model). 
+
+Instructions for Gaea are shown below:
 ```
 mkdir -p build/fms/
 (cd build/fms; rm -f path_names; \
 ../../src/mkmf/bin/list_paths -l ../../src/FMS; \
 ../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-gnu.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF" path_names)
 ```
+On your platform, replace ``ncrc-gnu.mk`` with the appropriate template file.
+
 The above creates the file ```build/fms/Makefile``` which you can use to build the fms library:
 ```
 (cd build/fms/; source ../env; make NETCDF=3 REPRO=1 libfms.a -j)
@@ -264,13 +268,15 @@ If these step fails then it's very likely that your build template - "ncrc-gnu.m
 
 ### Compiling MOM6 in ocean-only mode (without SIS2)
 
-With the FMS library compiled, you can now build the MOM6 code:
+With the FMS library compiled, you can now build the MOM6 code.  On Gaea:
 ```
 mkdir -p build/ocean_only/
 (cd build/ocean_only/; rm -f path_names; \
 ../../src/mkmf/bin/list_paths -l ./ ../../src/MOM6/{config_src/infra/FMS1,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,config_src/external,src/{*,*/*}}/ ; \
 ../../src/mkmf/bin/mkmf -t ../../src/mkmf/templates/ncrc-gnu.mk -o '-I../fms' -p MOM6 -l '-L../fms -lfms' path_names)
 ```
+As before, replace ``ncrc-gnu.mk`` with your template file.
+
 One can also use dynamic_nonsymmetric instead of dynamic_symmetric. This step creates the "pathnames" file, which lists the source code that will be compiled. One generally does NOT need to recreate the Makefile or path_names files. But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the path_names file.
 
 Finally, compile the MOM6 ocean-only model with:
