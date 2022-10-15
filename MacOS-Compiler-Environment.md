@@ -35,9 +35,9 @@ Note 2: You may need to install Apple's command line developer tools by running 
 
 When building the Makefile with mkmf, you must select the appropriate MacOS template file.  Three are currently included:
 
+* `osx-gcc10.mk`
 * `macOS-gnu8-mpich3.mk`
 * `osx-gnu.mk`
-* `osx-gcc10.mk`
 
 For the M1 chip with OS12.0.1, `osx-gcc10.mk` has been checked to work. Additional templates will be provided as we learn more about the needs of MacOS systems.
 
