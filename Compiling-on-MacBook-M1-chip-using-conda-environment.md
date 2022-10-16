@@ -52,7 +52,7 @@ Compile:
 
 `vi compileOcean.bash`
 
-copy the paste the following into it:
+copy paste the following into it:
 
 	#!/bin/bash
 	 
@@ -87,7 +87,7 @@ Compile:
 Restart your shell, or restart your laptop. 
 
 Launch the conda environment 
-conda activate mommy
+`conda activate mommy`
 
 and add the executable to your path:
 `export PATH="/Users/$USER/mom6_files/MOM6-examples/build/ocean_only/:$PATH"`
