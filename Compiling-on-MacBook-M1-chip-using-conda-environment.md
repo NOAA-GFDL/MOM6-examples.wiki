@@ -8,11 +8,11 @@ Assumption is that you have miniconda installed and are familiar with installing
 
  mommy is name of environment for MOM6. You can use a custom name. 
 
-`conda config --set channel_priority strict`
-`conda install -c conda-forge gfortran -y`
-`conda install -c conda-forge netcdf4 -y`
-`conda install -c conda-forge netcdf-fortran -y`
-`conda install -c conda-forge mpich -y`
+	conda config --set channel_priority strict
+	conda install -c conda-forge gfortran -y
+	conda install -c conda-forge netcdf4 -y
+	conda install -c conda-forge netcdf-fortran -y
+	conda install -c conda-forge mpich -y
 
 Create a folder 
 `mkdir ~/mom6_folder`
