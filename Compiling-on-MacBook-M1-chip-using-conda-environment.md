@@ -96,7 +96,8 @@ This has to be done every time you restart the shell or laptop. You can add the 
 # Running MOM6:
 
 To run MOM6, type this in your project folder:
-Go to folder:  >  cd /Users/$USER/mom6_files/MOM6-examples/ocean_only/double_gyre
+Go to folder:  
+`cd /Users/$USER/mom6_files/MOM6-examples/ocean_only/double_gyre`
 
 And then type:
 
