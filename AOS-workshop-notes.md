@@ -42,3 +42,7 @@ We will also launch a jupyter notebook using the mom6py conda environment create
 ```
 jupyter notebook
 ```
+
+## URL for FRE session
+
+https://github.com/raphaeldussin/simple_xml
