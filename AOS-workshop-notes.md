@@ -15,6 +15,12 @@ We ran the model with 4 cores:
 mpirun -n 4 ../../build/ocean_only/MOM6
 ```
 
+## Analyzing MOM6 session
+
+clone the github repo: https://github.com/raphaeldussin/MOM6_tutorial_analysis
+
+and follow the readme to install conda environment.
+
 ## For the session adapting an experiments
 
 We will step-by-step add the following lines (in addition to the above) to MOM_override:
