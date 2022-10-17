@@ -25,12 +25,12 @@ and follow the readme to install conda environment.
 
 We will step-by-step add the following lines (in addition to the above) to MOM_override:
 ```
+#override NIGLOBAL = 40
+#override NJGLOBAL = 40
 REENTRANT_Y = True
 #override JET_WIDTH = 1600.
 #override JET_HEIGHT = 300.
 #override BETA = 0.
-#override NIGLOBAL = 40
-#override NJGLOBAL = 40
 
 #override TOPO_CONFIG = "seamount"
 SEAMOUNT_DELTA = 0.7
