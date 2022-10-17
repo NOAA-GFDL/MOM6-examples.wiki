@@ -103,6 +103,8 @@ And then type:
 
 `/Users/$USER/mom6_folder/MOM6-examples/build/ocean_only/MOM6`
 
+Also see [[Running a test case|https://github.com/NOAA-GFDL/MOM6-examples/wiki/Getting-started#running-a-test-case]]
+
 If the model runs, some lines will be displayed. If ocean.stats file contains lines similar to this:
 
 	Step,       Day,  Truncs,      Energy/Mass,      Maximum CFL,  Mean sea level,   Total Mass,    Frac Mass Err
