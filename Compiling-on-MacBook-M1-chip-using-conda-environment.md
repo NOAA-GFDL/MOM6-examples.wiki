@@ -90,18 +90,18 @@ Launch the conda environment
 `conda activate mommy`
 
 and add the executable to your path:
-`export PATH="/Users/$USER/mom6_files/MOM6-examples/build/ocean_only/:$PATH"`
+`export PATH="/Users/$USER/mom6_folder/MOM6-examples/build/ocean_only/:$PATH"`
 This has to be done every time you restart the shell or laptop. You can add the path to your .zshrc file to avoid adding path every time.
 
 # Running MOM6:
 
 To run MOM6, type this in your project folder:
 Go to folder:  
-`cd /Users/$USER/mom6_files/MOM6-examples/ocean_only/double_gyre`
+`cd /Users/$USER/mom6_folder/MOM6-examples/ocean_only/double_gyre`
 
 And then type:
 
-`/Users/$USER/mom6_files/MOM6-examples/build/ocean_only/MOM6`
+`/Users/$USER/mom6_folder/MOM6-examples/build/ocean_only/MOM6`
 
 If the model runs, some lines will be displayed. If ocean.stats file contains lines similar to this:
 
