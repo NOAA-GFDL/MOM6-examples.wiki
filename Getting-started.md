@@ -236,7 +236,7 @@ The following instructions are for GFDL's HPC "Gaea" using the Intel compiler wi
 We'll create an "env" file for convenience, which is sourced at each compile step below. This one works only on _Gaea_ so be sure to create one appropriate for your platform (see previous [section](Getting-started#setting-up-the-compile-environment)):
 ```
 mkdir build
-cat > env << EOFA
+cat > build/env << EOFA
 module unload PrgEnv-pgi PrgEnv-intel PrgEnv-gnu darshan
 module unload PrgEnv-pgi PrgEnv-intel PrgEnv-gnu
 module load PrgEnv-gnu
