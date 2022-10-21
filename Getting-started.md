@@ -231,7 +231,7 @@ The first step is to ensure that you have all the necessary prerequisite softwar
 
 Feel free to add instructions for your platform if they differ considerably from the above.
 
-The following instructions are for GFDL's HPC "Gaea" using the Intel compiler within the Cray's Gnu programming environment. They will need adapting to work on other platforms.
+The following instructions are for GFDL's HPC "Gaea" using the GCC compiler within Cray's programming environment. They will need adapting to work on other platforms.
 
 We'll create an "env" file for convenience, which is sourced at each compile step below. This one works only on _Gaea_ so be sure to create one appropriate for your platform (see previous [section](Getting-started#setting-up-the-compile-environment)):
 ```
