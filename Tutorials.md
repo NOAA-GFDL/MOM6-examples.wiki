@@ -1,5 +1,9 @@
 # Tutorials
 
+## Slides and videos
+
+- Building MOM6 (from the 2022 AOS MOM6 tutorial): [slides](https://www.marshallward.org/mom6workshop/build.html#/title-slide) and [video](https://youtu.be/xuqjV1OYjbI)
+
 ## Explanatory Jupyter notebooks
 
 The following jupyter notebooks (formerly IPython) illustrate some analysis of MOM6 output with explanation. You can peruse the notebooks on GitHub by navigating through [MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/tree/dev/gfdl).
