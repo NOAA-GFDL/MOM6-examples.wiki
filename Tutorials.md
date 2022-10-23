@@ -1,6 +1,9 @@
 # Slides and videos
 
 - Building MOM6 (from the 2022 AOS MOM6 tutorial): [slides](https://www.marshallward.org/mom6workshop/build.html#/title-slide) and [video](https://youtu.be/xuqjV1OYjbI)
+- MOM6 equations (from the 2022 AOS MOM6 tutorial): [video](https://youtu.be/D_J8eg3G80o)
+- Running and controlling MOM6 (from the 2022 AOS MOM6 tutorial): [video](https://youtu.be/94m3CMTwJ1E)
+- Analyzing MOM6 output (from the 2022 AOS MOM6 tutorial)
 
 # Explanatory Jupyter notebooks
 
