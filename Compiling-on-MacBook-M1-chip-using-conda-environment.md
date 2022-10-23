@@ -18,7 +18,7 @@ Create a folder
 `mkdir ~/mom6_folder`
 `cd ~/mom6_folder`
 
-Git clone MOM6_examples into it. 
+Git clone MOM6_examples. 
 
 Create a Directory: mkdir Datasets
 And download datasets from the gfdl ftp server into it. Downloading might take 20-30 mins. 
@@ -33,7 +33,7 @@ mom6_folder/MOM6-examples/src/mkmf/templates/osx-gcc10.mk
 Create a compile script 
 `vi compileFMS.bash `
 
-and copy paste the following into it:
+and copy paste the following:
 
     #!/bin/bash
  
@@ -52,7 +52,7 @@ Compile:
 
 `vi compileOcean.bash`
 
-copy paste the following into it:
+copy paste the following:
 
 	#!/bin/bash
 	 
