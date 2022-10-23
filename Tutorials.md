@@ -1,10 +1,8 @@
-# Tutorials
-
-## Slides and videos
+# Slides and videos
 
 - Building MOM6 (from the 2022 AOS MOM6 tutorial): [slides](https://www.marshallward.org/mom6workshop/build.html#/title-slide) and [video](https://youtu.be/xuqjV1OYjbI)
 
-## Explanatory Jupyter notebooks
+# Explanatory Jupyter notebooks
 
 The following jupyter notebooks (formerly IPython) illustrate some analysis of MOM6 output with explanation. You can peruse the notebooks on GitHub by navigating through [MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/tree/dev/gfdl).
 
@@ -27,7 +25,7 @@ And then open the URL posted in the output (if it doesn't open automatically).
 | [Choke point transports in OM4](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ice_ocean_SIS2/OM4_025/OM4_Sections_Transport.ipynb) | [MOM6-examples/ice_ocean_SIS2/OM4_025/](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ice_ocean_SIS2) | From early in OM4 development |
 | [Single column physics comparison](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/single_column/single%20column%20comparison.ipynb) | [MOM6-examples/ocean_only/single_column/](https://github.com/NOAA-GFDL/MOM6-examples/blob/dev/gfdl/ocean_only/single_column/) | Compares three boundary layer schemes for a BATS profile |
 
-## Anatomy of an example directory
+# Anatomy of an example directory
 
 The directories corresponding to individual examples follow a common pattern of contents. Examples that have no binary input data typically look like:
 ```
@@ -63,7 +61,7 @@ When you run the models you will so other files appear:
 - RESTART/* - restart files. The model will fail with an error if the RESTART directory does not exist.
 - fort.*, exitcode, _read_error.nml - are written by FMS code and can usually be ignored.
 
-## Running and changing the "benchmark" test
+# Running and changing the "benchmark" test
 
 As outlined in [[Getting started|Getting-started#running-the-model]] obtain an interactive shell on batch nodes:
 ```
@@ -76,8 +74,8 @@ mkdir -p RESTART
 aprun -n 8 ../../build/intel/ocean_only/repro/MOM6
 ```
 
-### Altering the benchmark test
-#### Domain size
+## Altering the benchmark test
+### Domain size
 
 The benchmark test case is an example of a regional ocean model with two (hypothetical) ocean basins connected via a channel. The idealized shape of the basins (i.e., ocean mask), topography and grids are generated at run-time so there is no need for input grid files. The initial conditions are also set at runtime.
 
@@ -100,7 +98,7 @@ cat << EOF >> input.nml
         days = 20 /
 EOF
 ```
-#### Restarts
+ Restarts
 
 The model will write the model state to the RESTART directory at the end of the run. To restart the model, copy the files from the RESTART directory to the INPUT directory. You also need to edit the input.nml file so that:
 ```
