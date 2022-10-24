@@ -5,6 +5,7 @@
 - Running and controlling MOM6 (from the 2022 AOS MOM6 tutorial): [slides](https://1drv.ms/p/s!Ah_yQm5hittCrCxndAKtrkQbLeuy?e=psgVua) and [video](https://youtu.be/94m3CMTwJ1E)
 - Time-stepping algorithms (from the 2022 AOS MOM6 tutorial): [video](https://youtu.be/JKMwd8VXYcU)
 - Analyzing MOM6 output (from the 2022 AOS MOM6 tutorial)
+- 2020 CESM MOM6 webinar series: [slides](https://www.cesm.ucar.edu/events/2020/MOM6/) and [videos](https://www.cesm.ucar.edu/events/2020/MOM6/) 
 
 # Explanatory Jupyter notebooks
 
