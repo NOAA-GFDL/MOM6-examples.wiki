@@ -9,8 +9,17 @@
 - Analyzing MOM6 output: [repo](https://github.com/raphaeldussin/MOM6_tutorial_analysis) and [video](https://youtu.be/SUMjB5jX_dE)
 
 ### 2020 CESM MOM6 webinar series
-(Slides at https://github.com/NCAR/MOM6-webinars)
-- [videos](https://www.cesm.ucar.edu/events/2020/MOM6/) 
+(see https://github.com/NCAR/MOM6-webinars for slides and https://www.cesm.ucar.edu/events/2020/MOM6/ for more info)
+- A Primer on the Vertical Lagrangian Remap Method (Stephen Griffies) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Griffies.pdf)
+- Using MOM6 (Alistair Adcroft) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Adcroft.pdf)
+- Current simulation with MOM6 in CESM (Gustavo Marques) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Marques.pdf)
+- Using MOM6 in CESM (Alper Altuntas) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Altuntas.pdf)
+- GFDL's OM4 (Alistair Adcroft) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Adcroft-2.pdf)
+- An Overview of MOM6 Algorithms (Robert Hallberg) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Hallberg.pdf)
+- A novel implementation of neutral diffusion (Andrew Shao) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Shao.pdf)
+- Analyzing MOM6 using a xarray/dask/zarr software stack (Raphael Dussin) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Dussin.pdf)
+- A Comparison of Twin MOM6 and HYCOM Eddy-Resolving Global Ocean Simulations (Alan Wallcraft) [slides](https://www.cesm.ucar.edu/events/2020/MOM6/files/2020-MOM6-Wallcraft.pdf)
+- ...
 
 ### Presentation to Taiwan's Central Weather Bureau (by Andrew Shao)
 - [MOM6 Capability Overview, Time Stepping, and ALE](https://docs.google.com/presentation/d/193cl3x7roaF4nuww8d3d694RIYoowEp26j7lLJql4hs/edit?usp=sharing)
