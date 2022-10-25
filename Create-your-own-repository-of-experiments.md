@@ -33,7 +33,7 @@ git checkout -b my_dev_branch
 Now add the software and source code needed to build an ocean-only model:
 ```bash
 git submodule init
-git submodule add https://github.com/NOAA-GFDL/mkmf.git src/mkmf
+git submodule add https://github.com/mom-ocean/mkmf.git src/mkmf
 git submodule add https://github.com/NOAA-GFDL/FMS.git src/FMS
 git submodule add git@github.com:my_github_account_name/MOM6.git src/MOM6
 ```
