@@ -81,6 +81,7 @@ git submodule add https://github.com/NOAA-GFDL/atmos_null.git src/atmos_null
 git submodule add https://github.com/NOAA-GFDL/coupler.git src/coupler
 git submodule add https://github.com/NOAA-GFDL/land_null.git src/land_null
 git submodule add https://github.com/NOAA-GFDL/icebergs.git src/icebergs
+git submodule add https://github.com/NOAA-GFDL/ice_param.git src/ice_param
 ```
 
 Let's commit these additions:
