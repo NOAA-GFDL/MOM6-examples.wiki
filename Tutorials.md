@@ -1,11 +1,21 @@
 # Slides and videos
 
-- Building MOM6 (from the 2022 AOS MOM6 tutorial): [slides](https://www.marshallward.org/mom6workshop/build.html#/title-slide) and [video](https://youtu.be/xuqjV1OYjbI)
-- MOM6 equations (from the 2022 AOS MOM6 tutorial): [video](https://youtu.be/D_J8eg3G80o)
-- Running and controlling MOM6 (from the 2022 AOS MOM6 tutorial): [slides](https://1drv.ms/p/s!Ah_yQm5hittCrCxndAKtrkQbLeuy?e=psgVua) and [video](https://youtu.be/94m3CMTwJ1E)
-- Time-stepping algorithms (from the 2022 AOS MOM6 tutorial): [video](https://youtu.be/JKMwd8VXYcU)
-- Analyzing MOM6 output (from the 2022 AOS MOM6 tutorial)
-- 2020 CESM MOM6 webinar series: [slides](https://www.cesm.ucar.edu/events/2020/MOM6/) and [videos](https://www.cesm.ucar.edu/events/2020/MOM6/) 
+### 2022 AOS MOM6 tutorial
+- Building MOM6: [slides](https://www.marshallward.org/mom6workshop/build.html#/title-slide) and [video](https://youtu.be/xuqjV1OYjbI)
+- MOM6 equations: [video](https://youtu.be/D_J8eg3G80o)
+- Running and controlling MOM6: [slides](https://1drv.ms/p/s!Ah_yQm5hittCrCxndAKtrkQbLeuy?e=psgVua) and [video](https://youtu.be/94m3CMTwJ1E)
+- Time-stepping algorithms: [video](https://youtu.be/JKMwd8VXYcU)
+- Parameterizations in MOM6: [slides](https://1drv.ms/p/s!Ah_yQm5hittCrDKsz3cD6lxZdvQh?e=ytIB69) and [video](https://youtu.be/10wDSTyk2kI)
+- Analyzing MOM6 output: video
+
+### 2020 CESM MOM6 webinar series
+(Slides at https://github.com/NCAR/MOM6-webinars)
+- [videos](https://www.cesm.ucar.edu/events/2020/MOM6/) 
+
+### Presentation to Taiwan's Central Weather Bureau (by Andrew Shao)
+- [MOM6 Capability Overview, Time Stepping, and ALE](https://docs.google.com/presentation/d/193cl3x7roaF4nuww8d3d694RIYoowEp26j7lLJql4hs/edit?usp=sharing)
+- [Horizontal parameterizations](https://drive.google.com/open?id=1V5Lb1nIK0S1DMarZjrWvNeBx0GrBOJPeQ-nVCq_J0W8)
+- [Vertical parameterizations](https://drive.google.com/open?id=18zIveDRGOitefc5tiJJBvlN4u4Y_vLkTX_mtMZDykZ0)
 
 # Explanatory Jupyter notebooks
 
