@@ -12,6 +12,7 @@
 
 **[[Tutorials]]**
 
+* [[Slides and videos|Tutorials#slides-and-vidoes]]
 * [[Jupyter notebooks|Tutorials#explanatory-jupyter-notebooks]]
 * [[Anatomy of run directory|Tutorials#anatomy-of-an-example-directory]]
 * [[Modifying an example|Tutorials#running-and-changing-the-benchmark-test]]
