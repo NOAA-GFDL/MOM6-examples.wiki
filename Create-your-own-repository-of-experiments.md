@@ -36,6 +36,7 @@ git submodule init
 git submodule add https://github.com/mom-ocean/mkmf.git src/mkmf
 git submodule add https://github.com/NOAA-GFDL/FMS.git src/FMS
 git submodule add git@github.com:my_github_account_name/MOM6.git src/MOM6
+git submodule update --init --recursive
 ```
 Note that we used the "https" transfer protocol for repositories which we never expect to need to fork and push to (i.e. read-only). For the MOM6 repository we used the git transfer protocol and pointed to your fork (replace "my_github_account_name" with your GitHub account name). If you don't have or want your own fork of MOM6, then replace the url with "https://github.com/NOAA-GFDL/MOM6.git".
 
