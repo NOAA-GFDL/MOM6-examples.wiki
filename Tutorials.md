@@ -7,6 +7,7 @@
 - Time-stepping algorithms: [video](https://youtu.be/JKMwd8VXYcU)
 - Parameterizations in MOM6: [slides](https://1drv.ms/p/s!Ah_yQm5hittCrDKsz3cD6lxZdvQh?e=ytIB69) and [video](https://youtu.be/10wDSTyk2kI)
 - Analyzing MOM6 output: [repo](https://github.com/raphaeldussin/MOM6_tutorial_analysis) and [video](https://youtu.be/SUMjB5jX_dE)
+- Create your own experiment: [video](https://youtu.be/2WIr7uzBRpo)
 
 ### 2020 CESM MOM6 webinar series
 (see https://github.com/NCAR/MOM6-webinars for slides and https://www.cesm.ucar.edu/events/2020/MOM6/ for more info)
