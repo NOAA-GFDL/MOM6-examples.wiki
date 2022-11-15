@@ -284,7 +284,7 @@ Finally, compile the MOM6 ocean-only model with:
 ```
 (cd build/ocean_only/; source ../env; make REPRO=1 MOM6 -j)
 ```
-If successful you should now have an ocean executable: `build/intel/ocean_only/repro/MOM6`.
+If successful you should now have an ocean executable: `build/ocean_only/MOM6`.
 
 #### Comments
 
@@ -312,7 +312,7 @@ Finally, compile the MOM6 sea-ice ocean coupled model with:
 ```
 (cd build/ice_ocean_SIS2/; source ../env; make REPRO=1 MOM6 -j)
 ```
-A successful compilation will yield the file `build/intel/ice_ocean_SIS2/repro/MOM6`.
+A successful compilation will yield the file `build/ice_ocean_SIS2/MOM6`.
 
 ## Running a test case
 
