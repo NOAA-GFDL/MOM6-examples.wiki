@@ -58,7 +58,7 @@ git submodule update tools/python/MIDAS
 ```
 Knowing this, you can avoid downloading various of the submodules. For instance, you could just clone MOM6-examples and none of the submodules by stopping before the ```git submodule init```.
 
-Note that MOM6 also has a sub-module (CVmix). If you haven't used a recursive clone or update and `src/MOM6/pkg/CVmix-src` is empty, it should be initialized and updated independently.
+Note that MOM6 also has a sub-module (CVmix). If you haven't used a recursive clone or update and `src/MOM6/pkg/CVMix-src` is empty, it should be initialized and updated independently.
 ```bash
 cd src/MOM6
 git submodule init
