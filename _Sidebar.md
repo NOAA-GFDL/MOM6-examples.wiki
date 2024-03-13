@@ -38,6 +38,7 @@
 
 * [[Model configuration|Technical-documentation#model-configuration]]
 * [MOM6 parameter system](https://github.com/NOAA-GFDL/MOM6/wiki/MOM6-run-time-parameter-system)
+* [[Open Boundary Conditions]]
 * [Doxygen](https://github.com/NOAA-GFDL/MOM6/wiki/Doxygen)
 * [[Other Publications|Technical-documentation#other-relevant-publications]]
 
