@@ -18,7 +18,7 @@ Most of the source code is hosted on GitHub. Check that `git` is setup on your m
 
 All files need to be visible to the compute nodes on your machine. For example on the _gaea_ platform the files are best placed on the lustre file system. Be aware that many parts of the lustre file system are swept (i.e., your files are erased). To avoid having files swept, it is best to use the unswept area, e.g.:
 ```
-cd /lustre/f2/dev/$USER/
+cd /gpfs/f5/gfdl_o/scratch/$USER/
 ```
 Note that the lustre file system is **NOT** backed up. The home file system is backed up but of limited size, and since it is not visible from the compute nodes, using home is more difficult.
 
@@ -178,7 +178,7 @@ Follow the instructions below to create a `.datasets` link.
 ```bash
 cd MOM6-examples/
 
-ln -sf /lustre/f2/pdata/gfdl/gfdl_O/datasets .datasets
+ln -sf /gpfs/f5/gfdl_o/world-shared/datasets .datasets
 ```
 You only have to do this once.
 
@@ -334,9 +334,9 @@ mkdir -p RESTART
 ### Running on Gaea
 
 On _gaea_ you will be logged into a front-end node on which you compiled. The model executable can only execute in parallel on the compute nodes. The executable is loaded onto the compute nodes with the `srun` command which is invoked from a batch node. Job scripts (batch scripts) run on the batch nodes and are normally  submitted from the front-end nodes. In brief:
-* Front-end nodes - can see `/home` and `/lustre/f2`. Use for editing, compiling and submitting jobs.
-* Batch nodes - can see `/home` and `/lustre/f2`. Use for launching the executable with `srun`.
-* Compute nodes - can only see `/lustre/f2`.
+* Front-end nodes - can see `/home` and `/gpfs/f5`. Use for editing, compiling and submitting jobs.
+* Batch nodes - can see `/home` and `/gpfs/f5`. Use for launching the executable with `srun`.
+* Compute nodes - can only see `/gpfs/f5`.
 * Use `srun` instead of `mpirun`.
 
 #### 1. Interactively
@@ -355,7 +355,7 @@ to get a session with 360 (10x36) processors for 1 hour. If you want to use the 
 salloc --x11=first -q interactive --cluster c4 -N 2
 ```
 
-Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `srun` should be on `/lustre/f2`, which is why we suggest working on the /lustre file-system when setting up MOM6. Running the model (here on 60 cores) is then done with:
+Although this shell can see /home the executable will not be able to. Therefore the directory in which you run `srun` should be on `/gpfs/f5`, which is why we suggest working on the /lustre file-system when setting up MOM6. Running the model (here on 60 cores) is then done with:
 
 ```
 srun -n 60 ./MOM6 
