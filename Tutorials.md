@@ -3,9 +3,9 @@
 ### 2022 AOS MOM6 tutorial
 1. Building MOM6: [slides](https://www.marshallward.org/mom6workshop/build.html#/title-slide) and [video](https://youtu.be/xuqjV1OYjbI)
 1. MOM6 equations: [video](https://youtu.be/D_J8eg3G80o)
-1. Running and controlling MOM6: [slides](https://1drv.ms/p/s!Ah_yQm5hittCrCxndAKtrkQbLeuy?e=psgVua) and [video](https://youtu.be/94m3CMTwJ1E)
+1. Running and controlling MOM6: [slides](https://1drv.ms/p/s!Ah_yQm5hittCuXaSJuem3wqAUAJc?e=WbqCNX)
 1. Time-stepping algorithms: [video](https://youtu.be/JKMwd8VXYcU)
-1. Parameterizations in MOM6: [slides](https://1drv.ms/p/s!Ah_yQm5hittCrDKsz3cD6lxZdvQh?e=ytIB69) and [video](https://youtu.be/10wDSTyk2kI)
+1. Parameterizations in MOM6: [slides](https://1drv.ms/p/s!Ah_yQm5hittCuXcQJiqVq9CJi6As?e=TmLLwp) and [video](https://youtu.be/10wDSTyk2kI)
 1. Analyzing MOM6 output: [repo](https://github.com/raphaeldussin/MOM6_tutorial_analysis) and [video](https://youtu.be/SUMjB5jX_dE)
 1. Create your own experiment: [video](https://youtu.be/2WIr7uzBRpo)
 
