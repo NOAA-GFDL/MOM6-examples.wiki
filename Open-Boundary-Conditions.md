@@ -145,24 +145,91 @@ If a domain is reentrant, there is a potential need for boundary segments to exi
 
 One can now add tides to an open boundary, documented in the [PR adding tides](https://github.com/mom-ocean/MOM6/pull/1191). MOM6 can internally compute the tides you ask for. A specification involving the eight major constituents as well as two long-period tides is as follows:
 
-*   OBC_TIDE_N_CONSTITUENTS = 10    ! default = 0
-*   OBC_TIDE_CONSTITUENTS = "M2,S2,N2,K2,K1,O1,P1,Q1,MM,MF" !
-*   OBC_TIDE_ADD_EQ_PHASE = True    !   [Boolean] default = False
-*   OBC_TIDE_ADD_NODAL = True       !   [Boolean] default = False
-*   OBC_TIDE_REF_DATE = 1980, 1, 1  !
-*   OBC_TIDE_NODAL_REF_DATE = 1980, 7, 2 ! default = 0
+```OBC_NUMBER_OF_SEGMENTS = 4
+OBC_SEGMENT_001 = "J=N,I=N:0,FLATHER,ORLANSKI"
+OBC_SEGMENT_002 = "J=0,I=0:N,FLATHER,ORLANSKI"
+OBC_SEGMENT_003 = "I=N,J=0:N,FLATHER,ORLANSKI"
+OBC_SEGMENT_004 = "I=0,J=N:0,FLATHER,ORLANSKI"
+OBC_TIDE_N_CONSTITUENTS = 10
+OBC_TIDE_CONSTITUENTS = "M2,S2,N2,K2,K1,O1,P1,Q1,MF,MM"
+OBC_SEGMENT_001_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0,Uamp=file:tides_obc.nc(uamp),Uphase=file:tides_obc.nc(uphase),Vamp=file:tides_obc.nc(vamp),Vphase=file:tides_obc.nc(vphase),SSHamp=file:tides_obc.nc(zamp),SSHphase=file:tides_obc.nc(zphase)"
+OBC_SEGMENT_002_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0,Uamp=file:tides_obc.nc(uamp),Uphase=file:tides_obc.nc(uphase),Vamp=file:tides_obc.nc(vamp),Vphase=file:tides_obc.nc(vphase),SSHamp=file:tides_obc.nc(zamp),SSHphase=file:tides_obc.nc(zphase)"
+OBC_SEGMENT_003_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0,Uamp=file:tides_obc.nc(uamp),Uphase=file:tides_obc.nc(uphase),Vamp=file:tides_obc.nc(vamp),Vphase=file:tides_obc.nc(vphase),SSHamp=file:tides_obc.nc(zamp),SSHphase=file:tides_obc.nc(zphase)"
+OBC_SEGMENT_004_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0,Uamp=file:tides_obc.nc(uamp),Uphase=file:tides_obc.nc(uphase),Vamp=file:tides_obc.nc(vamp),Vphase=file:tides_obc.nc(vphase),SSHamp=file:tides_obc.nc(zamp),SSHphase=file:tides_obc.nc(zphase)"
+BRUSHCUTTER_MODE = True
+```
 
 This is independent of and in addition to the body force tides which were developed for the global model. It can make sense to specify both kinds of tidal forcing for regional domains.
 
-More on the tides from Andrew Ross:
- > OBC_TIDE_NODAL_REF_DATE should be updated every year or so as the model goes forward. 
+This setting expects a netCDF file `tides_obc.nc` in the input directory. It has to contain the relevant information in a specific format:
+
+* The first dimension has to be the time (even if tidal amplitudes and phases are constant over time).
+* The second dimenstion has to be the tidal constituent. Its length has to be identical to OBC_TIDE_N_CONSTITUENTS and the order of the constituents has to be identical to what is given by OBC_TIDE_CONSTITUENTS.
+* The third and fourth dimensions are the spatial dimensions.
+* The variables have to be named uamp_segment_001, uamp_segment_002, ..., uphase_segment_001, uphase_segment_002, ..., etc.
+* For tides it is recommended to use `BRUSHCUTTER_MODE = True`, which means that the OBCs are expected on the supergrid (see [here](https://gist.github.com/adcroft/c1e207024fe1189b43dddc5f1fe7dd6c) for the MOM6 grid convention).
+
+This output of ncdump helps in understanding how a tidal OBC file has to look like for a grid with 1000 x 1000 grid points (only containing the forcing for uamp, the forcing for the other variables has to provided with the same dimensions):
+
+```
+netcdf init {
+dimensions:
+	layer = 75 ;
+	latitude = 1000 ;
+	longitude = 1000 ;
+	latitude_super = 2001 ;
+	longitude_super = 2001 ;
+	time = UNLIMITED ; // (2 currently)
+	constituent = 10 ;
+	single_point = 1 ;
+variables:
+	double time(time) ;
+		time:long_name = "julian day (UT)" ;
+		time:calendar = "julian" ;
+		time:units = "days since 1990-01-01 00:00:00" ;
+		time:field = "time, scalar, series" ;
+		time:conventions = "relative julian days with decimal part (as parts of the day )" ;
+		time:axis = "T" ;
+	double latitude(latitude) ;
+		latitude:units = "degrees_north" ;
+		latitude:long_name = "latitude" ;
+	double longitude(longitude) ;
+		longitude:units = "degrees_east" ;
+		longitude:long_name = "longitude" ;
+	double latitude_super(latitude_super) ;
+		latitude_super:units = "degrees_north" ;
+		latitude_super:long_name = "latitude_super" ;
+	double longitude_super(longitude_super) ;
+		longitude_super:units = "degrees_east" ;
+		longitude_super:long_name = "longitude_super" ;
+	double uamp_segment_001(time, constituent, single_point, longitude_super) ;
+		uamp_segment_001:_FillValue = 2147483647. ;
+		uamp_segment_001:units = "m s-1" ;
+		uamp_segment_001:long_name = "eastward_current_tidal_amplitude" ;
+	double uamp_segment_002(time, constituent, single_point, longitude_super) ;
+		uamp_segment_002:_FillValue = 2147483647. ;
+		uamp_segment_002:units = "m s-1" ;
+		uamp_segment_002:long_name = "eastward_current_tidal_amplitude" ;
+	double uamp_segment_003(time, constituent, latitude_super, single_point) ;
+		uamp_segment_003:_FillValue = 2147483647. ;
+		uamp_segment_003:units = "m s-1" ;
+		uamp_segment_003:long_name = "eastward_current_tidal_amplitude" ;
+	double uamp_segment_004(time, constituent, latitude_super, single_point) ;
+		uamp_segment_004:_FillValue = 2147483647. ;
+		uamp_segment_004:units = "m s-1" ;
+		uamp_segment_004:long_name = "eastward_current_tidal_amplitude" ;
+}
+```
+It is also possible to use separate netCDF files for the different OBC segments.
+
+More on the tides from Andrew Ross (independent on OBCs):
+ > TIDE_NODAL_REF_DATE should be updated every year or so as the model goes forward. 
 
 > TIDE_REF_DATE should not need to be changed as the model runs. It should just be a date within ~100 years of your model run to make the tide calculations more accurate. I pick January 1 on the very first year of the full model run, as you currently have. To get accurate tidal forcing you also need TIDE_USE_EQ_PHASE = True.
 
-> You shouldn't need to change OBC_TIDE_REF_DATE as the mode runs either, but what you set it to depends on how the phases in your tidal boundary conditions are defined:
-> 1. If the phase is a lag relative to the equilibrium tide at 0° longitude, you should set OBC_TIDE_ADD_EQ_PHASE = True (this adds a calculation of the phase of the equilibrium tide at 0°) and set OBC_TIDE_REF_DATE to a date sometime close to your model run (I also pick the first January 1). 
-> 2. If the phase is a lag relative to a local model time, you should set OBC_TIDE_ADD_EQ_PHASE = False and set OBC_TIDE_REF_DATE to the local time. 
-
+> You shouldn't need to change TIDE_REF_DATE as the mode runs either, but what you set it to depends on how the phases in your tidal boundary conditions are defined:
+> 1. If the phase is a lag relative to the equilibrium tide at 0° longitude, you should set TIDE_USE_EQ_PHASE = True (this adds a calculation of the phase of the equilibrium tide at 0°) and set TIDE_REF_DATE to a date sometime close to your model run (I also pick the first January 1). 
+> 2. If the phase is a lag relative to a local model time, you should set TIDE_USE_EQ_PHASE = False and set TIDE_REF_DATE to the local time. 
 
 ### Under construction:
 
