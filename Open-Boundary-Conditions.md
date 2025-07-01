@@ -222,7 +222,7 @@ variables:
 ```
 It is also possible to use separate netCDF files for the different OBC segments.
 
-More on the tides from Andrew Ross (independent on OBCs):
+More on the tides from Andrew Ross (independent of OBCs):
  > TIDE_NODAL_REF_DATE should be updated every year or so as the model goes forward. 
 
 > TIDE_REF_DATE should not need to be changed as the model runs. It should just be a date within ~100 years of your model run to make the tide calculations more accurate. I pick January 1 on the very first year of the full model run, as you currently have. To get accurate tidal forcing you also need TIDE_USE_EQ_PHASE = True.
