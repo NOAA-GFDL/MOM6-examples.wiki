@@ -4,6 +4,8 @@ The boundaries pass from q-point to q-point. Each boundary segment is specified 
 
 The boundaries can be either specified or computed based on a radiation-type condition, possibly with nudging as well. There is one grid cell of ocean outside an open boundary. It is best to have land beyond that which can be filled in by the model if you use the MASK_OUTSIDE_OBCS option.
 
+For setting up regional domains of MOM6, the [regional-mom6 package](https://github.com/COSIMA/regional-mom6) by COSIMA is a good resource, especially the demo cases included there can be useful.
+
 ## The old way
 
 There was a "Flather" option for each of the four sides of the domain, which applied boundary conditions to the flow normal to the corresponding side. It applied these conditions to both the baroclinic and barotropic velocities, Orlanski and Flather, respectively. It is no longer available, however picking the "FLATHER, ORLANSKI" options is meant to reproduce the old answers.
