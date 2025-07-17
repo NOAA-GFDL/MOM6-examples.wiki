@@ -24,7 +24,7 @@ We start by setting the number of segments:
 
 For each segment, there's a range of i or j at a fixed j or i. Set the fixed value first, then the range. The index order for the range will give the direction, going around the domain in a counter-clockwise direction.
 
-Once the location of the boundary is set, determine its type. Up to five descriptive words can be used. Some examples:
+Once the location of the boundary is set, determine its type. Up to eight descriptive words can be used. Some examples:
 
 *   OBC_SEGMENT_001 = "I=0,J=23:1,SIMPLE"
 *   OBC_SEGMENT_002 = "J=45,I=5:15,FLATHER, OBLIQUE, NUDGED"
