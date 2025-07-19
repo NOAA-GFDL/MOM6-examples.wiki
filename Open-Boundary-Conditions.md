@@ -81,7 +81,11 @@ Note that FLATHER and NUDGED imply the need for boundary values, barotropic and 
 *   OBC_SEGMENT_001_DATA = “TEMP=file:xyz_%y.nc(theta),SALT=...”
 *   OBC_SEGMENT_003_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0
 
-For the first example, the value in parentheses is the name of the variable in the file. Values of 0.0 on the boundary for U, V and SSH are the default.
+For the first example, the value in parentheses is the name of the variable in the file. Values of 0.0 on the boundary for U, V and SSH are the default. The dimensions of the variables in the file have to be in a certain order, namely
+
+* time, vertical dimension, horizontal dimension 1, horizontal dimension 2.
+
+For the sea surface height field, the vertical dimension does not apply. Note that for all variables (apart from sea surface height) a layer thickness variable dz_<variable_name>\_segment\_<00n> also has to be included in the file. Their dimensions have to be vertical dimension, horizontal dimension 1, horizontal dimension 2.
 
 Boundary values can also come from user code, for example:
 
