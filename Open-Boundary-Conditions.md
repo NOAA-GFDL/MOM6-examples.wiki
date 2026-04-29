@@ -4,7 +4,7 @@ The boundaries pass from q-point to q-point. Each boundary segment is specified 
 
 The boundaries can be either specified or computed based on a radiation-type condition, possibly with nudging as well. There is one grid cell of ocean outside an open boundary. It is best to have land beyond that which can be filled in by the model if you use the MASK_OUTSIDE_OBCS option.
 
-For setting up regional domains of MOM6, the [regional-mom6 package](https://github.com/COSIMA/regional-mom6) by COSIMA is a good resource, especially the demo cases included there can be useful.
+For setting up regional domains of MOM6, the [regional-mom6 package](https://github.com/COSIMA/regional-mom6) by COSIMA is a good resource, especially the demo cases included there can be useful. Also, check out [CrocoDash](https://github.com/CROCODILE-CESM/CrocoDash) from NCAR, especially if running MOM6 within CESM.
 
 ## The old way
 
@@ -87,6 +87,12 @@ For the first example, the value in parentheses is the name of the variable in t
 
 For the sea surface height field, the vertical dimension does not apply. Note that for all variables (apart from sea surface height) a layer thickness variable dz_<variable_name>\_segment\_<00n> also has to be included in the file. Their dimensions have to be vertical dimension, horizontal dimension 1, horizontal dimension 2.
 
+If you have nudging, the nudging requires timescales, in units of days. There are two values, for inflow and outflow, where the inflow/outflow determination is based on a local phase speed:
+
+* OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 3.0, 360.0
+
+Setting the timescales to zero should act like SIMPLE boundaries.
+
 Boundary values can also come from user code, for example:
 
 * OBC_USER_CONFIG = "dyed_obcs"
@@ -140,15 +146,14 @@ For complicated domains with interior open boundaries, you can ask for help in m
 
 When using this option, MOM6 will compute the mask two ways and if they don't agree, it will die with an error message. This is a sanity check on the consistency of the boundary segments.
 
-#### Tracer reservoirs and nudging timescales
+#### Tracer reservoirs
 
 We are still investigating how best to set these:
 
 * OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 1.0e3 !   [m] default = 0.0
 * OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 1.0e3  !   [m] default = 0.0
-* OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 3, 360  ! [days]
 
-Note that the reservoir lengths apply globally while the nudging timescales are per segment. The latter have two values, for inflow and outflow, where the inflow/outflow choice is based on a local phase speed. The tracer inflow/outflow choice is based on a local velocity.
+Note that the reservoir lengths apply globally. The tracer inflow/outflow choice is based on a local velocity.
 
 #### Time filtering of radiation phase speed
 
@@ -282,7 +287,7 @@ Update: there is a new option to force tracers to be provided if they will be ne
 
 * OBC_TEMP_SALT_NEEDED_BUG = False
 
-The ESMG-configs seamount and rotated_seamount are examples where tracers were not being provided.
+The ESMG-configs seamount and rotated_seamount are examples where tracers were being used, but not being provided. In seamount, providing the IC to the model as the OBC changed answers.
 
 ## Sea Ice Open boundaries
 
