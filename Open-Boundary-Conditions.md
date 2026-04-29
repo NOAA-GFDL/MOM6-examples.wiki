@@ -248,12 +248,41 @@ More on the tides from Andrew Ross (independent of OBCs):
 > 1. If the phase is a lag relative to the equilibrium tide at 0° longitude, you should set TIDE_USE_EQ_PHASE = True (this adds a calculation of the phase of the equilibrium tide at 0°) and set TIDE_REF_DATE to a date sometime close to your model run (I also pick the first January 1). 
 > 2. If the phase is a lag relative to a local model time, you should set TIDE_USE_EQ_PHASE = False and set TIDE_REF_DATE to the local time. 
 
+### Vertical remapping:
+
+This sets the reconstruction scheme used for OBC vertical remapping for all variables.
+ It can be one of the following schemes:
+
+* OBC_REMAPPING_SCHEME = "PPM_H4" ! default = "PPM_H4"
+
+It can be one of the following schemes:
+
+* PCM         (1st-order accurate)
+* PLM         (2nd-order accurate)
+* PLM_HYBGEN  (2nd-order accurate)
+* PPM_H4      (3rd-order accurate)
+* PPM_IH4     (3rd-order accurate)
+* PPM_HYBGEN  (3rd-order accurate)
+* WENO_HYBGEN (3rd-order accurate)
+* PQM_IH4IH3  (4th-order accurate)
+* PQM_IH6IH5  (5th-order accurate)
+
+If true, use the OM4 remapping-via-subcells algorithm for neutral diffusion. See REMAPPING_USE_OM4_SUBCELLS for more details. We recommend setting this option to false.
+
+* OBC_REMAPPING_USE_OM4_SUBCELLS = False
+  
 ### Under construction:
 
 I believe the first of these is the default, while the second happens via tracer and/or user code instead.
 
 *   OBC_SEGMENT_002_DATA = “SALT=IC”
 *   or OBC_SEGMENT_002_DATA = “TEMP=DOME”
+
+Update: there is a new option to force tracers to be provided if they will be needed:
+
+* OBC_TEMP_SALT_NEEDED_BUG = False
+
+The ESMG-configs seamount and rotated_seamount are examples where tracers were not being provided.
 
 ## Sea Ice Open boundaries
 
