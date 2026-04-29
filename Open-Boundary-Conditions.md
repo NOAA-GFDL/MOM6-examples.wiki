@@ -100,21 +100,32 @@ As for tracers, those can come from tracer code:
 * NUM_DYE_TRACERS = 3
 
 ### Other boundary options
+#### Vorticity boundary options
 
-OBCs on tangential velocities are applied via choices to the vorticity and strain boundary condition. These options are available globally. Set at most one of these:
+OBCs on tangential velocities are applied via choices to the vorticity and strain boundary condition. These options are available globally and some require one to provide either the tangential velocity or its gradient. 
 
-* OBC_ZERO_VORTICITY = True
-* OBC_FREESLIP_VORTICITY = True
-* OBC_COMPUTED_VORTICITY = True   ! Uses external tangential flow.
-* OBC_SPECIFIED_VORTICITY = True  ! Uses external dvdx or dudy.
-                                    
-Also, at most one of these:
+* OBC_VORTICITY_CONFIG = "computed" ! default = "freeslip" 
 
-* OBC_ZERO_STRAIN = True
-* OBC_FREESLIP_STRAIN = True
-* OBC_COMPUTED_STRAIN = True   ! Uses external tangential flow.
-* OBC_SPECIFIED_STRAIN = True  ! Uses external dvdx or dudy. 
-                                   
+Options are:
+* none      - No adjustment.
+* zero      - Sets relative vorticity to zero.
+* freeslip  - Sets the normal gradient of tangential velocity to zero.
+* computed  - Computes the normal gradient of tangential velocity using external values of tangential velocity.
+* specified - Uses the external values of the normal gradient of tangential velocity.
+
+#### Strain boundary options
+
+* OBC_STRAIN_CONFIG = "computed"  ! default = "freeslip"
+                            
+Options are: 
+* none      - No adjustment.
+* zero      - Sets strain to zero.
+* freeslip  - Sets the normal gradient of tangential velocity to zero.
+* computed  - Computes the normal gradient of tangential velocity using external values of tangential velocity.
+* specified - Uses the external values of the normal gradient of tangential velocity.
+      
+#### Viscosity boundary options
+                         
 When using biharmonic viscosity, you probably also want this:
 
 * OBC_ZERO_BIHARMONIC = True
