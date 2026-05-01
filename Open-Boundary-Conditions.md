@@ -153,7 +153,17 @@ We are still investigating how best to set these:
 * OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 1.0e3 !   [m] default = 0.0
 * OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 1.0e3  !   [m] default = 0.0
 
-Note that the reservoir lengths apply globally. The tracer inflow/outflow choice is based on a local velocity.
+Note that the reservoir lengths apply globally. Though each segment stores the inverse length scales, they are all currently set to be the same. The tracer inflow/outflow choice is based on a local velocity.
+
+When scale_out is 0 and outflow, only interior data is applied to reservoirs.
+When scale_in is 0 and inflow, only exterior data is applied to reservoirs, essentially clamping it to the provided fields.
+
+#### Thickness reservoirs
+
+* OBC_THICKNESS_RESERVOIR_LENGTH_SCALE_OUT = 1.0e3 !   [m] default = 0.0
+* OBC_THICKNESS_RESERVOIR_LENGTH_SCALE_IN = 1.0e3  !   [m] default = 0.0
+
+These work exactly the same as the tracer reservoirs. The inflow/outflow choice is based on a local velocity.
 
 #### Time filtering of radiation phase speed
 
